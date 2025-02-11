@@ -1,7 +1,7 @@
 # Rapport – innlevering 1
 **Team: 3 på gruppe 6** *CodeSurfers* – *Jenny Eidesvik, Aimee Hong, Kamilla Haugeland, Fie Bergli, Maya Sommerro Evensen, Maja Cavlek*
 
-A1
+## A1
 ## Om spillet
 *«Turisten er på bybanen og skal prøve å komme seg til Bergen lufthavn. 
 På bybanen til Flesland møter turisten på ulike hindere som hun må komme seg forbi. 
@@ -18,7 +18,7 @@ Hjelp turisten med å finne billett når kontrollørene kommer, hoppe over koffe
 * Nåværende har vi ikke brukt noen andre kilder
 
 ## Roller 
-* ALLE medlemmer er developers,
+* Alle medlemmer er developers,
   Team lead: holder styr på fremdrift og organisering av oppgaver - Fie
   Test ansvarlig : ansvar for tester - Aimee
   Grafisk design : Visuelle elementer - Jenny
@@ -31,10 +31,10 @@ Hjelp turisten med å finne billett når kontrollørene kommer, hoppe over koffe
 * Vi valgte disse rollene ut i fra hva folk ønsket nå, men også hva folk føler seg trygge på.
 * Vi er åpne for at rollene kan endres underveis om det skulle vært ønskelig.
 
-## Trello
+### Trello
 * Vi bruker Trello for å ha kontuerlig kontroll over som er gjort og bør gjøres. 
 
-A2
+## A2
 ## Konsept 
 * Spillfigur som kan styres – gå til høyre/venstre, hoppe oppover, dukke
 * Todimensjonal verden:
@@ -68,7 +68,7 @@ A2
 Vi bruker Mario Bros. (1983) som inspirasjon og referanse til spillet.
 
 
-A3
+## A3
 ## Velg og tilpass en prosess for teamet 
 * Vi ser for oss en kombinasjon av scrum og kanban hovedsakelig. 
 Ettersom vi har frister å forholde oss til, så passer det fint for oss.
@@ -107,11 +107,25 @@ Turisten skal komme seg til Flesland for å reise på ferie. For å komme seg ti
 På bybanen kan turisten møte på ulike hinder, og kan ved hjelp av en billett komme seg forbi.
 I tillegg kan turisten samle opp penger på vei til flyplassen, og destinasjonen avhenger av hvor mye penger turisten har klart å samle opp.
 
+### MVP
+* Vise frem figur som kan bevege seg
+* At det kommer inn hinder
+* Spiller må kunne miste liv
+* Start og slutt skjerm
+
 ### Brukerhistorie 
 * Som spiller ønsker jeg å navigere karakteren min ved å gå til venstre, høyre og å kunne hoppe ved bruk av piltastene, 
 slik at jeg kan navigere meg gjennom spillet på best mulig måte. 
 * Som spiller trenger jeg også å kunne skille plattformer/hinder fra bakgrunnselementer slik at jeg vet hvordan jeg skal styre spillfiguren.
 
-A4
+## A4
+Vi har lest oss opp på 
 
-A5
+## A5
+## Oppsummering
+
+Vi har kommet godt i gang med prosjektet og allerede begynt med å ha 2 møter i uka. 
+Samarbeidet har funket veldig bra, vi kommuniserer godt underveis i møtene og mellom møtene gjennom andre kommunikasjonskanaler. 
+Hittil har vi ikke brukt Trello så mye, men vi ønsker å bruke dette verktøyet mer fremover. Vi hadde litt utfordringer med nedlastninger og brukte litt mye tid på dette, 
+men nå har alle fått det på plass. Det har fungert veldig bra å jobbe i Google docs, så alle har tilgang til de samme filene.  
+
