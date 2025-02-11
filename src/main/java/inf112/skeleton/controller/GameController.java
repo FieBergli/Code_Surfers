@@ -21,6 +21,6 @@ public class GameController {
         if (Gdx.input.isKeyPressed(Input.Keys.UP)) deltaY = 1;
         if (Gdx.input.isKeyPressed(Input.Keys.DOWN)) deltaY = -1;
 
-        player.move(deltaX, deltaY, deltaTime);
+        player.move(deltaX, deltaY);
     }
 }

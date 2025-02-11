@@ -5,16 +5,16 @@ package inf112.skeleton.model;
  */
 public class Player {
     private float x, y;
-    private final float speed = 200; //dette er piksler per sekund
+    private final float speed = 5; //dette er piksler per sekund
 
     public Player(float startX, float startY){
         this.x = startX;
         this.y = startY;
     }
 
-    public void move(float deltaX, float deltaY, float deltaTime){
-        this.x = deltaX * speed * deltaTime;
-        this.y = deltaY * speed * deltaTime;
+    public void move(float deltaX, float deltaY){
+        this.x += deltaX * speed;
+        this.y += deltaY * speed;
 
     }
 
