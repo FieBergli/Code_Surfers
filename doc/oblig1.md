@@ -120,7 +120,7 @@ slik at jeg kan navigere meg gjennom spillet på best mulig måte.
 * Som spiller ønsker jeg en tydelig visning av mine gjenværende liv og eventuelle aktive powerups (som billett), slik at jeg raskt kan vurdere min situasjon og ta riktige beslutninger underveis.
 
 ## A4
-Vi har startet å eksperimentere med kode-skjeletten.
+Vi har startet å eksperimentere med kode-skjelettet.
 
 Nå har vi fått en hvit boks med en svart bakgrunn. Boksen kan man styre med piltastene, så den kan gå opp, ned og til begge sidene.
 
