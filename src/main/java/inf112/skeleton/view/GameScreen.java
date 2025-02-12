@@ -17,13 +17,16 @@ public class GameScreen implements Screen {
     private GameController controller;
     private Ground ground;
 
+    private float screenWidth = 800;
+    private float screenHeight = 600;
+
     public GameScreen(){
         shapeRenderer = new ShapeRenderer();
         camera = new OrthographicCamera();
-        camera.setToOrtho(false, 800, 600);
+        camera.setToOrtho(false, screenWidth, screenHeight);
 
         player = new Player(100, 100);
-        ground = new Ground(0, 0, 800, 50); // Bakken starter på y=50
+        ground = new Ground(0, 0, screenWidth, 50); // Bakken starter på y=50
         controller = new GameController(player, ground);
     }
 
