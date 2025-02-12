@@ -5,6 +5,7 @@ import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import inf112.skeleton.controller.GameController;
+import inf112.skeleton.model.Ground;
 import inf112.skeleton.model.Player;
 import org.lwjgl.opengl.GL20;
 
@@ -14,6 +15,7 @@ public class GameScreen implements Screen {
     private OrthographicCamera camera; //bruker for å lage 2D 'kamera' kontrollerer hva som vises på skjerm
     private Player player;
     private GameController controller;
+    private Ground ground;
 
     public GameScreen(){
         shapeRenderer = new ShapeRenderer();
@@ -21,7 +23,8 @@ public class GameScreen implements Screen {
         camera.setToOrtho(false, 800, 600);
 
         player = new Player(100, 100);
-        controller = new GameController(player);
+        ground = new Ground(0, 0, 800, 50); // Bakken starter på y=50
+        controller = new GameController(player, ground);
     }
 
     @Override
@@ -37,7 +40,16 @@ public class GameScreen implements Screen {
 
         shapeRenderer.setProjectionMatrix(camera.combined);
         shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
-        shapeRenderer.rect(player.getX(), player.getY(), 50, 50);
+        //shapeRenderer.rect(player.getX(), player.getY(), 50, 50);
+
+        // Tegn spilleren
+        player.render(shapeRenderer);
+        //shapeRenderer.rect(player.getX(), player.getY(), 50, 50);
+
+        // Tegn bakken
+        //shapeRenderer.setColor(0, 1, 0, 1);
+        ground.render(shapeRenderer);
+
         shapeRenderer.end();
     }
 
