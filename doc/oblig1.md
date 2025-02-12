@@ -111,7 +111,7 @@ I tillegg kan turisten samle opp penger på vei til flyplassen, og destinasjonen
 * Vise frem figur som kan bevege seg
 * At det kommer inn hinder
 * Spiller må kunne miste liv
-* Start og slutt skjerm
+* Start og slutt skjerm.
 
 ### Brukerhistorie 
 * Som spiller ønsker jeg å navigere karakteren min ved å gå til venstre, høyre og å kunne hoppe ved bruk av piltastene, 
@@ -119,7 +119,7 @@ slik at jeg kan navigere meg gjennom spillet på best mulig måte.
 * Som spiller trenger jeg også å kunne skille plattformer/hinder fra bakgrunnselementer slik at jeg vet hvordan jeg skal styre spillfiguren.
 
 ## A4
-Vi har lest oss opp på 
+Vi har startet å eksperimentere med kode-skjeletten.
 
 ## A5
 ## Oppsummering
