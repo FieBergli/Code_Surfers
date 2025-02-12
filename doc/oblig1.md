@@ -117,6 +117,7 @@ I tillegg kan turisten samle opp penger på vei til flyplassen, og destinasjonen
 * Som spiller ønsker jeg å navigere karakteren min ved å gå til venstre, høyre og å kunne hoppe ved bruk av piltastene, 
 slik at jeg kan navigere meg gjennom spillet på best mulig måte. 
 * Som spiller trenger jeg også å kunne skille plattformer/hinder fra bakgrunnselementer slik at jeg vet hvordan jeg skal styre spillfiguren.
+* Som spiller ønsker jeg en tydelig visning av mine gjenværende liv og eventuelle aktive powerups (som billett), slik at jeg raskt kan vurdere min situasjon og ta riktige beslutninger underveis.
 
 ## A4
 Vi har startet å eksperimentere med kode-skjeletten.
