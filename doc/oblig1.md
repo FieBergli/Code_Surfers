@@ -121,6 +121,8 @@ slik at jeg kan navigere meg gjennom spillet på best mulig måte.
 ## A4
 Vi har startet å eksperimentere med kode-skjeletten.
 
+Nå har vi fått en hvit boks med en svart bakgrunn. Boksen kan man styre med piltastene, så den kan gå opp, ned og til begge sidene.
+
 ## A5
 ## Oppsummering
 
