@@ -3,6 +3,8 @@ package inf112.skeleton.view;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import inf112.skeleton.controller.GameController;
 import inf112.skeleton.model.Ground;
@@ -10,8 +12,8 @@ import inf112.skeleton.model.Player;
 import org.lwjgl.opengl.GL20;
 
 public class GameScreen implements Screen {
+    private SpriteBatch batch;
 
-    private ShapeRenderer shapeRenderer; //
     private OrthographicCamera camera; //bruker for å lage 2D 'kamera' kontrollerer hva som vises på skjerm
     private Player player;
     private GameController controller;
@@ -21,10 +23,11 @@ public class GameScreen implements Screen {
     private float screenHeight = 600;
 
     public GameScreen(){
-        shapeRenderer = new ShapeRenderer();
+        batch = new SpriteBatch();
         camera = new OrthographicCamera();
         camera.setToOrtho(false, screenWidth, screenHeight);
 
+        //backround = new Texture('Backround.png');
         player = new Player(100, 100);
         ground = new Ground(0, 0, screenWidth, 50); // Bakken starter på y=50
         controller = new GameController(player, ground);
