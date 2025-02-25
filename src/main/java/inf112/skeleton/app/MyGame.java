@@ -11,8 +11,14 @@ public class MyGame extends Game {
     @Override
     public void create() {
         batch = new SpriteBatch();
-        setScreen(new GameScreen());
+        setScreen(new GameScreen(this));
+
     }
+    @Override
+    public void render(){
+        super.render();
+    }
+
 
     @Override
     public void dispose(){
