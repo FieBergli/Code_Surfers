@@ -13,12 +13,11 @@ import org.lwjgl.opengl.GL20;
 
 public class GameScreen implements Screen {
     private SpriteBatch batch;
-
     private OrthographicCamera camera; //bruker for å lage 2D 'kamera' kontrollerer hva som vises på skjerm
     private Player player;
     private GameController controller;
     private Ground ground;
-
+    private Texture backround;
     private float screenWidth = 800;
     private float screenHeight = 600;
 
@@ -27,7 +26,7 @@ public class GameScreen implements Screen {
         camera = new OrthographicCamera();
         camera.setToOrtho(false, screenWidth, screenHeight);
 
-        //backround = new Texture('Backround.png');
+        backround = new Texture(Gdx.files.internal("ground.png"));
         player = new Player(100, 100);
         ground = new Ground(0, 0, screenWidth, 50); // Bakken starter på y=50
         controller = new GameController(player, ground);
@@ -44,19 +43,18 @@ public class GameScreen implements Screen {
 
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
-        shapeRenderer.setProjectionMatrix(camera.combined);
-        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+        batch.setProjectionMatrix(camera.combined);
+        batch.begin();
         //shapeRenderer.rect(player.getX(), player.getY(), 50, 50);
 
         // Tegn spilleren
-        player.render(shapeRenderer);
+        player.render(batch);
         //shapeRenderer.rect(player.getX(), player.getY(), 50, 50);
 
         // Tegn bakken
-        //shapeRenderer.setColor(0, 1, 0, 1);
-        ground.render(shapeRenderer);
+        ground.render(batch);
 
-        shapeRenderer.end();
+        batch.end();
     }
 
     @Override
@@ -77,6 +75,8 @@ public class GameScreen implements Screen {
 
     @Override
     public void dispose() {
-        shapeRenderer.dispose();
+       batch.dispose();
+       backround.dispose();
+       player.dispose();
     }
 }

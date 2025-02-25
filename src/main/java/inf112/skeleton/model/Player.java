@@ -1,6 +1,9 @@
 package inf112.skeleton.model;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import inf112.skeleton.view.GameScreen;
 
@@ -10,12 +13,13 @@ import inf112.skeleton.view.GameScreen;
 public class Player {
     private float x, y;
     private final float speed = 5; //dette er piksler per sekund
-    private Color color;
+
+    private Texture texture;
 
     public Player(float startX, float startY){
         this.x = startX;
         this.y = startY;
-        this.color = Color.WHITE;
+        this.texture = new Texture(Gdx.files.internal("mario.jpg"));
     }
 
     public void move(float deltaX, float deltaY, Ground ground){
@@ -37,9 +41,8 @@ public class Player {
         return newX >= 0 && newX + 50 <= 800 && newY >= 0 && newY + 50 <= 600;
     }
 
-    public void render(ShapeRenderer shapeRenderer) {
-        shapeRenderer.setColor(color); // Sett spilleren sin farge før tegning
-        shapeRenderer.rect(x, y, 50, 50); // Tegn spilleren
+    public void render(SpriteBatch batch) {
+        batch.draw(texture, x, y);
     }
 
     public float getX() {
@@ -50,8 +53,8 @@ public class Player {
         return y;
     }
 
-    public void setColor(Color color) {
-        this.color = color; // Funksjon for å sette fargen
+    public void dispose(){
+        texture.dispose();
     }
 
 }

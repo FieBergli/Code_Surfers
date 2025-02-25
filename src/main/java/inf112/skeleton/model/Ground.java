@@ -1,11 +1,13 @@
 package inf112.skeleton.model;
 
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 
 public class Ground {
     private float x, y, width, height;
-    private Color color;
+    private Texture texture;
 
 
     public Ground(float x, float y, float width, float height) {
@@ -13,7 +15,7 @@ public class Ground {
         this.y = y;
         this.width = width;
         this.height = height;
-        this.color = Color.GREEN;
+        this.texture = new Texture("ground.png");
     }
 
     public boolean checkCollision(float playerX, float playerY, float playerWidth, float playerHeight) {
@@ -22,12 +24,11 @@ public class Ground {
                 playerY < y + height && playerY + playerHeight > y;
     }
 
-    public void render(ShapeRenderer shapeRenderer) {
-        shapeRenderer.setColor(color); // Sett bakken sin farge før tegning
-        shapeRenderer.rect(x, y, width, height); // Tegn bakken
+    public void render(SpriteBatch batch) {
+        batch.draw(texture, x, y, width, height);
     }
 
-    public void setColor(Color color) {
-        this.color = color; // Funksjon for å sette fargen
+   public void dispose(){
+        texture.dispose();
     }
 }
