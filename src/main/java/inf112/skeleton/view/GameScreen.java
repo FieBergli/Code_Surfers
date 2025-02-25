@@ -5,6 +5,7 @@ import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import inf112.skeleton.controller.GameController;
+import inf112.skeleton.model.OldLady;
 import inf112.skeleton.model.Player;
 import org.lwjgl.opengl.GL20;
 
@@ -15,10 +16,14 @@ public class GameScreen implements Screen {
     private Player player;
     private GameController controller;
 
+    private OldLady oldLady;
+
     public GameScreen(){
         shapeRenderer = new ShapeRenderer();
         camera = new OrthographicCamera();
         camera.setToOrtho(false, 800, 600);
+
+        oldLady = new OldLady(200, 400, 100);
 
         player = new Player(100, 100);
         controller = new GameController(player);
@@ -38,6 +43,9 @@ public class GameScreen implements Screen {
         shapeRenderer.setProjectionMatrix(camera.combined);
         shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
         shapeRenderer.rect(player.getX(), player.getY(), 50, 50);
+
+
+        shapeRenderer.rect(oldLady.startPosition(),oldLady.endPosition(), oldLady.getWidth(), oldLady.getHeight());
         shapeRenderer.end();
     }
 
