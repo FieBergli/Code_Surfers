@@ -5,13 +5,16 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import inf112.skeleton.controller.ControllablePlayerModel;
 import inf112.skeleton.view.GameScreen;
+
+import java.awt.*;
 
 /**
  * Denne klassen holder spillerens posisjon og har en move() metode for å flytte
  * den
  */
-public class Player {
+public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     private float x, y;
     private final float speed = 5; // dette er piksler per sekund
 
@@ -49,16 +52,75 @@ public class Player {
         batch.end();
     }
 
-    public float getX() {
-        return x;
-    }
-
-    public float getY() {
-        return y;
-    }
-
     public void dispose() {
         texture.dispose();
     }
 
+    @Override
+    public void jump() {
+
+    }
+
+    @Override
+    public void moveLeft() {
+
+    }
+
+    @Override
+    public void moveRight() {
+
+    }
+
+    @Override
+    public GameState getGameState() {
+        return null;
+    }
+
+    @Override
+    public GameState setGameState(GameState newState) {
+        return null;
+    }
+
+    @Override
+    public int getX() {
+        return 0;
+    }
+
+    @Override
+    public int getY() {
+        return 0;
+    }
+
+    @Override
+    public Rectangle playerBox() {
+        return null;
+    }
+
+    @Override
+    public boolean isAlive() {
+        return false;
+    }
+
+    @Override
+    public int getLives() {
+        return 0;
+    }
+
+    @Override
+    public boolean isOnPlatformGround() {
+        return false;
+    }
+
+    @Override
+    public Object getSprite() {
+        return null;
+    }
+
+    private void restrictMovement() {
+
+    }
+
+    private boolean isPlayerOutOfBounds() {
+        return true;
+    }
 }

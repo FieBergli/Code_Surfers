@@ -4,27 +4,29 @@ import inf112.skeleton.model.GameState;
 public interface ControllablePlayerModel {
 
     /**
-     * use to move the player in y-direction
-     *
+     * Move the player in y-direction
      */
     void jump();
 
     /**
-     * use to move the player in x-direction
+     * Moves the player to the left
      */
-    void move();
-
-
+    void moveLeft();
 
     /**
-     * uses to get the gamestate of the game
+     * Moves the player to the right
+     */
+    void moveRight();
+
+    /**
+     * Get the gamestate of the game
      *
      * @return the gamestate
      */
     GameState getGameState();
 
     /**
-     * switches the gamestate
+     * Sets the gamestate
      *
      * @return a new gamestate
      */
