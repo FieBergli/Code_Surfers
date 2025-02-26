@@ -23,7 +23,7 @@ public class GameScreen implements Screen {
         camera = new OrthographicCamera();
         camera.setToOrtho(false, 800, 600);
 
-        oldLady = new OldLady(200, 400, 100);
+        oldLady = new OldLady(10, 30, 100);
 
         player = new Player(100, 100);
         controller = new GameController(player);

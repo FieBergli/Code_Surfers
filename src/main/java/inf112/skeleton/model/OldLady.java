@@ -45,6 +45,21 @@ public class OldLady implements Obstacle{
     }
 
     @Override
+    public float getX() {
+        return 0;
+    }
+
+    @Override
+    public float getY() {
+        return 0;
+    }
+
+    @Override
+    public boolean collision(Player player) {
+        return false;
+    }
+
+    @Override
     public void move() {
 
     }

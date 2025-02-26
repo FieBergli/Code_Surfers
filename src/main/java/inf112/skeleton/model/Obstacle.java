@@ -8,5 +8,8 @@ public interface Obstacle {
     float getDistance();
     float getWidth();
     float getHeight();
+    float getX();
+    float getY();
+    boolean collision(Player player);
     void move();
 }
