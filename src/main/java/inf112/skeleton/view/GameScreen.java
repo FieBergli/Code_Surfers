@@ -74,6 +74,7 @@ public class GameScreen implements Screen {
         // Tegn bakken
         // ground.render(game.batch);
 
+
     }
 
     @Override
