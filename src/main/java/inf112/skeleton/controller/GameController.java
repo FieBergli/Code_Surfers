@@ -16,7 +16,7 @@ public class GameController {
         this.ground = ground;
     }
 
-    public void handleInput(float deltaTime){
+    public void handleInput(int deltaTime){
         int deltaX = 0, deltaY = 0;
 
         if (Gdx.input.isKeyPressed(Input.Keys.LEFT)) deltaX = -1;

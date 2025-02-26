@@ -1,28 +1,25 @@
 package inf112.skeleton.controller;
 import inf112.skeleton.model.GameState;
+import inf112.skeleton.view.GameScreen;
 
 public interface ControllablePlayerModel {
 
     /**
      * Move the player in y-direction
      */
-    void jump();
+    void jump(int deltaY);
 
     /**
-     * Moves the player to the left
+     * Moves the player
      */
-    void moveLeft();
-
-    /**
-     * Moves the player to the right
-     */
-    void moveRight();
+    void move(int deltaX, GameScreen screen);
 
     /**
      * Get the gamestate of the game
      *
      * @return the gamestate
      */
+
     GameState getGameState();
 
     /**

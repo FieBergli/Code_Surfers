@@ -2,6 +2,8 @@ package inf112.skeleton.model;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import inf112.skeleton.controller.ControllablePlayerModel;
@@ -29,23 +31,12 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         this.box = new Rectangle(1, 1, texture.getWidth(), texture.getHeight());
     }
 
-    public void move(int deltaX, int deltaY, Ground ground) {
-        int newX = x + deltaX * speed;
-        int newY = y + deltaY * speed;
-
-        // Sjekk om spilleren er innenfor skjermen
-        if (checkIfInScreen(newX, newY) && !ground.checkCollision(newX, newY, 50, 50)) {
-            this.x = newX;
-            this.y = newY;
-        }
-    }
-
     // Metode for å sjekke om spilleren er innenfor skjermens grenser
-    public boolean checkIfInScreen(float newX, float newY) {
+    public boolean checkIfInScreen(int newX, int newY, GameScreen screen) {
         // float screenWidth = gameScreen.getScreenWidth();
         // float screenHeight = gameScreen.getScreenHeight();
         // TODO: gjør høyde og bredde ikke hardkoda
-        return newX >= 0 && newX + 50 <= 800 && newY >= 0 && newY + 50 <= 600;
+        return newX >= 0 && newX + 50 <= screen.getScreenWidth() && newY >= 0 && newY + 50 <= screen.getScreenHeight();
     }
 
     public void render(SpriteBatch batch) {
@@ -76,15 +67,13 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         }
     }
 
-
     @Override
-    public void moveLeft() {
+    public void move(int deltaX, GameScreen screen) {
+        int newX = x + deltaX * speed;
 
-    }
-
-    @Override
-    public void moveRight() {
-
+        if (checkIfInScreen(newX, y, screen)) {
+            this.x = newX;
+        }
     }
 
     @Override
@@ -99,12 +88,12 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
     @Override
     public int getX() {
-        return 0;
+        return this.x;
     }
 
     @Override
     public int getY() {
-        return 0;
+        return this.y;
     }
 
     @Override

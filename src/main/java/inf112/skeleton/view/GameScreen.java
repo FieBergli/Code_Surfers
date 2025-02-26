@@ -20,8 +20,8 @@ public class GameScreen implements Screen {
     // private GameController controller;
     // private Ground ground;
     // private Texture backround;
-    private float screenWidth = 800;
-    private float screenHeight = 600;
+    private int SCREEN_WIDTH = 800;
+    private int SCREEN_HEIGHT = 600;
     private Texture player = new Texture(Gdx.files.internal("obligator.png"));
     private Texture backround = new Texture(Gdx.files.internal("ground.png"));
 
@@ -33,7 +33,7 @@ public class GameScreen implements Screen {
         this.game = game;
 
         camera = new OrthographicCamera();
-        camera.setToOrtho(false, screenWidth, screenHeight);
+        camera.setToOrtho(false, SCREEN_WIDTH, SCREEN_HEIGHT);
 
         /*
          * backround = new Texture(Gdx.files.internal("ground.png"));
@@ -96,5 +96,13 @@ public class GameScreen implements Screen {
         // batch.dispose();
         // backround.dispose();
         // player.dispose();
+    }
+
+    public int getScreenHeight() {
+        return this.SCREEN_HEIGHT;
+    }
+
+    public int getScreenWidth() {
+        return this.SCREEN_WIDTH;
     }
 }
