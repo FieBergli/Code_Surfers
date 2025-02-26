@@ -3,30 +3,47 @@ package inf112.skeleton.view;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.math.Rectangle;
+
 import inf112.skeleton.controller.GameController;
+import inf112.skeleton.model.Ground;
 import inf112.skeleton.model.OldLady;
 import inf112.skeleton.model.Player;
 import org.lwjgl.opengl.GL20;
+import inf112.skeleton.app.MyGame;
 
 public class GameScreen implements Screen {
+    private OrthographicCamera camera; // bruker for å lage 2D 'kamera' kontrollerer hva som vises på skjerm
+    // private Player player;
+    // private GameController controller;
+    // private Ground ground;
+    // private Texture backround;
+    private float screenWidth = 800;
+    private float screenHeight = 600;
+    private Texture player = new Texture(Gdx.files.internal("obligator.png"));
+    private Texture backround = new Texture(Gdx.files.internal("ground.png"));
 
-    private ShapeRenderer shapeRenderer; //
-    private OrthographicCamera camera; //bruker for å lage 2D 'kamera' kontrollerer hva som vises på skjerm
-    private Player player;
-    private GameController controller;
+    private BitmapFont font = new BitmapFont();
+    private MyGame game;
 
-    private OldLady oldLady;
+    public GameScreen(MyGame game) {
+        this.game = game;
 
-    public GameScreen(){
-        shapeRenderer = new ShapeRenderer();
         camera = new OrthographicCamera();
-        camera.setToOrtho(false, 800, 600);
+        camera.setToOrtho(false, screenWidth, screenHeight);
 
-        oldLady = new OldLady(10, 30, 100);
+        /*
+         * backround = new Texture(Gdx.files.internal("ground.png"));
+         * player = new Player(100, 100);
+         * ground = new Ground(0, 0, screenWidth, 50); // Bakken starter på y=50
+         * controller = new GameController(player, ground);
+         *
+         */
+        OldLady oldLady1 = new OldLady(10, 30, 100);
 
-        player = new Player(100, 100);
-        controller = new GameController(player);
     }
 
     @Override
@@ -36,21 +53,32 @@ public class GameScreen implements Screen {
 
     @Override
     public void render(float deltaTime) {
-        controller.handleInput(deltaTime);
 
+        // controller.handleInput(deltaTime);
+
+        Gdx.gl.glClearColor(0, 0, 0, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+        game.batch.begin();
+        font.draw(game.batch, "Fie er søt", 200, 200);
+        font.setColor(0, 0, 1, 0);
+        game.batch.draw(backround, 0, 0);
+        game.batch.draw(player, 0, 0);
+        game.batch.end();
 
-        shapeRenderer.setProjectionMatrix(camera.combined);
-        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
-        shapeRenderer.rect(player.getX(), player.getY(), 50, 50);
+        game.batch.setProjectionMatrix(camera.combined);
 
+        // shapeRenderer.rect(player.getX(), player.getY(), 50, 50);
+        // Tegn spilleren
+        // player.render(game.batch);
+        // shapeRenderer.rect(player.getX(), player.getY(), 50, 50);
+        // Tegn bakken
+        // ground.render(game.batch);
 
-        shapeRenderer.rect(oldLady.startPosition(),oldLady.endPosition(), oldLady.getWidth(), oldLady.getHeight());
-        shapeRenderer.end();
     }
 
     @Override
     public void resize(int width, int height) {
+
     }
 
     @Override
@@ -67,6 +95,8 @@ public class GameScreen implements Screen {
 
     @Override
     public void dispose() {
-        shapeRenderer.dispose();
+        // batch.dispose();
+        // backround.dispose();
+        // player.dispose();
     }
 }
