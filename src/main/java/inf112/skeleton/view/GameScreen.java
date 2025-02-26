@@ -22,8 +22,8 @@ public class GameScreen implements Screen {
     // private Texture backround;
     private float screenWidth = 800;
     private float screenHeight = 600;
-    private Texture player = new Texture(Gdx.files.internal("src/main/assets/obligator.png"));
-    private Texture backround = new Texture(Gdx.files.internal("src/main/assets/ground.png"));
+    private Texture player = new Texture(Gdx.files.internal("obligator.png"));
+    private Texture backround = new Texture(Gdx.files.internal("ground.png"));
 
     private BitmapFont font = new BitmapFont();
 
