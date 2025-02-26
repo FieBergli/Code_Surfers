@@ -5,13 +5,9 @@ import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Rectangle;
 
-import inf112.skeleton.controller.GameController;
-import inf112.skeleton.model.Ground;
 import inf112.skeleton.model.OldLady;
-import inf112.skeleton.model.Player;
 import org.lwjgl.opengl.GL20;
 import inf112.skeleton.app.MyGame;
 
@@ -25,6 +21,10 @@ public class GameScreen implements Screen {
     private float screenHeight = 600;
     private Texture player = new Texture(Gdx.files.internal("obligator.png"));
     private Texture backround = new Texture(Gdx.files.internal("ground.png"));
+
+    private Texture oldLadyPicture = new Texture(Gdx.files.internal("obligator.png"));
+    private OldLady oldLady= new OldLady(300, 30, 100);
+    private OldLady oldLady1= new OldLady(200, 130, 100);
 
     private BitmapFont font = new BitmapFont();
     private MyGame game;
@@ -42,9 +42,14 @@ public class GameScreen implements Screen {
          * controller = new GameController(player, ground);
          *
          */
-        OldLady oldLady1 = new OldLady(10, 30, 100);
+
 
     }
+
+    //private void create(){
+    //  spriteRect = new Rectangle(100, 400, 200, 150);
+    //  spriteImage = new Texture(Gdx.files.internal("mario.jpg"));
+    //}
 
     @Override
     public void show() {
@@ -63,6 +68,9 @@ public class GameScreen implements Screen {
         font.setColor(0, 0, 1, 0);
         game.batch.draw(backround, 0, 0);
         game.batch.draw(player, 0, 0);
+
+        game.batch.draw(oldLadyPicture, oldLady.startPosition(), oldLady.endPosition(), oldLady.getWidth(), oldLady.getHeight());
+        game.batch.draw(oldLadyPicture, oldLady1.startPosition(), oldLady1.endPosition(), oldLady1.getWidth(), oldLady1.getHeight());
         game.batch.end();
 
         game.batch.setProjectionMatrix(camera.combined);
@@ -99,5 +107,7 @@ public class GameScreen implements Screen {
         // batch.dispose();
         // backround.dispose();
         // player.dispose();
+        oldLadyPicture.dispose();
     }
 }
+
