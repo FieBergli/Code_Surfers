@@ -22,14 +22,15 @@ public class GameScreen implements Screen {
     // private Texture backround;
     private float screenWidth = 800;
     private float screenHeight = 600;
-    Texture texture;
+    private Texture player = new Texture(Gdx.files.internal("src/main/assets/obligator.png"));
+    private Texture backround = new Texture(Gdx.files.internal("src/main/assets/ground.png"));
+
     private BitmapFont font = new BitmapFont();
 
     private MyGame game;
 
     public GameScreen(MyGame game) {
         this.game = game;
-        texture = new Texture(Gdx.files.internal("src/main/assets/ground.png"));
 
         camera = new OrthographicCamera();
         camera.setToOrtho(false, screenWidth, screenHeight);
@@ -57,9 +58,11 @@ public class GameScreen implements Screen {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         game.batch.begin();
         font.draw(game.batch, "Fie er søt", 200, 200);
-        game.batch.draw(texture, 0, 0);
-
+        font.setColor(0, 0, 1, 0);
+        game.batch.draw(backround, 0, 0);
+        game.batch.draw(player, 0, 0);
         game.batch.end();
+
         game.batch.setProjectionMatrix(camera.combined);
 
         // shapeRenderer.rect(player.getX(), player.getY(), 50, 50);
