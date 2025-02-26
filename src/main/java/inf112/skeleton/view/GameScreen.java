@@ -59,7 +59,7 @@ public class GameScreen implements Screen {
         Gdx.gl.glClearColor(0, 0, 0, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         game.batch.begin();
-        font.draw(game.batch, "Fie er søt", 200, 200);
+        font.draw(game.batch, "Fie er søt", 200, 400);
         font.setColor(0, 0, 1, 0);
         game.batch.draw(backround, 0, 0);
         game.batch.draw(player, 0, 0);
