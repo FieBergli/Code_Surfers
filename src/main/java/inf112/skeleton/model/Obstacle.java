@@ -10,6 +10,5 @@ public interface Obstacle {
     float getHeight();
     float getX();
     float getY();
-    boolean collision(Player player);
     void move();
 }

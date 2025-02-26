@@ -55,11 +55,6 @@ public class OldLady implements Obstacle{
     }
 
     @Override
-    public boolean collision(Player player) {
-        return false;
-    }
-
-    @Override
     public void move() {
 
     }
