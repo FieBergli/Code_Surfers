@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import inf112.skeleton.controller.ControllablePlayerModel;
+import inf112.skeleton.view.GameScreen;
 
 /**
  * Denne klassen holder spillerens posisjon og har en move() metode for å flytte

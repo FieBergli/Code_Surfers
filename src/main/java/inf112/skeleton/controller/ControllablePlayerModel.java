@@ -7,7 +7,7 @@ public interface ControllablePlayerModel {
     /**
      * Move the player in y-direction
      */
-    void jump(int deltaY);
+    void jump();
 
     /**
      * Moves the player
