@@ -1,15 +1,29 @@
 package inf112.skeleton.app;
-
 import com.badlogic.gdx.Game;
-import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
-import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import inf112.skeleton.view.GameScreen;
 
 public class MyGame extends Game {
 
+    public SpriteBatch batch;
+
+
     @Override
     public void create() {
-        setScreen(new GameScreen());
+        batch = new SpriteBatch();
+        setScreen(new GameScreen(this));
+
+    }
+    @Override
+    public void render(){
+        super.render();
     }
 
+
+    @Override
+    public void dispose(){
+        batch.dispose();
+
+    }
 }
+
