@@ -1,41 +1,43 @@
 package inf112.skeleton.model;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import inf112.skeleton.controller.ControllablePlayerModel;
-import inf112.skeleton.view.GameScreen;
-
-import java.awt.*;
 
 /**
  * Denne klassen holder spillerens posisjon og har en move() metode for å flytte
  * den
  */
 public class Player implements ViewablePlayerModel, ControllablePlayerModel {
-    private float x, y;
-    private final float speed = 5; // dette er piksler per sekund
+    private int x, y;
+    private final int speed = 5; // dette er piksler per sekund
 
     private Texture texture;
+    private Rectangle box;
 
-    public Player(float startX, float startY) {
+    // for å bruke til jump
+    private int velocityY = 0;
+    private int accelerationY = 1;
+    private int jump = -6;
+
+    public Player(int startX, int startY) {
         this.x = startX;
         this.y = startY;
         this.texture = new Texture(Gdx.files.internal("obligator.png"));
+        this.box = new Rectangle(1, 1, texture.getWidth(), texture.getHeight());
     }
 
-    public void move(float deltaX, float deltaY, Ground ground) {
-        float newX = x + deltaX * speed;
-        float newY = y + deltaY * speed;
+    public void move(int deltaX, int deltaY, Ground ground) {
+        int newX = x + deltaX * speed;
+        int newY = y + deltaY * speed;
 
         // Sjekk om spilleren er innenfor skjermen
         if (checkIfInScreen(newX, newY) && !ground.checkCollision(newX, newY, 50, 50)) {
             this.x = newX;
             this.y = newY;
         }
-
     }
 
     // Metode for å sjekke om spilleren er innenfor skjermens grenser
@@ -58,8 +60,22 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
     @Override
     public void jump() {
-
+        if (isOnPlatformGround()) {
+            velocityY = jump;
+        }
     }
+
+    public void update(Ground ground) {
+        velocityY += accelerationY;
+        y += velocityY;
+
+        if (y <= ground.getHeight()) {
+            y = ground.getHeight();
+            //render something
+            velocityY = 0;
+        }
+    }
+
 
     @Override
     public void moveLeft() {

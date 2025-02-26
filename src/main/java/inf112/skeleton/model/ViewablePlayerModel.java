@@ -1,6 +1,6 @@
 package inf112.skeleton.model;
 
-import java.awt.*;
+import com.badlogic.gdx.math.Rectangle;
 
 public interface ViewablePlayerModel {
     /**
@@ -18,7 +18,6 @@ public interface ViewablePlayerModel {
     int getY();
 
     /**
-     *
      * @return the box surrounding the player
      */
     Rectangle playerBox();

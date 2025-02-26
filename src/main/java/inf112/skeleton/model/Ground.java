@@ -7,11 +7,11 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 
 public class Ground {
-    private float x, y, width, height;
+    private int x, y, width, height;
     private Texture texture;
 
 
-    public Ground(float x, float y, float width, float height) {
+    public Ground(int x, int y, int width, int height) {
         this.x = x;
         this.y = y;
         this.width = width;
@@ -23,6 +23,14 @@ public class Ground {
         // Sjekker om spilleren er i kontakt med bakken
         return playerX < x + width && playerX + playerWidth > x &&
                 playerY < y + height && playerY + playerHeight > y;
+    }
+
+    public int getHeight() {
+        return height;
+    }
+
+    public int getWidth() {
+        return width;
     }
 
     public void render(SpriteBatch batch) {
