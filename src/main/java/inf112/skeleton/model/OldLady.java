@@ -1,56 +1,56 @@
 package inf112.skeleton.model;
 
 public class OldLady implements Obstacle{
-    private float startPosition;
-    private float endPosition;
-    private float speed;
+    private int startPosition;
+    private int endPosition;
+    private int speed;
 
-    private float width = 100;
-    private float height = 50;
+    private int width = 100;
+    private int height = 50;
 
-    public OldLady(float startPosition, float endPosition, float speed) {
+    public OldLady(int startPosition, int endPosition, int speed) {
         this.startPosition = startPosition;
         this.endPosition = endPosition;
         this.speed = speed;
     }
 
     @Override
-    public float startPosition() {
+    public int startPosition() {
         return startPosition;
     }
 
     @Override
-    public float endPosition() {
+    public int endPosition() {
         return endPosition;
     }
 
     @Override
-    public float speed() {
+    public int speed() {
         return speed;
     }
 
     @Override
-    public float getDistance() {
+    public int getDistance() {
         return endPosition - startPosition;
     }
 
     @Override
-    public float getWidth() {
+    public int getWidth() {
         return width;
     }
 
     @Override
-    public float getHeight() {
+    public int getHeight() {
         return height;
     }
 
     @Override
-    public float getX() {
+    public int getX() {
         return 0;
     }
 
     @Override
-    public float getY() {
+    public int getY() {
         return 0;
     }
 

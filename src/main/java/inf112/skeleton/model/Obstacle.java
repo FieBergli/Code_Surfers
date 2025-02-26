@@ -2,13 +2,13 @@ package inf112.skeleton.model;
 
 public interface Obstacle {
 
-    float startPosition();
-    float endPosition();
-    float speed();
-    float getDistance();
-    float getWidth();
-    float getHeight();
-    float getX();
-    float getY();
+    int startPosition();
+    int endPosition();
+    int speed();
+    int getDistance();
+    int getWidth();
+    int getHeight();
+    int getX();
+    int getY();
     void move();
 }
