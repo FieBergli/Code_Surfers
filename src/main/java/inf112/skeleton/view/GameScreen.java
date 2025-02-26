@@ -67,6 +67,7 @@ public class GameScreen implements Screen {
 
         game.batch.setProjectionMatrix(camera.combined);
 
+
         // shapeRenderer.rect(player.getX(), player.getY(), 50, 50);
         // Tegn spilleren
         // player.render(game.batch);
