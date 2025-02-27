@@ -8,6 +8,9 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Rectangle;
 
+import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.gdx.utils.viewport.ScreenViewport;
+import com.badlogic.gdx.utils.viewport.Viewport;
 import inf112.skeleton.controller.GameController;
 import inf112.skeleton.model.Ground;
 import inf112.skeleton.model.Player;
@@ -28,12 +31,15 @@ public class GameScreen implements Screen {
     private BitmapFont font = new BitmapFont();
 
     private MyGame game;
+    private Viewport gamePort;
 
     public GameScreen(MyGame game) {
         this.game = game;
-
         camera = new OrthographicCamera();
         camera.setToOrtho(false, screenWidth, screenHeight);
+        gamePort = new FitViewport(800, 600, camera);
+        gamePort.apply();
+
 
         /*
          * backround = new Texture(Gdx.files.internal("ground.png"));
@@ -56,9 +62,11 @@ public class GameScreen implements Screen {
 
         Gdx.gl.glClearColor(0, 0, 0, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+        gamePort.apply();
+        game.batch.setProjectionMatrix(camera.combined);
         game.batch.begin();
-        font.draw(game.batch, "Fie er søt", 200, 200);
-        font.setColor(0, 0, 1, 0);
+        font.draw(game.batch, "Til Flesland", screenWidth/2, screenHeight);
+        font.setColor(0, 1, 0, 1);
         game.batch.draw(backround, 0, 0);
         game.batch.draw(player, 0, 0);
         game.batch.end();
@@ -76,7 +84,8 @@ public class GameScreen implements Screen {
 
     @Override
     public void resize(int width, int height) {
-
+        gamePort.update(width, height, true);
+        camera.position.set(camera.viewportWidth / 2, camera.viewportHeight / 2, 0);
     }
 
     @Override
