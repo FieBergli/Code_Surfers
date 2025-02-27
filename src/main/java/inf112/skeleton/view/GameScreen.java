@@ -37,7 +37,7 @@ public class GameScreen implements Screen {
         this.game = game;
         camera = new OrthographicCamera();
         camera.setToOrtho(false, screenWidth, screenHeight);
-        gamePort = new FitViewport(800, 600, camera);
+        gamePort = new FitViewport(1000, 800, camera);
         gamePort.apply();
 
 
@@ -57,17 +57,17 @@ public class GameScreen implements Screen {
 
     @Override
     public void render(float deltaTime) {
-
         // controller.handleInput(deltaTime);
-
-        Gdx.gl.glClearColor(0, 0, 0, 1);
+        Gdx.gl.glClearColor(173.0f/255.0f, 216.0f/255.0f, 231.0f/255.0f, 1.0f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         gamePort.apply();
         game.batch.setProjectionMatrix(camera.combined);
         game.batch.begin();
-        font.draw(game.batch, "Til Flesland", screenWidth/2, screenHeight);
-        font.setColor(0, 1, 0, 1);
-        game.batch.draw(backround, 0, 0);
+
+        float backroundRatio = backround.getWidth() / (float) backround.getHeight();
+        float backroundHeight = gamePort.getWorldHeight()/2;
+        float backroundWidth = backroundHeight * backroundRatio;
+        game.batch.draw(backround,(gamePort.getWorldWidth() - backroundWidth)/2, 0, backroundWidth, backroundHeight);
         game.batch.draw(player, 0, 0);
         game.batch.end();
 
