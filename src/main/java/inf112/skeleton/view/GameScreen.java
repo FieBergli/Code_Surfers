@@ -19,35 +19,33 @@ import inf112.skeleton.app.MyGame;
 
 public class GameScreen implements Screen {
     private OrthographicCamera camera; // bruker for å lage 2D 'kamera' kontrollerer hva som vises på skjerm
-    // private Player player;
+    private Player tourist;
     // private GameController controller;
-    // private Ground ground;
-    // private Texture backround;
     private float screenWidth = 800;
     private float screenHeight = 600;
     private Texture player = new Texture(Gdx.files.internal("obligator.png"));
     private Texture backround = new Texture(Gdx.files.internal("ground.png"));
-
-    private BitmapFont font = new BitmapFont();
+    private Texture sky = new Texture(Gdx.files.internal("sky.png"));
 
     private MyGame game;
     private Viewport gamePort;
+    private Ground ground;
+    public final int WORLD_WIDTH = 8000; // full game world width
+    public final int WORLD_HEIGHT = 800; // keep same height as camera
+    private final int GROUND_HEIGHT = 50;
 
     public GameScreen(MyGame game) {
         this.game = game;
+
         camera = new OrthographicCamera();
         camera.setToOrtho(false, screenWidth, screenHeight);
+        camera.position.set(400, WORLD_HEIGHT / 2, 0); // start cam on left side
         gamePort = new FitViewport(1000, 800, camera);
-        gamePort.apply();
 
+        tourist = new Player(100, 50);
+        ground = new Ground(0, 0, WORLD_WIDTH, GROUND_HEIGHT);
 
-        /*
-         * backround = new Texture(Gdx.files.internal("ground.png"));
-         * player = new Player(100, 100);
-         * ground = new Ground(0, 0, screenWidth, 50); // Bakken starter på y=50
-         * controller = new GameController(player, ground);
-         * 
-         */
+        // controller = new GameController(player, ground);
     }
 
     @Override
@@ -57,17 +55,25 @@ public class GameScreen implements Screen {
 
     @Override
     public void render(float deltaTime) {
+
         // controller.handleInput(deltaTime);
-        Gdx.gl.glClearColor(173.0f/255.0f, 216.0f/255.0f, 231.0f/255.0f, 1.0f);
+        Gdx.gl.glClearColor(173.0f / 255.0f, 216.0f / 255.0f, 231.0f / 255.0f, 1.0f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+
         gamePort.apply();
         game.batch.setProjectionMatrix(camera.combined);
         game.batch.begin();
 
         float backroundRatio = backround.getWidth() / (float) backround.getHeight();
-        float backroundHeight = gamePort.getWorldHeight()/2;
+        float backroundHeight = gamePort.getWorldHeight() / 2;
         float backroundWidth = backroundHeight * backroundRatio;
-        game.batch.draw(backround,(gamePort.getWorldWidth() - backroundWidth)/2, 0, backroundWidth, backroundHeight);
+
+        for (int i = 0; i < WORLD_WIDTH; i += backround.getWidth()) {
+            game.batch.draw(sky, i, WORLD_HEIGHT - sky.getHeight(), sky.getWidth(), sky.getHeight());
+            game.batch.draw(backround, (gamePort.getWorldWidth() - backroundWidth) / 2, 0, backroundWidth,
+                    backroundHeight);
+
+        }
         game.batch.draw(player, 0, 0);
         game.batch.end();
 
@@ -103,7 +109,6 @@ public class GameScreen implements Screen {
     @Override
     public void dispose() {
         // batch.dispose();
-        // backround.dispose();
         // player.dispose();
     }
 }

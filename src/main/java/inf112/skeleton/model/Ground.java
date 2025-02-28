@@ -8,7 +8,6 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 
 public class Ground {
     private float x, y, width, height;
-    private Texture texture;
 
 
     public Ground(float x, float y, float width, float height) {
@@ -16,7 +15,6 @@ public class Ground {
         this.y = y;
         this.width = width;
         this.height = height;
-        this.texture = new Texture("ground.png");
     }
 
     public boolean checkCollision(float playerX, float playerY, float playerWidth, float playerHeight) {
@@ -25,13 +23,7 @@ public class Ground {
                 playerY < y + height && playerY + playerHeight > y;
     }
 
-    public void render(SpriteBatch batch) {
-        batch.begin();
-        batch.draw(texture, x, y, width, height);
-        batch.end();
-    }
 
-   public void dispose(){
-        texture.dispose();
-    }
+    public float getY() {return y;}
+    public float getHeight(){return height;}
 }
