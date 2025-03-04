@@ -26,7 +26,7 @@ public class GameScreen implements Screen {
     private Texture suitcasePicture = new Texture(Gdx.files.internal("suitcase.png"));
     private Suitcase suitcase = new Suitcase(new Position(500,50));;
 
-    private Texture oldLadyPicture = new Texture(Gdx.files.internal("obligator.png"));
+    private Texture oldLadyPicture = new Texture(Gdx.files.internal("oldlady.png"));
     private OldLady oldLady= new OldLady(new Position(300,50), 200, 20);
 
     private BitmapFont font = new BitmapFont();
