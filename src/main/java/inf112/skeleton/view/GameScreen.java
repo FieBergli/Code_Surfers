@@ -8,8 +8,7 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
-import inf112.skeleton.controller.GameController;
-import inf112.skeleton.model.Ground;
+import inf112.skeleton.model.*;
 import inf112.skeleton.model.OldLady;
 import org.lwjgl.opengl.GL20;
 import inf112.skeleton.app.MyGame;
@@ -23,6 +22,7 @@ public class GameScreen implements Screen {
     private static float screenHeight = 600;
     public static Texture playerTexture = new Texture(Gdx.files.internal("obligator.png"));
     private Texture backround = new Texture(Gdx.files.internal("ground.png"));
+    private Texture suitcase = new Texture(Gdx.files.internal("suitcase.png"));
 
     private Texture oldLadyPicture = new Texture(Gdx.files.internal("obligator.png"));
     private OldLady oldLady= new OldLady(400, 100, 100);
@@ -47,7 +47,8 @@ public class GameScreen implements Screen {
          * controller = new GameController(player, ground);
          *
          */
-
+        OldLady oldLady1 = new OldLady(new Position(10,10), 50 , 100);
+        Suitcase suitcase = new Suitcase(new Position(150,50));
 
     }
 
@@ -71,6 +72,7 @@ public class GameScreen implements Screen {
 
         game.batch.draw(backround,(gamePort.getWorldWidth() - backroundWidth)/2, 0, backroundWidth, backroundHeight);
         game.batch.draw(playerTexture, 0, 0);
+        game.batch.draw(suitcase, 0, 0);
 
         game.batch.draw(oldLadyPicture, oldLady.startPosition(), oldLady.getY(), oldLady.getWidth(), oldLady.getHeight());
         game.batch.draw(oldLadyPicture, oldLady1.startPosition(), oldLady1.getY(), oldLady1.getWidth(), oldLady1.getHeight());
@@ -111,7 +113,6 @@ public class GameScreen implements Screen {
         // batch.dispose();
         // backround.dispose();
         // player.dispose();
-        oldLadyPicture.dispose();
     }
 
     public static float getScreenHeight() {
