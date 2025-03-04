@@ -11,7 +11,7 @@ import org.lwjgl.opengl.GL20;
 import inf112.skeleton.app.MyGame;
 
 public class GameScreen implements Screen {
-    private OrthographicCamera camera; // bruker for å lage 2D 'kamera' kontrollerer hva som vises på skjerm
+    public static OrthographicCamera camera; // bruker for å lage 2D 'kamera' kontrollerer hva som vises på skjerm
     private Player player;
     private GameController controller;
 
@@ -24,7 +24,7 @@ public class GameScreen implements Screen {
 
     private MyGame game;
     private Viewport gamePort;
-    public final int WORLD_WIDTH = 8000; // full game world width
+    public static final int WORLD_WIDTH = 8000; // full game world width
     public final int WORLD_HEIGHT = 800; // keep same height as camera
     private final int GROUND_HEIGHT = 50;
 
@@ -82,11 +82,18 @@ public class GameScreen implements Screen {
     }
 
     private void updateCamera(){
-        camera.position.x = player.getPosition().getX();
+        if (player.getPosition().getX() > camera.position.x) {
+            camera.position.x = player.getPosition().getX();
+        }
 
         clampCamera();
         camera.update();
     }
+
+    public static float getCameraX() {
+        return camera.position.x;
+    }
+
     private void clampCamera(){
         float halfViewportWidth = camera.viewportWidth / 2;
 

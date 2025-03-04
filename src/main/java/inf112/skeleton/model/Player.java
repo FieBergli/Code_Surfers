@@ -23,7 +23,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     // variables for jumping:
     private float velocityY = 0;
     private boolean isJumping = false;
-    private final int jumpStrength = (int) GameScreen.getScreenHeight()/60;
+    private final int jumpStrength = (int) GameScreen.getScreenHeight()/30;
     private final float gravityForce = 0.5f;
 
 
@@ -71,6 +71,10 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
     @Override
     public void move(int deltaX) {
+        if (deltaX < 0 && position.getX() <= GameScreen.getCameraX() - (GameScreen.getScreenWidth() / 2) - playerTextureLeft.getWidth()) {
+            deltaX = 0;
+        }
+
         int newX = position.getX() + deltaX * speed;
         Position newPos = new Position(newX, position.getY());
 
