@@ -1,13 +1,10 @@
 package inf112.skeleton.model;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.math.Rectangle;
-import com.badlogic.gdx.Screen;
-import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import inf112.skeleton.controller.ControllablePlayerModel;
 import inf112.skeleton.view.GameScreen;
+import inf112.skeleton.view.ViewablePlayerModel;
 
 /**
  * Denne klassen holder spillerens posisjon og har en move() metode for å flytte
@@ -17,7 +14,10 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     private Position position;
     private final int speed = 5; // dette er piksler per sekund
 
-    private final Texture player;
+    private Texture playerTextureLeft;
+    private Texture playerTextureRight;
+
+    private Texture currentPlayerTexture;
 
     // for å bruke til jump
     private int gravity;
@@ -25,7 +25,9 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
     public Player(int startX, int startY) {
         this.position = new Position(startX, startY);
-        this.player = GameScreen.playerTexture;
+        this.playerTextureLeft = new Texture("touristLeft.png");
+        this.playerTextureRight = new Texture("touristRight.png");
+        this.currentPlayerTexture = playerTextureRight;
         this.gravity = (int) GameScreen.getScreenHeight() / 50;
         this.jump = (int) GameScreen.getScreenHeight() / 10;
     }
@@ -33,13 +35,14 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
 
     public void render(SpriteBatch batch) {
-        batch.begin();
-        batch.draw(player, position.getX(), position.getY());
-        batch.end();
+        //batch.begin();
+        batch.draw(currentPlayerTexture, position.getX(), position.getY());
+        //batch.end();
     }
 
     public void dispose() {
-        player.dispose();
+        playerTextureLeft.dispose();
+        playerTextureRight.dispose();
     }
 
     @Override
@@ -65,6 +68,13 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         if (checkIfInScreen(newPos)) {
             position = newPos;
         }
+
+        if (deltaX > 0) {
+            currentPlayerTexture = playerTextureRight;
+        } else if (deltaX < 0) {
+            currentPlayerTexture = playerTextureLeft;
+        }
+
     }
 
     @Override
