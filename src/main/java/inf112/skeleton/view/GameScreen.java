@@ -9,9 +9,7 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import inf112.skeleton.controller.GameController;
-import inf112.skeleton.model.Ground;
-import inf112.skeleton.model.OldLady;
-import inf112.skeleton.model.Player;
+import inf112.skeleton.model.*;
 import org.lwjgl.opengl.GL20;
 import inf112.skeleton.app.MyGame;
 
@@ -44,7 +42,8 @@ public class GameScreen implements Screen {
          * controller = new GameController(player, ground);
          *
          */
-        OldLady oldLady1 = new OldLady(10, 30, 100);
+        OldLady oldLady1 = new OldLady(new Position(10,10), 50 , 100);
+        Suitcase suitcase = new Suitcase(new Position(150,50));
 
     }
 
