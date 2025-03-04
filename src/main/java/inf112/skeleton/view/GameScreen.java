@@ -5,10 +5,8 @@ import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.math.Rectangle;
 
 import com.badlogic.gdx.utils.viewport.FitViewport;
-import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import inf112.skeleton.controller.GameController;
 import inf112.skeleton.model.Ground;
@@ -18,13 +16,12 @@ import inf112.skeleton.app.MyGame;
 
 public class GameScreen implements Screen {
     private OrthographicCamera camera; // bruker for å lage 2D 'kamera' kontrollerer hva som vises på skjerm
-    // private Player player;
     // private GameController controller;
     // private Ground ground;
     // private Texture backround;
-    private float screenWidth = 800;
-    private float screenHeight = 600;
-    private Texture player = new Texture(Gdx.files.internal("obligator.png"));
+    private static float screenWidth = 800;
+    private static float screenHeight = 600;
+    public static Texture playerTexture = new Texture(Gdx.files.internal("obligator.png"));
     private Texture backround = new Texture(Gdx.files.internal("ground.png"));
 
     private Texture oldLadyPicture = new Texture(Gdx.files.internal("obligator.png"));
@@ -71,8 +68,9 @@ public class GameScreen implements Screen {
         float backroundRatio = backround.getWidth() / (float) backround.getHeight();
         float backroundHeight = gamePort.getWorldHeight()/2;
         float backroundWidth = backroundHeight * backroundRatio;
+
         game.batch.draw(backround,(gamePort.getWorldWidth() - backroundWidth)/2, 0, backroundWidth, backroundHeight);
-        game.batch.draw(player, 0, 0);
+        game.batch.draw(playerTexture, 0, 0);
 
         game.batch.draw(oldLadyPicture, oldLady.startPosition(), oldLady.getY(), oldLady.getWidth(), oldLady.getHeight());
         game.batch.draw(oldLadyPicture, oldLady1.startPosition(), oldLady1.getY(), oldLady1.getWidth(), oldLady1.getHeight());
@@ -114,5 +112,13 @@ public class GameScreen implements Screen {
         // backround.dispose();
         // player.dispose();
         oldLadyPicture.dispose();
+    }
+
+    public static float getScreenHeight() {
+        return screenHeight;
+    }
+
+    public static float getScreenWidth() {
+        return screenWidth;
     }
 }
