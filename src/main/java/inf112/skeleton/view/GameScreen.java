@@ -22,11 +22,13 @@ public class GameScreen implements Screen {
     private static float screenHeight = 600;
     public static Texture playerTexture = new Texture(Gdx.files.internal("obligator.png"));
     private Texture backround = new Texture(Gdx.files.internal("ground.png"));
-    private Texture suitcase = new Texture(Gdx.files.internal("suitcase.png"));
+    private Texture suitcasePicture = new Texture(Gdx.files.internal("suitcase.png"));
 
     private Texture oldLadyPicture = new Texture(Gdx.files.internal("obligator.png"));
-    private OldLady oldLady= new OldLady(400, 100, 100);
-    private OldLady oldLady1= new OldLady(600, 130, 100);
+    private OldLady oldLady= new OldLady(new Position(10,10), 130, 100);
+
+    // Lager et koffert objekt
+    private Suitcase suitcase = new Suitcase(new Position(400,50));;
 
     private BitmapFont font = new BitmapFont();
     private MyGame game;
@@ -47,8 +49,6 @@ public class GameScreen implements Screen {
          * controller = new GameController(player, ground);
          *
          */
-        OldLady oldLady1 = new OldLady(new Position(10,10), 50 , 100);
-        Suitcase suitcase = new Suitcase(new Position(150,50));
 
     }
 
@@ -72,10 +72,10 @@ public class GameScreen implements Screen {
 
         game.batch.draw(backround,(gamePort.getWorldWidth() - backroundWidth)/2, 0, backroundWidth, backroundHeight);
         game.batch.draw(playerTexture, 0, 0);
-        game.batch.draw(suitcase, 0, 0);
 
-        game.batch.draw(oldLadyPicture, oldLady.startPosition(), oldLady.getY(), oldLady.getWidth(), oldLady.getHeight());
-        game.batch.draw(oldLadyPicture, oldLady1.startPosition(), oldLady1.getY(), oldLady1.getWidth(), oldLady1.getHeight());
+        // Tegner en koffert på gitt posisjon
+        game.batch.draw(suitcasePicture, suitcase.getPosition().getX(), suitcase.getPosition().getY(), suitcase.getWidth() ,suitcase.getHeight());
+
         game.batch.end();
 
         game.batch.setProjectionMatrix(camera.combined);
