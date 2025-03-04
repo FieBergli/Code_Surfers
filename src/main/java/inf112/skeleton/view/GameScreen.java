@@ -19,13 +19,13 @@ import inf112.skeleton.app.MyGame;
 
 public class GameScreen implements Screen {
     private OrthographicCamera camera; // bruker for å lage 2D 'kamera' kontrollerer hva som vises på skjerm
-    // private Player player;
+    private Player player = new Player(0, 0);
     // private GameController controller;
     // private Ground ground;
     // private Texture backround;
     private float screenWidth = 800;
     private float screenHeight = 600;
-    private Texture player = new Texture(Gdx.files.internal("obligator.png"));
+    public static Texture playerTexture = new Texture(Gdx.files.internal("obligator.png"));
     private Texture backround = new Texture(Gdx.files.internal("ground.png"));
 
     private BitmapFont font = new BitmapFont();
@@ -67,8 +67,10 @@ public class GameScreen implements Screen {
         float backroundRatio = backround.getWidth() / (float) backround.getHeight();
         float backroundHeight = gamePort.getWorldHeight()/2;
         float backroundWidth = backroundHeight * backroundRatio;
+
+        //player.update(ground);
         game.batch.draw(backround,(gamePort.getWorldWidth() - backroundWidth)/2, 0, backroundWidth, backroundHeight);
-        game.batch.draw(player, 0, 0);
+        game.batch.draw(playerTexture, 0, 0);
         game.batch.end();
 
         game.batch.setProjectionMatrix(camera.combined);

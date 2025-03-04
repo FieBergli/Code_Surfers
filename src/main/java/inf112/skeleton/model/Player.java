@@ -17,19 +17,20 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     private int x, y;
     private final int speed = 5; // dette er piksler per sekund
 
-    private Texture texture;
-    private Rectangle box;
+    private final Texture player;
+    private final Rectangle box;
 
     // for å bruke til jump
     private int velocityY = 0;
-    private int accelerationY = 1;
-    private int jump = -6;
+    private int gravity = -1;
+    private int jump = 6;
+
 
     public Player(int startX, int startY) {
         this.x = startX;
         this.y = startY;
-        this.texture = new Texture(Gdx.files.internal("obligator.png"));
-        this.box = new Rectangle(1, 1, texture.getWidth(), texture.getHeight());
+        this.player = GameScreen.playerTexture;
+        this.box = new Rectangle(x, y, player.getWidth(), player.getHeight());
     }
 
     // Metode for å sjekke om spilleren er innenfor skjermens grenser
@@ -42,12 +43,12 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
     public void render(SpriteBatch batch) {
         batch.begin();
-        batch.draw(texture, x, y);
+        batch.draw(player, x, y);
         batch.end();
     }
 
     public void dispose() {
-        texture.dispose();
+        player.dispose();
     }
 
     @Override
@@ -58,7 +59,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     }
 
     public void update(Ground ground) {
-        velocityY += accelerationY;
+        velocityY += gravity;
         y += velocityY;
 
         if (y <= ground.getHeight()) {
@@ -66,6 +67,10 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
             //render something
             velocityY = 0;
         }
+    }
+
+    public void getPlayerPosition() {
+
     }
 
     @Override
