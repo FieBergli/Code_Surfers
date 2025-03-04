@@ -8,6 +8,9 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Rectangle;
 
+import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.gdx.utils.viewport.ScreenViewport;
+import com.badlogic.gdx.utils.viewport.Viewport;
 import inf112.skeleton.controller.GameController;
 import inf112.skeleton.model.Ground;
 import inf112.skeleton.model.Player;
@@ -20,20 +23,23 @@ public class GameScreen implements Screen {
     // private GameController controller;
     // private Ground ground;
     // private Texture backround;
-    private int SCREEN_WIDTH = 800;
-    private int SCREEN_HEIGHT = 600;
+    private float screenWidth = 800;
+    private float screenHeight = 600;
     private Texture player = new Texture(Gdx.files.internal("obligator.png"));
     private Texture backround = new Texture(Gdx.files.internal("ground.png"));
 
     private BitmapFont font = new BitmapFont();
 
     private MyGame game;
+    private Viewport gamePort;
 
     public GameScreen(MyGame game) {
         this.game = game;
-
         camera = new OrthographicCamera();
-        camera.setToOrtho(false, SCREEN_WIDTH, SCREEN_HEIGHT);
+        camera.setToOrtho(false, screenWidth, screenHeight);
+        gamePort = new FitViewport(1000, 800, camera);
+        gamePort.apply();
+
 
         /*
          * backround = new Texture(Gdx.files.internal("ground.png"));
@@ -51,15 +57,17 @@ public class GameScreen implements Screen {
 
     @Override
     public void render(float deltaTime) {
-
         // controller.handleInput(deltaTime);
-
-        Gdx.gl.glClearColor(0, 0, 0, 1);
+        Gdx.gl.glClearColor(173.0f/255.0f, 216.0f/255.0f, 231.0f/255.0f, 1.0f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+        gamePort.apply();
+        game.batch.setProjectionMatrix(camera.combined);
         game.batch.begin();
-        font.draw(game.batch, "Fie er søt", 200, 200);
-        font.setColor(0, 0, 1, 0);
-        game.batch.draw(backround, 0, 0);
+
+        float backroundRatio = backround.getWidth() / (float) backround.getHeight();
+        float backroundHeight = gamePort.getWorldHeight()/2;
+        float backroundWidth = backroundHeight * backroundRatio;
+        game.batch.draw(backround,(gamePort.getWorldWidth() - backroundWidth)/2, 0, backroundWidth, backroundHeight);
         game.batch.draw(player, 0, 0);
         game.batch.end();
 
@@ -76,7 +84,8 @@ public class GameScreen implements Screen {
 
     @Override
     public void resize(int width, int height) {
-
+        gamePort.update(width, height, true);
+        camera.position.set(camera.viewportWidth / 2, camera.viewportHeight / 2, 0);
     }
 
     @Override
@@ -98,11 +107,11 @@ public class GameScreen implements Screen {
         // player.dispose();
     }
 
-    public int getScreenHeight() {
-        return this.SCREEN_HEIGHT;
+    public float getScreenHeight() {
+        return this.screenHeight;
     }
 
-    public int getScreenWidth() {
-        return this.SCREEN_WIDTH;
+    public float getScreenWidth() {
+        return this.screenWidth;
     }
 }
