@@ -13,36 +13,37 @@ public class Suitcase implements Obstacle {
     public Suitcase(int startPosition, int endPosition) {
         this.startPosition = startPosition;
         this.endPosition = endPosition;
+        this.speed = speed;
     }
 
     @Override
     public int startPosition() {
-        return 0;
+        return startPosition;
     }
 
     @Override
     public int endPosition() {
-        return 0;
+        return endPosition;
     }
 
     @Override
     public int speed() {
-        return 0;
+        return speed;
     }
 
     @Override
     public int getDistance() {
-        return 0;
+        return endPosition - startPosition;
     }
 
     @Override
     public int getWidth() {
-        return 0;
+        return width;
     }
 
     @Override
     public int getHeight() {
-        return 0;
+        return height;
     }
 
     @Override
