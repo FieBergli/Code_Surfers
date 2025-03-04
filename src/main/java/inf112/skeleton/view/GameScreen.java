@@ -5,21 +5,15 @@ import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.math.Rectangle;
 
 import com.badlogic.gdx.utils.viewport.FitViewport;
-import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
-import inf112.skeleton.controller.GameController;
-import inf112.skeleton.model.Ground;
 import inf112.skeleton.model.Player;
 import org.lwjgl.opengl.GL20;
 import inf112.skeleton.app.MyGame;
 
 public class GameScreen implements Screen {
     private OrthographicCamera camera; // bruker for å lage 2D 'kamera' kontrollerer hva som vises på skjerm
-    private Player player = new Player(0, 0);
     // private GameController controller;
     // private Ground ground;
     // private Texture backround;

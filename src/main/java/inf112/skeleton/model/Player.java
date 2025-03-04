@@ -14,23 +14,28 @@ import inf112.skeleton.view.GameScreen;
  * den
  */
 public class Player implements ViewablePlayerModel, ControllablePlayerModel {
-    private int x, y;
+    //private int x, y;
+    private Position position;
     private final int speed = 5; // dette er piksler per sekund
 
     private final Texture player;
-    private final Rectangle box;
+    //private final Rectangle box;
 
     // for å bruke til jump
     private int velocityY = 0;
-    private int gravity = -1;
-    private int jump = 6;
+    private int gravity;
+    private int jump;
 
 
     public Player(int startX, int startY) {
-        this.x = startX;
-        this.y = startY;
+        this.position = new Position(startX, startY);
         this.player = GameScreen.playerTexture;
-        this.box = new Rectangle(x, y, player.getWidth(), player.getHeight());
+        //this.box = new Rectangle(x, y, player.getWidth(), player.getHeight());
+    }
+
+    public void calculateGravityJump(GameScreen screen) {
+        gravity = (int) screen.getScreenHeight() / 50;
+        jump = (int) screen.getScreenHeight() / 10;
     }
 
     // Metode for å sjekke om spilleren er innenfor skjermens grenser
@@ -43,7 +48,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
     public void render(SpriteBatch batch) {
         batch.begin();
-        batch.draw(player, x, y);
+        batch.draw(player, position.getX(), position.getY());
         batch.end();
     }
 
@@ -54,18 +59,13 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     @Override
     public void jump() {
         if (isOnPlatformGround()) {
-            velocityY = jump;
+            position.setY(position.getY() + jump);
         }
     }
 
-    public void update(Ground ground) {
-        velocityY += gravity;
-        y += velocityY;
-
-        if (y <= ground.getHeight()) {
-            y = ground.getHeight();
-            //render something
-            velocityY = 0;
+    public void gravity() {
+        if (!isOnPlatformGround()){
+            position.setY(position.getY() - gravity);
         }
     }
 
