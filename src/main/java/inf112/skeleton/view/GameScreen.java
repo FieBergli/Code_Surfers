@@ -4,25 +4,24 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
 
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
+import inf112.skeleton.controller.GameController;
 import inf112.skeleton.model.Player;
 import org.lwjgl.opengl.GL20;
 import inf112.skeleton.app.MyGame;
 
 public class GameScreen implements Screen {
-    private OrthographicCamera camera; // bruker for å lage 2D 'kamera' kontrollerer hva som vises på skjerm
-    // private GameController controller;
-    // private Ground ground;
-    // private Texture backround;
-    private static float screenWidth = 800;
-    private static float screenHeight = 600;
-    public static Texture playerTexture = new Texture(Gdx.files.internal("obligator.png"));
-    private Texture backround = new Texture(Gdx.files.internal("ground.png"));
 
-    private BitmapFont font = new BitmapFont();
+    private OrthographicCamera camera; // bruker for å lage 2D 'kamera' kontrollerer hva som vises på skjerm
+    private Player player;
+    private GameController controller;
+
+    private static float SCREENWIDTH = 800;
+    private static float SCREENHEIGHT = 600;
+
+    private Texture backround = new Texture(Gdx.files.internal("bybanePink.png"));
 
     private MyGame game;
     private Viewport gamePort;
@@ -30,28 +29,21 @@ public class GameScreen implements Screen {
     public GameScreen(MyGame game) {
         this.game = game;
         camera = new OrthographicCamera();
-        camera.setToOrtho(false, screenWidth, screenHeight);
+        camera.setToOrtho(false, SCREENWIDTH, SCREENHEIGHT);
         gamePort = new FitViewport(1000, 800, camera);
         gamePort.apply();
 
-
-        /*
-         * backround = new Texture(Gdx.files.internal("ground.png"));
-         * player = new Player(100, 100);
-         * ground = new Ground(0, 0, screenWidth, 50); // Bakken starter på y=50
-         * controller = new GameController(player, ground);
-         * 
-         */
+        this.player = new Player(1, 20);
+        this.controller = new GameController(player);
     }
 
     @Override
     public void show() {
-
     }
 
     @Override
     public void render(float deltaTime) {
-        // controller.handleInput(deltaTime);
+        controller.handleInput((int)deltaTime);
         Gdx.gl.glClearColor(173.0f/255.0f, 216.0f/255.0f, 231.0f/255.0f, 1.0f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         gamePort.apply();
@@ -62,20 +54,12 @@ public class GameScreen implements Screen {
         float backroundHeight = gamePort.getWorldHeight()/2;
         float backroundWidth = backroundHeight * backroundRatio;
 
-        //player.update(ground);
         game.batch.draw(backround,(gamePort.getWorldWidth() - backroundWidth)/2, 0, backroundWidth, backroundHeight);
-        game.batch.draw(playerTexture, 0, 0);
+        player.render(game.batch);
+
         game.batch.end();
 
         game.batch.setProjectionMatrix(camera.combined);
-
-        // shapeRenderer.rect(player.getX(), player.getY(), 50, 50);
-        // Tegn spilleren
-        // player.render(game.batch);
-        // shapeRenderer.rect(player.getX(), player.getY(), 50, 50);
-        // Tegn bakken
-        // ground.render(game.batch);
-
     }
 
     @Override
@@ -98,16 +82,15 @@ public class GameScreen implements Screen {
 
     @Override
     public void dispose() {
-        // batch.dispose();
-        // backround.dispose();
-        // player.dispose();
+        backround.dispose(); // Frigjør bakgrunnsteksturen
+        player.dispose();    // Frigjør ressurser i Player, hvis den har dispose()
     }
 
     public static float getScreenHeight() {
-        return screenHeight;
+        return SCREENHEIGHT;
     }
 
     public static float getScreenWidth() {
-        return screenWidth;
+        return SCREENWIDTH;
     }
 }
