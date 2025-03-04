@@ -28,8 +28,8 @@ public class GameScreen implements Screen {
     private Texture backround = new Texture(Gdx.files.internal("ground.png"));
 
     private Texture oldLadyPicture = new Texture(Gdx.files.internal("obligator.png"));
-    private OldLady oldLady= new OldLady(300, 30, 100);
-    private OldLady oldLady1= new OldLady(200, 130, 100);
+    private OldLady oldLady= new OldLady(400, 100, 100);
+    private OldLady oldLady1= new OldLady(600, 130, 100);
 
     private BitmapFont font = new BitmapFont();
     private MyGame game;
