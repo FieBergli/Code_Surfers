@@ -1,66 +1,121 @@
 package inf112.skeleton.model;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import inf112.skeleton.controller.ControllablePlayerModel;
 import inf112.skeleton.view.GameScreen;
 
 /**
  * Denne klassen holder spillerens posisjon og har en move() metode for å flytte
  * den
  */
-public class Player {
-    private float x, y;
-    private final float speed = 5; // dette er piksler per sekund
+public class Player implements ViewablePlayerModel, ControllablePlayerModel {
+    private Position position;
+    private final int speed = 5; // dette er piksler per sekund
 
-    private Texture texture;
+    private final Texture player;
 
-    public Player(float startX, float startY) {
-        this.x = startX;
-        this.y = startY;
-        this.texture = new Texture(Gdx.files.internal("obligator.png"));
+    // for å bruke til jump
+    private int gravity;
+    private int jump;
+
+    public Player(int startX, int startY) {
+        this.position = new Position(startX, startY);
+        this.player = GameScreen.playerTexture;
+        this.gravity = (int) GameScreen.getScreenHeight() / 50;
+        this.jump = (int) GameScreen.getScreenHeight() / 10;
     }
 
-    public void move(float deltaX, float deltaY, Ground ground) {
-        float newX = x + deltaX * speed;
-        float newY = y + deltaY * speed;
 
-        if (ground.checkCollision(newX, newY, 50, 50)) {
-            newY = ground.getY() + ground.getHeight();
-        }
-
-        // Sjekk om spilleren er innenfor skjermen
-        if (checkIfInScreen(newX, newY)) {
-            this.x = newX;
-            this.y = newY;
-        }
-
-    }
-
-    // Metode for å sjekke om spilleren er innenfor skjermens grenser
-    public boolean checkIfInScreen(float newX, float newY) {
-        // float screenWidth = gameScreen.getScreenWidth();
-        // float screenHeight = gameScreen.getScreenHeight();
-        // TODO: gjør høyde og bredde ikke hardkoda
-        return newX >= 0 && newX + 50 <= 8000 && newY >= 0 && newY + 50 <= 600;
-    }
 
     public void render(SpriteBatch batch) {
-        batch.draw(texture, x, y);
-    }
-
-    public float getX() {
-        return x;
-    }
-
-    public float getY() {
-        return y;
+        batch.begin();
+        batch.draw(player, position.getX(), position.getY());
+        batch.end();
     }
 
     public void dispose() {
-        texture.dispose();
+        player.dispose();
     }
 
+    @Override
+    public void jump() {
+        Position newPos = new Position(position.getX(), position.getY() + jump);
+        if (isOnPlatformGround() && isLegalMove(newPos)) {
+            position = newPos;
+        }
+    }
+
+    public void gravity() {
+        if (!isOnPlatformGround()){
+            position.setY(position.getY() - gravity);
+        }
+    }
+
+
+    @Override
+    public void move(int deltaX) {
+        int newX = position.getX() + deltaX * speed;
+        Position newPos = new Position(newX, position.getY());
+
+        if (checkIfInScreen(newPos)) {
+            position = newPos;
+        }
+    }
+
+    @Override
+    public GameState getGameState() {
+        return null;
+    }
+
+    @Override
+    public GameState setGameState(GameState newState) {
+        return null;
+    }
+
+    @Override
+    public Position getPosition() {
+        return this.position;
+    }
+
+    @Override
+    public boolean isAlive() {
+        return false;
+    }
+
+    @Override
+    public int getLives() {
+        return 0;
+    }
+
+    @Override
+    public boolean isOnPlatformGround() {
+        return false;
+    }
+
+    @Override
+    public boolean isLegalMove(Position pos) {
+        return checkIfInScreen(pos);
+    }
+
+    // Metode for å sjekke om spilleren er innenfor skjermens grenser
+    private boolean checkIfInScreen(Position pos) {
+        // float screenWidth = gameScreen.getScreenWidth();
+        // float screenHeight = gameScreen.getScreenHeight();
+        // TODO: gjør høyde og bredde ikke hardkoda
+        //return newX >= 0 && newX + 50 <= screen.getScreenWidth() && newY >= 0 && newY + 50 <= screen.getScreenHeight();
+        return true;
+    }
+
+
+    private void restrictMovement() {
+    }
+
+    private boolean isPlayerOutOfBounds() {
+        return true;
+    }
 }
