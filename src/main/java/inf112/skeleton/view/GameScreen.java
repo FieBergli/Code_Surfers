@@ -22,6 +22,7 @@ public class GameScreen implements Screen {
     private static float screenHeight = 600;
     public static Texture playerTexture = new Texture(Gdx.files.internal("obligator.png"));
     private Texture backround = new Texture(Gdx.files.internal("ground.png"));
+    private Texture suitcase = new Texture(Gdx.files.internal("suitcase.png"));
 
     private BitmapFont font = new BitmapFont();
     private MyGame game;
@@ -67,6 +68,7 @@ public class GameScreen implements Screen {
 
         game.batch.draw(backround,(gamePort.getWorldWidth() - backroundWidth)/2, 0, backroundWidth, backroundHeight);
         game.batch.draw(playerTexture, 0, 0);
+        game.batch.draw(suitcase, 0, 0);
         game.batch.end();
 
         game.batch.setProjectionMatrix(camera.combined);
