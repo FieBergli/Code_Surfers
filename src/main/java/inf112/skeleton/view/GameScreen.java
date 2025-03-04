@@ -1,13 +1,11 @@
 package inf112.skeleton.view;
-
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
-
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
+import inf112.skeleton.model.Ground;
 import inf112.skeleton.model.Player;
 import org.lwjgl.opengl.GL20;
 import inf112.skeleton.app.MyGame;
@@ -60,18 +58,9 @@ public class GameScreen implements Screen {
         gamePort.apply();
         game.batch.setProjectionMatrix(camera.combined);
         game.batch.begin();
-
-        float backroundRatio = backround.getWidth() / (float) backround.getHeight();
-        float backroundHeight = gamePort.getWorldHeight() / 2;
-        float backroundWidth = backroundHeight * backroundRatio;
-
         //player.update(ground);
-        for (int i = 0; i < WORLD_WIDTH; i += backround.getWidth()) {
-            game.batch.draw(sky, i, WORLD_HEIGHT - sky.getHeight(), sky.getWidth(), sky.getHeight());
-            game.batch.draw(backround, (gamePort.getWorldWidth() - backroundWidth) / 2, 0, backroundWidth,
-                    backroundHeight);
-        }
 
+        drawRollingBackround();
         game.batch.draw(playerTexture, 0, 0);
         game.batch.end();
 
@@ -84,6 +73,17 @@ public class GameScreen implements Screen {
         // Tegn bakken
         // ground.render(game.batch);
 
+    }
+    private void drawRollingBackround(){
+        float backroundRatio = backround.getWidth() / (float) backround.getHeight();
+        float backroundHeight = gamePort.getWorldHeight() / 2;
+        float backroundWidth = backroundHeight * backroundRatio;
+
+        for (int i = 0; i < WORLD_WIDTH; i += backround.getWidth()) {
+            game.batch.draw(sky, i, WORLD_HEIGHT - sky.getHeight(), sky.getWidth(), sky.getHeight());
+            game.batch.draw(backround, (gamePort.getWorldWidth() - backroundWidth) / 2, 0, backroundWidth,
+                    backroundHeight);
+        }
     }
 
     @Override
