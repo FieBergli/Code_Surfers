@@ -17,6 +17,7 @@ public class OldLady implements Obstacle{
         this.speed = speed;
     }
 
+
     @Override
     public Position getPosition() {
         return position;
