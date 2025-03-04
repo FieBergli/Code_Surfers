@@ -20,6 +20,7 @@ public class GameScreen implements Screen {
 
     private static float SCREENWIDTH = 800;
     private static float SCREENHEIGHT = 600;
+    private static int GROUNDHIGHT = (int) SCREENHEIGHT/100;
 
     private Texture backround = new Texture(Gdx.files.internal("bybanePink.png"));
 
@@ -33,7 +34,7 @@ public class GameScreen implements Screen {
         gamePort = new FitViewport(1000, 800, camera);
         gamePort.apply();
 
-        this.player = new Player(1, 20);
+        this.player = new Player(1, GROUNDHIGHT);
         this.controller = new GameController(player);
     }
 
@@ -93,4 +94,6 @@ public class GameScreen implements Screen {
     public static float getScreenWidth() {
         return SCREENWIDTH;
     }
+
+    public static float getGroundHight() {return GROUNDHIGHT; }
 }

@@ -11,25 +11,28 @@ import inf112.skeleton.view.ViewablePlayerModel;
  * den
  */
 public class Player implements ViewablePlayerModel, ControllablePlayerModel {
+
     private Position position;
-    private final int speed = 5; // dette er piksler per sekund
+    private final int speed = 5; // pixels
 
     private Texture playerTextureLeft;
     private Texture playerTextureRight;
 
     private Texture currentPlayerTexture;
 
-    // for å bruke til jump
-    private int gravity;
-    private int jump;
+    // variables for jumping:
+    private float velocityY = 0;
+    private boolean isJumping = false;
+    private final int jumpStrength = (int) GameScreen.getScreenHeight()/60;
+    private final float gravityForce = 0.5f;
+
 
     public Player(int startX, int startY) {
         this.position = new Position(startX, startY);
+
         this.playerTextureLeft = new Texture("touristLeft.png");
         this.playerTextureRight = new Texture("touristRight.png");
         this.currentPlayerTexture = playerTextureRight;
-        this.gravity = (int) GameScreen.getScreenHeight() / 50;
-        this.jump = (int) GameScreen.getScreenHeight() / 10;
     }
 
 
@@ -37,6 +40,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     public void render(SpriteBatch batch) {
         //batch.begin();
         batch.draw(currentPlayerTexture, position.getX(), position.getY());
+        gravity();
         //batch.end();
     }
 
@@ -47,18 +51,23 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
     @Override
     public void jump() {
-        Position newPos = new Position(position.getX(), position.getY() + jump);
-        if (isOnPlatformGround() && isLegalMove(newPos)) {
-            position = newPos;
+        if (!isJumping) {
+            velocityY = jumpStrength;  // Gir spilleren en start-hastighet oppover
+            isJumping = true;  // Hindrer nytt hopp før spilleren lander
         }
     }
 
     public void gravity() {
-        if (!isOnPlatformGround()){
-            position.setY(position.getY() - gravity);
+        if (!isOnPlatformGround() || velocityY > 0) {
+            velocityY -= gravityForce; // Reduser hastighet over tid (gravitasjon)
+            position.setY(position.getY() + (int) velocityY);
+        }
+
+        if (isOnPlatformGround() && velocityY <= 0) { // Nullstilles kun når spilleren lander naturlig
+            velocityY = 0;
+            isJumping = false;
         }
     }
-
 
     @Override
     public void move(int deltaX) {
@@ -74,7 +83,6 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         } else if (deltaX < 0) {
             currentPlayerTexture = playerTextureLeft;
         }
-
     }
 
     @Override
@@ -104,7 +112,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
     @Override
     public boolean isOnPlatformGround() {
-        return false;
+        return position.getY() == GameScreen.getGroundHight();
     }
 
     @Override
