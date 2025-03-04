@@ -1,6 +1,6 @@
-package inf112.skeleton.model;
+package inf112.skeleton.view;
 
-import com.badlogic.gdx.math.Rectangle;
+import inf112.skeleton.model.Position;
 
 public interface ViewablePlayerModel {
     /**
