@@ -69,8 +69,8 @@ public class GameScreen implements Screen {
         game.batch.draw(backround, 0, 0);
         game.batch.draw(player, 0, 0);
 
-        game.batch.draw(oldLadyPicture, oldLady.startPosition(), oldLady.endPosition(), oldLady.getWidth(), oldLady.getHeight());
-        game.batch.draw(oldLadyPicture, oldLady1.startPosition(), oldLady1.endPosition(), oldLady1.getWidth(), oldLady1.getHeight());
+        game.batch.draw(oldLadyPicture, oldLady.startPosition(), oldLady.getY(), oldLady.getWidth(), oldLady.getHeight());
+        game.batch.draw(oldLadyPicture, oldLady1.startPosition(), oldLady1.getY(), oldLady1.getWidth(), oldLady1.getHeight());
         game.batch.end();
 
         game.batch.setProjectionMatrix(camera.combined);

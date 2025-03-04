@@ -6,7 +6,9 @@ public class OldLady implements Obstacle{
     private int speed;
 
     private int width = 100;
-    private int height = 50;
+    private int height = 100;
+
+    private int y = 50;
 
     public OldLady(int startPosition, int endPosition, int speed) {
         this.startPosition = startPosition;
@@ -51,7 +53,7 @@ public class OldLady implements Obstacle{
 
     @Override
     public int getY() {
-        return 0;
+        return y;
     }
 
     @Override
