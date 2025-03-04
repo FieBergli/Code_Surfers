@@ -17,8 +17,8 @@ public class GameScreen implements Screen {
     // private GameController controller;
     // private Ground ground;
     // private Texture backround;
-    private float screenWidth = 800;
-    private float screenHeight = 600;
+    private static float screenWidth = 800;
+    private static float screenHeight = 600;
     public static Texture playerTexture = new Texture(Gdx.files.internal("obligator.png"));
     private Texture backround = new Texture(Gdx.files.internal("ground.png"));
 
@@ -103,11 +103,11 @@ public class GameScreen implements Screen {
         // player.dispose();
     }
 
-    public float getScreenHeight() {
-        return this.screenHeight;
+    public static float getScreenHeight() {
+        return screenHeight;
     }
 
-    public float getScreenWidth() {
-        return this.screenWidth;
+    public static float getScreenWidth() {
+        return screenWidth;
     }
 }

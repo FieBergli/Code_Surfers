@@ -4,23 +4,11 @@ import com.badlogic.gdx.math.Rectangle;
 
 public interface ViewablePlayerModel {
     /**
-     * Gets the player´s x-position
+     * Gets the player´s position
      *
-     * @return the x-position of the playerBox
+     * @return the position of the player
      */
-    int getX();
-
-    /**
-     * Gets the player´s y-position
-     *
-     * @return the y-position of the playerBox
-     */
-    int getY();
-
-    /**
-     * @return the box surrounding the player
-     */
-    Rectangle playerBox();
+    Position getPosition();
 
     /**
      * Checks if the player is alive
@@ -36,17 +24,5 @@ public interface ViewablePlayerModel {
      */
     int getLives();
 
-    /**
-     * Checks if the player is on solid ground
-     *
-     * @return boolean
-     */
-    boolean isOnPlatformGround();
-
-    /**
-     *
-     * @return
-     */
-    Object getSprite();
 
 }
