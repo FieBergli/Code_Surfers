@@ -130,7 +130,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         // float screenHeight = gameScreen.getScreenHeight();
         // TODO: gjør høyde og bredde ikke hardkoda
         //return newX >= 0 && newX + 50 <= screen.getScreenWidth() && newY >= 0 && newY + 50 <= screen.getScreenHeight();
-        return true;
+        return pos.getX() + playerTextureRight.getWidth() <= GameScreen.WORLD_WIDTH;
     }
 
 
