@@ -7,5 +7,5 @@ public interface Obstacle {
     int getWidth();
     int getHeight();
 
-    void move();
+    void move(float deltaTime);
 }

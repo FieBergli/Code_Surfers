@@ -22,13 +22,12 @@ public class GameScreen implements Screen {
     private static float screenHeight = 600;
     public static Texture playerTexture = new Texture(Gdx.files.internal("obligator.png"));
     private Texture backround = new Texture(Gdx.files.internal("ground.png"));
+
     private Texture suitcasePicture = new Texture(Gdx.files.internal("suitcase.png"));
+    private Suitcase suitcase = new Suitcase(new Position(500,50));;
 
     private Texture oldLadyPicture = new Texture(Gdx.files.internal("obligator.png"));
-    private OldLady oldLady= new OldLady(new Position(10,10), 130, 100);
-
-    // Lager et koffert objekt
-    private Suitcase suitcase = new Suitcase(new Position(400,50));;
+    private OldLady oldLady= new OldLady(new Position(300,50), 200, 20);
 
     private BitmapFont font = new BitmapFont();
     private MyGame game;
@@ -76,6 +75,9 @@ public class GameScreen implements Screen {
         // Tegner en koffert på gitt posisjon
         game.batch.draw(suitcasePicture, suitcase.getPosition().getX(), suitcase.getPosition().getY(), suitcase.getWidth() ,suitcase.getHeight());
 
+        // Tegner en gammel dame på gitt posisjon
+        game.batch.draw(oldLadyPicture, oldLady.getPosition().getX(), oldLady.getPosition().getY(), oldLady.getWidth() ,oldLady.getHeight());
+        oldLady.move(0.23F);
         game.batch.end();
 
         game.batch.setProjectionMatrix(camera.combined);

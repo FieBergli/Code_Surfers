@@ -30,7 +30,7 @@ public class Suitcase implements Obstacle {
     }
 
     @Override
-    public void move() {
+    public void move(float deltaTime) {
 
     }
 

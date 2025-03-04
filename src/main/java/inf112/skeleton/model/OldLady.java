@@ -7,8 +7,8 @@ public class OldLady implements Obstacle{
     private int speed;
 
     private int distance;
-    private int width = 100;
-    private int height = 50;
+    private int width = 150;
+    private int height = 150;
 
     public OldLady(Position startPos, int distance, int speed) {
         this.startPosition = startPos;
@@ -34,7 +34,12 @@ public class OldLady implements Obstacle{
     }
 
     @Override
-    public void move() {
+    public void move(float deltaTime) {
+        int newX = (int) ( position.getX() + speed * deltaTime);
+        position.setX(newX);
 
+        if (position.getX() >= startPosition.getX() + distance || position.getX() <= startPosition.getX()) {
+            speed = -speed;
+        }
     }
 }
