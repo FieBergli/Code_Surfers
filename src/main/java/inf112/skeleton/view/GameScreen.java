@@ -54,11 +54,6 @@ public class GameScreen implements Screen {
 
     }
 
-    //private void create(){
-    //  spriteRect = new Rectangle(100, 400, 200, 150);
-    //  spriteImage = new Texture(Gdx.files.internal("mario.jpg"));
-    //}
-
     @Override
     public void show() {
 
