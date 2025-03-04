@@ -47,26 +47,54 @@ public class GameScreen implements Screen {
         controller.handleInput((int)deltaTime);
         Gdx.gl.glClearColor(173.0f/255.0f, 216.0f/255.0f, 231.0f/255.0f, 1.0f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+        updateCamera();
+
         gamePort.apply();
         game.batch.setProjectionMatrix(camera.combined);
-        game.batch.begin();
 
+        game.batch.begin();
         drawRollingBackround();
         player.render(game.batch);
         game.batch.end();
 
-        game.batch.setProjectionMatrix(camera.combined);
     }
     private void drawRollingBackround(){
         float backroundRatio = backround.getWidth() / (float) backround.getHeight();
         float backroundHeight = gamePort.getWorldHeight() / 2;
         float backroundWidth = backroundHeight * backroundRatio;
 
-        for (int i = 0; i < WORLD_WIDTH; i += backround.getWidth()) {
-            game.batch.draw(sky, i, WORLD_HEIGHT - sky.getHeight(), sky.getWidth(), sky.getHeight());
-            game.batch.draw(backround, (gamePort.getWorldWidth() - backroundWidth) / 2, 0, backroundWidth,
-                    backroundHeight);
+        float cameraTravelled = camera.position.x - camera.viewportWidth/2;
+
+        int numBackrounds = (int) Math.ceil(WORLD_WIDTH/backroundWidth);
+
+        for (int i = 0; i < numBackrounds; i ++) {
+
+            float currentWidth = i * backroundWidth;
+            game.batch.draw(sky, currentWidth, WORLD_HEIGHT - sky.getHeight(), sky.getWidth(), sky.getHeight());
+            //check if end of game
+            if ((currentWidth + backroundWidth)> WORLD_WIDTH){
+                float remainingWidth = WORLD_WIDTH - currentWidth;
+                game.batch.draw(backround, currentWidth, 0, remainingWidth, backroundHeight);
+            }
+            game.batch.draw(backround, currentWidth,0, backroundWidth, backroundHeight);
         }
+    }
+
+    private void updateCamera(){
+        camera.position.x = player.getPosition().getX();
+
+        clampCamera();
+        camera.update();
+    }
+    private void clampCamera(){
+        float halfViewportWidth = camera.viewportWidth / 2;
+
+        // Define camera limits based on background size
+        float minCameraX = halfViewportWidth;
+        float maxCameraX = WORLD_WIDTH - halfViewportWidth;
+
+        // Clamp the camera position within world boundaries
+        camera.position.x = Math.max(minCameraX, Math.min(camera.position.x, maxCameraX));
     }
 
     @Override
