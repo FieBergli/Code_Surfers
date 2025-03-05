@@ -17,7 +17,7 @@ public class GameScreen implements Screen {
 
     private static float SCREENWIDTH = 800;
     private static float SCREENHEIGHT = 600;
-    private static int GROUNDHIGHT = (int) SCREENHEIGHT/100;
+    private static int GROUNDHIGHT = (int) SCREENHEIGHT/10;
 
     private Texture backround = new Texture(Gdx.files.internal("bybanePink.png"));
     private Texture sky = new Texture(Gdx.files.internal("sky.png"));
@@ -26,7 +26,6 @@ public class GameScreen implements Screen {
     private Viewport gamePort;
     public static final int WORLD_WIDTH = 8000; // full game world width
     public final int WORLD_HEIGHT = 800; // keep same height as camera
-    private final int GROUND_HEIGHT = 50;
 
     public GameScreen(MyGame game) {
         this.game = game;

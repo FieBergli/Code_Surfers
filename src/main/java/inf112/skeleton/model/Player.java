@@ -1,6 +1,7 @@
 package inf112.skeleton.model;
 
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import inf112.skeleton.controller.ControllablePlayerModel;
 import inf112.skeleton.view.GameScreen;
@@ -23,8 +24,9 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     // variables for jumping:
     private float velocityY = 0;
     private boolean isJumping = false;
-    private final int jumpStrength = (int) GameScreen.getScreenHeight()/30;
+    private final int jumpStrength = (int) GameScreen.getScreenHeight()/40;
     private final float gravityForce = 0.5f;
+    private Sprite sprite;
 
 
     public Player(int startX, int startY) {
@@ -32,6 +34,9 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
         this.playerTextureLeft = new Texture("touristLeft.png");
         this.playerTextureRight = new Texture("touristRight.png");
+        sprite = new Sprite(playerTextureRight);
+        sprite.setSize(120, 175);
+        sprite.setPosition(position.getX(), position.getY());
         this.currentPlayerTexture = playerTextureRight;
     }
 
@@ -39,7 +44,9 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
     public void render(SpriteBatch batch) {
         //batch.begin();
-        batch.draw(currentPlayerTexture, position.getX(), position.getY());
+        //batch.draw(currentPlayerTexture, position.getX(), position.getY());
+        sprite.draw(batch);
+        //sprite.setTexture(currentPlayerTexture);
         gravity();
         //batch.end();
     }
@@ -57,10 +64,14 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         }
     }
 
+    /**
+     * calculate the gravity that drags the player down when jumping
+     */
     public void gravity() {
         if (!isOnPlatformGround() || velocityY > 0) {
             velocityY -= gravityForce; // Reduser hastighet over tid (gravitasjon)
             position.setY(position.getY() + (int) velocityY);
+            sprite.setY(position.getY());
         }
 
         if (isOnPlatformGround() && velocityY <= 0) { // Nullstilles kun når spilleren lander naturlig
@@ -71,7 +82,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
     @Override
     public void move(int deltaX) {
-        if (deltaX < 0 && position.getX() <= GameScreen.getCameraX() - (GameScreen.getScreenWidth() / 2) - playerTextureLeft.getWidth()) {
+        if (deltaX < 0 && position.getX() <= GameScreen.getCameraX() - (GameScreen.getScreenWidth() / 2) - sprite.getWidth()) {
             deltaX = 0;
         }
 
@@ -80,6 +91,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
         if (checkIfInScreen(newPos)) {
             position = newPos;
+            sprite.setPosition(position.getX(), position.getY());
         }
 
         if (deltaX > 0) {
@@ -87,6 +99,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         } else if (deltaX < 0) {
             currentPlayerTexture = playerTextureLeft;
         }
+        sprite.setTexture(currentPlayerTexture);
     }
 
     @Override
@@ -124,13 +137,14 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         return checkIfInScreen(pos);
     }
 
-    // Metode for å sjekke om spilleren er innenfor skjermens grenser
+    /**
+     * Check if movement is outside the screen.
+     * player should not be able to move out of the screen.
+     * @param pos players position
+     * @return if player in screen
+     */
     private boolean checkIfInScreen(Position pos) {
-        // float screenWidth = gameScreen.getScreenWidth();
-        // float screenHeight = gameScreen.getScreenHeight();
-        // TODO: gjør høyde og bredde ikke hardkoda
-        //return newX >= 0 && newX + 50 <= screen.getScreenWidth() && newY >= 0 && newY + 50 <= screen.getScreenHeight();
-        return pos.getX() + playerTextureRight.getWidth() <= GameScreen.WORLD_WIDTH;
+        return pos.getX() + sprite.getWidth() <= GameScreen.WORLD_WIDTH;
     }
 
 
