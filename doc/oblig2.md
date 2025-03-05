@@ -1,4 +1,60 @@
 # Rapport – innlevering 2
-**Team:** *Teamnavn* – *medlemmer*...
+**Team: 3 på gruppe 6** *CodeSurfers* – *Jenny Eidesvik, Aimee Hong, Kamilla Haugeland, Fie Bergli, Maya Sommerro Evensen, Maja Cavlek*
+
+## Referat fra alle møter vi har hatt knyttet oblig 2
+
+https://docs.google.com/document/d/1YVKRVM7sj6D8UvMQaTqclijWPggu4CNBqGld29JgKOw/edit?usp=sharing
+
+- Link til trelloboard, litt usikker om man kan ha en observator på trello uten premium versjonen.
+https://trello.com/invite/b/6799f29f936f47e3402f86df/ATTI49343822b2d0e9111a85b30ba76688a1003B2EF1/inf112
 
 
+## Hvordan fungerte rollene?
+- Rollene ble litt for rigide til å starte med, mest på grunn at vi trengte noen base ellementer først før man kunne kode litt individuelt.
+- Det førte til at vi heller valgte å par programere to og to, og deretter sette oss alle sammen for å flette delene inn sammen.
+
+## Hvordan vi tenker å gjøre det videre.
+- Nå som vi har en god base til spillet blir det lettere å prøve oppsettet med faste roller, hvor vi har ulike hoved ansvarsområder. 
+- Alle skal fortsatt være developers og drive med kode.
+
+
+- Team lead: holder styr på fremdrift og organisering av oppgaver - Fie
+- Test ansvarlig : ansvar for tester - Aimee
+- Grafisk design : Visuelle elementer - Jenny
+- Møteansvarlig : booke rom, ta referat, ta ansvar for å finne fast møtetid - Maja
+- Rapportansvarlig : framgang på rapport - Maja
+- UX designer : Brukeropplevelse - Kamilla
+- Backend utvikler : Overordnet ansvar for struktur og logikk i kode - Maya
+- Lydeffekter og musikk ansvarlig: Ansvar for bruk av musikk og lyd, skal man opprette egne lydeffekter? - Fie
+- Git ansvarlig - Maya og Fie
+* Vi prøver på nytt med de rollene vi satte i del A, men vi er fleksible og kan bytte for at gruppen beholder best arbeidsflyt.
+
+## Team og prosjektmetodikk
+* For vår del har det fungert veldig godt med 1-2 lengre møter i uka og hyppige små oppdateringer utenom.
+* På møtene fokuserer vi på å dele hva vi har gjort, slik at alle får forståelse for hele koden og ikke bare sin egen del.
+* Dette er spesielt viktig i starten hvor flere interface og klasser bruker hverandre.
+* Som nevnt i del A ville vi basere oss mest på Scrum og Kanban, nedenfor er hva som fungerte og det som ikke fungerte i denne perioden, knyttet til disse to prosjektsmetodikkene.
+
+### Scrum
+* Scrum har fungert i den forstand at vi har jobbet mot fristen til oblig 2, og da har små arbeidsoppgaver vi skal ha gjort fra uke til uke.
+* Det passer også med hvor ofte vi har møter, slik at vi kan gi gode tilbakemeldinger til hverandre.
+* Akkurat til denne obligen var det vanskelig å holde på de rollene vi satt. Mye fordi noen medlemmer på gruppa har hatt eksamener og dermed ikke hatt like mye tid som andre. 
+Vi har da hatt hovedfokus på å bygge basen til spillet og ikke hvem som egentlig hadde hatt hovedansvaret for dette.
+
+### Kanban
+* Trello har fungert for oss som en fin oversikt på hva som er i gang, og hva vi skal starte med.
+* Dette har vi også oppsummert på hvert møte, og hele tiden setter nye oppgaver som mål.
+* Vi prøvde å par programmere, to og to fikk en mindre del av koden de skulle jobbe på sammen. Slik eliminerte vi at det ikke var for mange work-in-progress samtidig.
+* Vi fikk spesiell bra suksess når vi delte inn i bakgrunn, player og hinder. Deretter satt vi oss alle sammen når dette måtte merges sammen.
+* Kanban passet oss litt bedre denne perioden grunnet fleksibiliteten, men vi ønsker å prøve ut litt fastere roller til oblig 3.
+
+## Gruppedynamikk og kommunikasjon
+
+## Hva har vi klart og hva kan forbedres
+
+## Committer
+* Vi vet at commitene ikke er like jevne akkurat nå i start fasen.
+* Dette kommer fra at medlemmer har hatt ulike mengde tid tilgjengelig, men også at vi har kodet mye sammen.
+* Vi prøvde par-programmering nå, og da har Fie og Maya, Maja og Jenny og Kamilla og Aimee vært par.
+
+## 3 forbredringsprunkter 
