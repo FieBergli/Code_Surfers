@@ -36,7 +36,7 @@ public class WelcomeScreen implements Screen {
         game.batch.end();
 
         if (Gdx.input.justTouched()) {
-            game.setScreen(new GameScreen(game)); // Bytter til GameScreen ved klikk
+            game.setScreen(new GameScreen(game));
             dispose();
         }
     }
