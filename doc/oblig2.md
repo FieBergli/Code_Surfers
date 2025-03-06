@@ -95,7 +95,7 @@ på å få testet underveis, og lage tester til metodene våre.
 ## 3 forbredringsprunkter 
 * Legge til hinder i spillet
 * Spiller må kunne miste liv
-* Lage tester
+* Lage tester!!!
 
 
 ## Krav og spesifikasjon
@@ -104,5 +104,9 @@ Om vi ikke har kommet forbi MVP, så er vi i hvert fall godt på vei, men vi man
 Fremover må vi jobbe med nettopp dette, å få på plass spillreglene. Ny funksjonalitet vil da bli at spilleren kan miste liv ved å treffe hinder, og at spilleren kan komme seg til mål. 
 Vi må også komme i gang med å få laget tester til metodene vi oppretter, slik at vi ikke blir hengende etter på den fronten. 
 * Nye funksjonaliteter og hvordan vi fordeler arbeidsoppgaver vil vi avtale ved neste gruppemøte. Der vil vi også bestemme hvordan vi skal prioritere oppgavene fremover.
+
+# Kode
+## Dette har vi fikset siden sist
 * 
+
 
