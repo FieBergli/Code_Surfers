@@ -9,4 +9,4 @@
  * @author Group Code Surfers
  * @version 1.0
  */
-package inf112.skeleton.view;
+package view;

@@ -1,6 +1,6 @@
-package inf112.skeleton.controller;
-import inf112.skeleton.model.GameState;
-import inf112.skeleton.model.Position;
+package controller;
+import model.GameState;
+import model.Position;
 
 public interface ControllablePlayerModel {
 

@@ -8,4 +8,4 @@
  * @author Group Code Surfers
  * @version 1.0
  */
-package inf112.skeleton.controller;
+package controller;

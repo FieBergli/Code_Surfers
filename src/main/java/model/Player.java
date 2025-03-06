@@ -1,10 +1,10 @@
-package inf112.skeleton.model;
+package model;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import inf112.skeleton.controller.ControllablePlayerModel;
-import inf112.skeleton.view.GameScreen;
-import inf112.skeleton.view.ViewablePlayerModel;
+import controller.ControllablePlayerModel;
+import view.GameScreen;
+import view.ViewablePlayerModel;
 
 /**
  * This class holds the players position and has the methods to move() and jump()

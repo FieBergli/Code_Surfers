@@ -1,7 +1,7 @@
-package inf112.skeleton.app;
+package app;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import inf112.skeleton.view.WelcomeScreen;
+import view.WelcomeScreen;
 
 public class MyGame extends Game {
 

@@ -1,4 +1,4 @@
-package inf112.skeleton.model;
+package model;
 
 public enum GameState {
     WELCOME_SCREEN,

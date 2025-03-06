@@ -1,11 +1,11 @@
-package inf112.skeleton.view;
+package view;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.utils.ScreenUtils;
-import inf112.skeleton.app.MyGame;
+import app.MyGame;
 
 public class WelcomeScreen implements Screen {
     private final MyGame game;

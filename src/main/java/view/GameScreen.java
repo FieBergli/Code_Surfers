@@ -1,14 +1,14 @@
-package inf112.skeleton.view;
+package view;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
-import inf112.skeleton.controller.GameController;
-import inf112.skeleton.model.Player;
+import controller.GameController;
+import model.Player;
 import org.lwjgl.opengl.GL20;
-import inf112.skeleton.app.MyGame;
+import app.MyGame;
 
 public class GameScreen implements Screen {
     private OrthographicCamera camera; // used to make 2D 'camera' controls what is shown on screen

@@ -1,8 +1,8 @@
-package inf112.skeleton.controller;
+package controller;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
-import inf112.skeleton.model.Player;
+import model.Player;
 
 public class GameController {
 

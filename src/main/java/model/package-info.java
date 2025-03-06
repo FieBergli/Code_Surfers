@@ -9,4 +9,4 @@
  * @version 1.0
  */
 
-package inf112.skeleton.model;
+package model;
