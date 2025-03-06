@@ -13,6 +13,22 @@ https://trello.com/invite/b/6799f29f936f47e3402f86df/ATTI49343822b2d0e9111a85b30
 - Rollene ble litt for rigide til å starte med, mest på grunn at vi trengte noen base ellementer først før man kunne kode litt individuelt.
 - Det førte til at vi heller valgte å par programere to og to, og deretter sette oss alle sammen for å flette delene inn sammen.
 
+## Få oversikt over forventet produkt
+### MVP
+* Vise frem figur som kan bevege seg frem og tilbake på brettet
+* Noen hinder plassert i banen, old lady og koffert. Old lady skal være et hinder som beveger seg, koffert er et statisk hinder. 
+* Spiller må kunne miste liv, ved å kollidere med hinder. 
+* Start og slutt skjerm. Start skjerm har en knapp som sender bruker til starten av spillet. Slutt skjerm viser statestikk over brukerens runde, om det er game over eller fullført spill. 
+
+
+
+### Brukerhistorie
+* Som spiller ønsker jeg å navigere karakteren min ved å gå til venstre, høyre og å kunne hoppe ved bruk av piltastene,
+  slik at jeg kan navigere meg gjennom spillet på best mulig måte.
+* Som spiller trenger jeg også å kunne skille plattformer/hinder fra bakgrunnselementer slik at jeg vet hvordan jeg skal styre spillfiguren.
+* Som spiller ønsker jeg en tydelig visning av mine gjenværende liv og eventuelle aktive powerups (som billett), slik at jeg raskt kan vurdere min situasjon og ta riktige beslutninger underveis.
+
+
 ## Hvordan vi tenker å gjøre det videre.
 - Nå som vi har en god base til spillet blir det lettere å prøve oppsettet med faste roller, hvor vi har ulike hoved ansvarsområder. 
 - Alle skal fortsatt være developers og drive med kode.
