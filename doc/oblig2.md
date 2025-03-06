@@ -107,6 +107,17 @@ Vi må også komme i gang med å få laget tester til metodene vi oppretter, sli
 
 # Kode
 ## Dette har vi fikset siden sist
-* 
+* Vi har fått en todimensjonal verden.
+* Vi har en funksjonell spiller som beveger seg frem og tilbake, og som kan hoppe
+* Spilleren beveger seg på en bakke
+* Vi har laget en startskjerm
+* Vi startet opprinnelig å kode med et "shape render" objekt som player, men har endret til "sprite batch" - som endret hele strukturen på koden
+* Vi har opprettet interface og nye klasser
+* Vi har også erfart vår første "merge conflict"
+
+* Klassediagram: ![Image](blabla.png)
+
+## Dette må vi fikse
+* Lage tester
 
 
