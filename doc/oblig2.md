@@ -17,10 +17,12 @@ https://trello.com/invite/b/6799f29f936f47e3402f86df/ATTI49343822b2d0e9111a85b30
 ### MVP
 * Vise frem figur som kan bevege seg frem og tilbake på brettet
 * Noen hinder plassert i banen, old lady og koffert. Old lady skal være et hinder som beveger seg, koffert er et statisk hinder. 
-* Spiller må kunne miste liv, ved å kollidere med hinder. 
+* Spiller skal starte med 'tre' liv, og skal kunne miste liv dersom player kollidere med et hinder. 
 * Start og slutt skjerm. Start skjerm har en knapp som sender bruker til starten av spillet. Slutt skjerm viser statestikk over brukerens runde, om det er game over eller fullført spill. 
 
-
+Til ettertanke har gruppen reflektert over målene vi satt som MVP. Noen av punktene har vært litt ambisiøse, ettersom mye grunnleggende funskjonalitet måtte være på plass før vi kunne begynne 
+å implementere punkter som spillerens liv. Vi har prioritert å bruke tid på å opprette en gameworld, en spiller med horisontal bevegelse, en spiller som kan hoppe og et kamera som følger spillerens bevegelser gjennom bybanen.  
+Vi har også en aktiv branch for hinder implementasjon, som nærmer seg et ferdig produkt vi kan merge til main. 
 
 ### Brukerhistorie
 * Som spiller ønsker jeg å navigere karakteren min ved å gå til venstre, høyre og å kunne hoppe ved bruk av piltastene,
