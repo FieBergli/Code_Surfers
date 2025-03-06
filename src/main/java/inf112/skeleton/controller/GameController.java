@@ -2,18 +2,20 @@ package inf112.skeleton.controller;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
-import inf112.skeleton.model.Ground;
 import inf112.skeleton.model.Player;
 
 public class GameController {
 
     private final Player player;
 
-
     public GameController(Player player) {
         this.player = player;
     }
 
+    /**
+     * Handles the input from the player
+     * @param deltaTime the time since the last frame
+     */
     public void handleInput(int deltaTime){
         int deltaX = 0;
 

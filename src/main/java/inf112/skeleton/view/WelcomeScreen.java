@@ -19,7 +19,7 @@ public class WelcomeScreen implements Screen {
         camera.setToOrtho(false, 800, 600);
 
         background = new Texture("sky.png");
-        startButton = new Texture("start.png"); // Knapp-tekstur
+        startButton = new Texture("start.png"); // button texture
     }
 
     @Override
