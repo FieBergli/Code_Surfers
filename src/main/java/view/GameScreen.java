@@ -54,7 +54,7 @@ public class GameScreen implements Screen {
 
         game.batch.begin();
         drawRollingBackround();
-        player.render(game.batch);
+        player.render(game.batch, deltaTime);
         game.batch.end();
 
     }

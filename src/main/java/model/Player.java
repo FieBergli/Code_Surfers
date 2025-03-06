@@ -18,6 +18,14 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     private Texture playerTextureRight;
     private Texture currentPlayerTexture;
 
+    private Texture[] playerWalkTextures;
+    private Texture[] playerWalkRTextures;
+    private int walkFrameIndex = 0;
+    private float elapsedTime = 0;
+    private final float walkAnimationSpeed = 0.25f; // Adjust for desired speed
+
+    private int lastDirection = 1; // 1 for right, -1 for left
+
     // variables for jumping:
     private float velocityY = 0;
     private boolean isJumping = false;
@@ -30,6 +38,20 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         this.playerTextureLeft = new Texture("touristLeft.png");
         this.playerTextureRight = new Texture("touristRight.png");
         this.currentPlayerTexture = playerTextureRight;
+
+        // Load walking textures
+        playerWalkTextures = new Texture[]{
+                new Texture("playerWalk1.png"),
+                new Texture("playerWalk2.png"),
+                new Texture("playerWalk3.png"),
+                new Texture("playerWalk4.png")
+        };
+        playerWalkRTextures = new Texture[]{
+                new Texture("playerWalkR1.png"),
+                new Texture("playerWalkR2.png"),
+                new Texture("playerWalkR3.png"),
+                new Texture("playerWalkR4.png")
+        };
     }
 
     /**
@@ -37,8 +59,9 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
      * Used in the GameScreen class
      * @param batch the spritebatch to render the player on
      */
-    public void render(SpriteBatch batch) {
+    public void render(SpriteBatch batch, float delta) {
         //batch.begin();
+        elapsedTime += delta;
         batch.draw(currentPlayerTexture, position.getX(), position.getY());
         gravity();
         //batch.end();
@@ -51,13 +74,16 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     public void dispose() {
         playerTextureLeft.dispose();
         playerTextureRight.dispose();
+        for (Texture texture : playerWalkTextures) {
+            texture.dispose();
+        }
     }
 
     @Override
     public void jump() {
         if (!isJumping) {
             velocityY = jumpStrength;  // Gives the player the starting velocity of the jump
-            isJumping = true;  // Stops the player from jumping again until she lands
+            isJumping = true;  // Prevents jumping again until landing
         }
     }
 
@@ -75,6 +101,26 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
     @Override
     public void move(int deltaX) {
+        if (deltaX != 0 && !isJumping) {
+            lastDirection = deltaX > 0 ? 1 : -1; // Track last movement direction
+
+
+            // Animate walking
+            if (elapsedTime >= walkAnimationSpeed) {
+                walkFrameIndex = (walkFrameIndex + 1) % playerWalkTextures.length;
+                elapsedTime = 0; // Reset animation timer
+            }
+            if (lastDirection == -1) {
+                currentPlayerTexture = playerWalkTextures[walkFrameIndex];
+            }
+            else {currentPlayerTexture = playerWalkRTextures[walkFrameIndex];}
+
+        }
+        else {
+            // If no movement, reset to idle texture
+            currentPlayerTexture = (lastDirection > 0) ? playerTextureRight : playerTextureLeft;
+        }
+
         int newX = position.getX() + deltaX * speed;
         Position newPos = new Position(newX, position.getY());
 
@@ -82,11 +128,11 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
             position = newPos;
         }
 
-        if (deltaX > 0) {
-            currentPlayerTexture = playerTextureRight;
-        } else if (deltaX < 0) {
-            currentPlayerTexture = playerTextureLeft;
-        }
+//        if (deltaX > 0) {
+//            currentPlayerTexture = playerTextureRight;
+//        } else if (deltaX < 0) {
+//            currentPlayerTexture = playerTextureLeft;
+//        }
     }
 
     @Override
