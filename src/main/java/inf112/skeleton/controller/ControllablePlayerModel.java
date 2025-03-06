@@ -1,46 +1,49 @@
 package inf112.skeleton.controller;
 import inf112.skeleton.model.GameState;
 import inf112.skeleton.model.Position;
-import inf112.skeleton.view.GameScreen;
 
 public interface ControllablePlayerModel {
 
     /**
-     * Move the player in y-direction
+     * Makes the player jump
      */
     void jump();
 
     /**
-     * Moves the player
+     * Moves the player in the x direction
+     * @param deltaX the distance to move the player either left or right
      */
     void move(int deltaX);
 
     /**
      * Get the gamestate of the game
-     *
+     * 
      * @return the gamestate
      */
 
     GameState getGameState();
 
     /**
-     * Sets the gamestate
+     * Sets the gameState
      *
-     * @return a new gamestate
+     * @return the new gameState
      */
     GameState setGameState(GameState newState);
 
     /**
-     * Checks if the player is on solid ground
+     * Checks if the player is on solid ground and therefor can jump
      *
-     * @return boolean
+     * @return true if the player is on solid ground
      */
     boolean isOnPlatformGround();
 
     /**
-     * Checks if the player is on solid ground
+     * Checks if the move is legal
+     * in other words the player can move to the position if 
+     * there is no obstacle in the way or the position is not out of bounds
+     * @param position the position to check
      *
-     * @return boolean
+     * @return true if the move is legal
      */
     boolean isLegalMove(Position position);
 

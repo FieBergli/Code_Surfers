@@ -7,8 +7,7 @@ import inf112.skeleton.view.GameScreen;
 import inf112.skeleton.view.ViewablePlayerModel;
 
 /**
- * Denne klassen holder spillerens posisjon og har en move() metode for å flytte
- * den
+ * This class holds the players position and has the methods to move() and jump()
  */
 public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
@@ -17,7 +16,6 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
     private Texture playerTextureLeft;
     private Texture playerTextureRight;
-
     private Texture currentPlayerTexture;
 
     // variables for jumping:
@@ -25,7 +23,6 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     private boolean isJumping = false;
     private final int jumpStrength = (int) GameScreen.getScreenHeight()/60;
     private final float gravityForce = 0.5f;
-
 
     public Player(int startX, int startY) {
         this.position = new Position(startX, startY);
@@ -35,8 +32,11 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         this.currentPlayerTexture = playerTextureRight;
     }
 
-
-
+    /**
+     * Renders the player on the screen
+     * Used in the GameScreen class
+     * @param batch the spritebatch to render the player on
+     */
     public void render(SpriteBatch batch) {
         //batch.begin();
         batch.draw(currentPlayerTexture, position.getX(), position.getY());
@@ -44,6 +44,10 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         //batch.end();
     }
 
+    /**
+     * Disposes the player textures to free up memory
+     * Used in the GameScreen class
+     */
     public void dispose() {
         playerTextureLeft.dispose();
         playerTextureRight.dispose();
@@ -52,18 +56,18 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     @Override
     public void jump() {
         if (!isJumping) {
-            velocityY = jumpStrength;  // Gir spilleren en start-hastighet oppover
-            isJumping = true;  // Hindrer nytt hopp før spilleren lander
+            velocityY = jumpStrength;  // Gives the player the starting velocity of the jump
+            isJumping = true;  // Stops the player from jumping again until she lands
         }
     }
 
-    public void gravity() {
+    private void gravity() {
         if (!isOnPlatformGround() || velocityY > 0) {
-            velocityY -= gravityForce; // Reduser hastighet over tid (gravitasjon)
+            velocityY -= gravityForce; // Reduces the velocity of the jump over time (mimic gravity)
             position.setY(position.getY() + (int) velocityY);
         }
 
-        if (isOnPlatformGround() && velocityY <= 0) { // Nullstilles kun når spilleren lander naturlig
+        if (isOnPlatformGround() && velocityY <= 0) { // Resets the velocity and the jump after landing
             velocityY = 0;
             isJumping = false;
         }
@@ -120,20 +124,10 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         return checkIfInScreen(pos);
     }
 
-    // Metode for å sjekke om spilleren er innenfor skjermens grenser
+    // Method to check if the player is within the screen
     private boolean checkIfInScreen(Position pos) {
-        // float screenWidth = gameScreen.getScreenWidth();
-        // float screenHeight = gameScreen.getScreenHeight();
-        // TODO: gjør høyde og bredde ikke hardkoda
-        //return newX >= 0 && newX + 50 <= screen.getScreenWidth() && newY >= 0 && newY + 50 <= screen.getScreenHeight();
+        // TODO implement
         return true;
     }
 
-
-    private void restrictMovement() {
-    }
-
-    private boolean isPlayerOutOfBounds() {
-        return true;
-    }
 }
