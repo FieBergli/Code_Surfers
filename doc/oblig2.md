@@ -10,7 +10,7 @@ https://trello.com/invite/b/6799f29f936f47e3402f86df/ATTI49343822b2d0e9111a85b30
 
 
 ## Hvordan fungerte rollene?
-- Rollene ble litt for rigide til å starte med, mest på grunn at vi trengte noen base ellementer først før man kunne kode litt individuelt.
+- Rollene ble litt for rigide til å starte med, mest på grunn at vi trengte noen base elementer først før man kunne kode litt individuelt.
 - Det førte til at vi heller valgte å par programere to og to, og deretter sette oss alle sammen for å flette delene inn sammen.
 
 ## Få oversikt over forventet produkt
@@ -75,10 +75,29 @@ Vi har da hatt hovedfokus på å bygge basen til spillet og ikke hvem som egentl
 ## Gruppedynamikk og kommunikasjon
 
 ## Hva har vi klart og hva kan forbedres
+* Vi har laget flere interface og implementert disse i de aktuelle klassene. Vi har også basert oss på en model-view-controller struktur, med et ControllablePlayerModel- og 
+ViewablePlayerModel interface som blir implementert i Player-klassen. Slik får vi bedre oversikt over de ulike metodene brukeren trenger. Klassene vi har laget til nå er en 
+GameController, Ground, Player, Position, GameScreen og WelcomeScreen. I tillegg til det har vi en branch med hinder som ikke er merget sammen til main enda. Vi vil nok også 
+opprette flere klasser etterhvert som vi kommer videre i utviklingen. Vi har som nevnt fordelt oppgavene i par, for så å samle alt trådene i et felles møte med livekoding, noe som har fungert bra.
+* Fremover vil vi fortsette med å jobbe med de ulike klassene, legge til hinder i main, få brukeren til å miste liv, og generelt forbedre spillet videre. Forbedringer vil hele tiden kunne
+gjøres jo mer vi får gjort, og vi må passe på å holde ting oversiktelig. Slik spillet er nå så kan spilleren gå ut av skjermen, noe som blant annet skal forbedres etterhvert. Vi må også fokusere mer
+på å få testet underveis, og lage tester til metodene våre. 
+
 
 ## Committer
 * Vi vet at commitene ikke er like jevne akkurat nå i start fasen.
 * Dette kommer fra at medlemmer har hatt ulike mengde tid tilgjengelig, men også at vi har kodet mye sammen.
-* Vi prøvde par-programmering nå, og da har Fie og Maya, Maja og Jenny og Kamilla og Aimee vært par.
+* Vi prøvde par-programmering nå, og da har Fie og Maya, Maja og Jenny, og Kamilla og Aimee vært par.
 
 ## 3 forbredringsprunkter 
+* Legge til hinder i spillet
+* Spiller må kunne miste liv
+* Lage tester
+
+
+## Krav og spesifikasjon
+* Vi har siden forrige oblig prioritert å få laget en base/grunnmur til spillet ved blant annet en spiller, controller og ground slik at vi har noe som vises og kan flyttes på skjermen.
+Om vi ikke har kommet forbi MVP, så er vi i hvert fall godt på vei, men vi mangler fortsatt selve "spillreglene" slik at spillet har en mening. 
+Fremover må vi jobbe med nettopp dette, å få på plass spillreglene. Ny funksjonalitet vil da bli at spilleren kan miste liv ved å treffe hinder, og at spilleren kan komme seg til mål. 
+Vi må også komme i gang med å få laget tester til metodene vi oppretter, slik at vi ikke blir hengende etter på den fronten. 
+* 
