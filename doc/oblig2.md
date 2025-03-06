@@ -15,13 +15,16 @@ https://trello.com/invite/b/6799f29f936f47e3402f86df/ATTI49343822b2d0e9111a85b30
 
 ## Få oversikt over forventet produkt
 ### MVP
-* Vise frem figur som kan bevege seg frem og tilbake på brettet
-* Noen hinder plassert i banen, old lady og koffert. Old lady skal være et hinder som beveger seg, koffert er et statisk hinder. 
-* Spiller skal starte med 'tre' liv, og skal kunne miste liv dersom player kollidere med et hinder. 
-* Start og slutt skjerm. Start skjerm har en knapp som sender bruker til starten av spillet. Slutt skjerm viser statestikk over brukerens runde, om det er game over eller fullført spill. 
+1. Vise et bilde av en bybane, 2D verden
+2. Vise frem figur 
+3. Bevege spillerern frem og tilbake på brettet ved bruk av piltaster og space
+4. Spilleren beveger seg på en bakke/ground
+5. Hinder plassert i banen (gammel dame og billettkontrollør (hinder som beveger seg) og koffert (statisk hinder))
+6. Registrere antall liv, spilleren skal starte med tre liv, og skal kunne miste liv dersom spilleren kolliderer med et hinder
+7. Start- og sluttskjerm. Start skjerm har en knapp som sender bruker til starten av spillet. Slutt skjerm viser statistikk over brukerens runde, om det er game over eller fullført spill. 
 
 Til ettertanke har gruppen reflektert over målene vi satt som MVP. Noen av punktene har vært litt ambisiøse, ettersom mye grunnleggende funskjonalitet måtte være på plass før vi kunne begynne 
-å implementere punkter som spillerens liv. Vi har prioritert å bruke tid på å opprette en gameworld, en spiller med horisontal bevegelse, en spiller som kan hoppe og et kamera som følger spillerens bevegelser gjennom bybanen. Vi har også en aktiv branch for hinder implementasjon, som nærmer seg et ferdig produkt vi kan merge til main. 
+å implementere punkter som spillerens liv. Vi har prioritert å bruke tid på å opprette en gameworld, en spiller med horisontal bevegelse, en spiller som kan hoppe og et kamera som følger spillerens bevegelser gjennom bybanen. Vi har også en aktiv branch for hinder implementasjon, som nærmer seg et ferdig produkt vi kan merge til main.
 
 
 ### Brukerhistorier
@@ -100,4 +103,6 @@ på å få testet underveis, og lage tester til metodene våre.
 Om vi ikke har kommet forbi MVP, så er vi i hvert fall godt på vei, men vi mangler fortsatt selve "spillreglene" slik at spillet har en mening. 
 Fremover må vi jobbe med nettopp dette, å få på plass spillreglene. Ny funksjonalitet vil da bli at spilleren kan miste liv ved å treffe hinder, og at spilleren kan komme seg til mål. 
 Vi må også komme i gang med å få laget tester til metodene vi oppretter, slik at vi ikke blir hengende etter på den fronten. 
+* Nye funksjonaliteter og hvordan vi fordeler arbeidsoppgaver vil vi avtale ved neste gruppemøte. Der vil vi også bestemme hvordan vi skal prioritere oppgavene fremover.
 * 
+
