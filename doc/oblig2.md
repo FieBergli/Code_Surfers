@@ -105,7 +105,7 @@ Fremover må vi jobbe med nettopp dette, å få på plass spillreglene. Ny funks
 Vi må også komme i gang med å få laget tester til metodene vi oppretter, slik at vi ikke blir hengende etter på den fronten. 
 * Nye funksjonaliteter og hvordan vi fordeler arbeidsoppgaver vil vi avtale ved neste gruppemøte. Der vil vi også bestemme hvordan vi skal prioritere oppgavene fremover.
 
-# Kode
+# Kode 
 ## Dette har vi fikset siden sist
 * Vi har fått en todimensjonal verden.
 * Vi har en funksjonell spiller som beveger seg frem og tilbake, og som kan hoppe
@@ -115,9 +115,7 @@ Vi må også komme i gang med å få laget tester til metodene vi oppretter, sli
 * Vi har opprettet interface og nye klasser
 * Vi har også erfart vår første "merge conflict"
 
-* Klassediagram: ![Image](blabla.png)
+* Klassediagram: ![Image](klassediagram.png)
 
-## Dette må vi fikse
-* Lage tester
 
 
