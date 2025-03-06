@@ -21,15 +21,21 @@ https://trello.com/invite/b/6799f29f936f47e3402f86df/ATTI49343822b2d0e9111a85b30
 * Start og slutt skjerm. Start skjerm har en knapp som sender bruker til starten av spillet. Slutt skjerm viser statestikk over brukerens runde, om det er game over eller fullført spill. 
 
 Til ettertanke har gruppen reflektert over målene vi satt som MVP. Noen av punktene har vært litt ambisiøse, ettersom mye grunnleggende funskjonalitet måtte være på plass før vi kunne begynne 
-å implementere punkter som spillerens liv. Vi har prioritert å bruke tid på å opprette en gameworld, en spiller med horisontal bevegelse, en spiller som kan hoppe og et kamera som følger spillerens bevegelser gjennom bybanen.  
-Vi har også en aktiv branch for hinder implementasjon, som nærmer seg et ferdig produkt vi kan merge til main. 
+å implementere punkter som spillerens liv. Vi har prioritert å bruke tid på å opprette en gameworld, en spiller med horisontal bevegelse, en spiller som kan hoppe og et kamera som følger spillerens bevegelser gjennom bybanen. Vi har også en aktiv branch for hinder implementasjon, som nærmer seg et ferdig produkt vi kan merge til main. 
 
-### Brukerhistorie
+
+### Brukerhistorier
 * Som spiller ønsker jeg å navigere karakteren min ved å gå til venstre, høyre og å kunne hoppe ved bruk av piltastene,
   slik at jeg kan navigere meg gjennom spillet på best mulig måte.
 * Som spiller trenger jeg også å kunne skille plattformer/hinder fra bakgrunnselementer slik at jeg vet hvordan jeg skal styre spillfiguren.
 * Som spiller ønsker jeg en tydelig visning av mine gjenværende liv og eventuelle aktive powerups (som billett), slik at jeg raskt kan vurdere min situasjon og ta riktige beslutninger underveis.
-
+* Som spiller ønsker jeg at kameraet skal følge karakteren min mens jeg beveger meg, slik at jeg alltid har god oversikt over hva som kommer foran meg. 
+* Som spiller ønsker jeg at karakteren min skal kunne sample power-ups(feks billett) som gir midlertidige fordeler. 
+* Som spiller ønsker jeg at vanskelighetsgraden øker etter hvert som jeg kommer videre i spillet, slik at det forblir utfordrende.
+* Som spiller ønsker jeg at lydeffekter og musikk skal endres dynamisk basert på hva som skjer i spillet, slik at atmosfæren blir mer engasjerende.
+* Som utvikler ønsker jeg å lage en klasse for plattformer og hindringer, slik at jeg enkelt kan legge til forskjellige typer terreng i spillet.
+* Som utvikler ønsker jeg å implementere en robust kollisjonsdeteksjon for bakken og vegger, slik at spilleren ikke kan falle gjennom plattformer eller gå gjennom objekter.
+* Som utvikler ønsker jeg å lage en fysikkmotor for hopp og kollisjonsdeteksjon, slik at spilleren kan bevege seg realistisk over plattformer.
 
 ## Hvordan vi tenker å gjøre det videre.
 - Nå som vi har en god base til spillet blir det lettere å prøve oppsettet med faste roller, hvor vi har ulike hoved ansvarsområder. 
