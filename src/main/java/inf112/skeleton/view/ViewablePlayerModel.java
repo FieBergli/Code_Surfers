@@ -3,10 +3,11 @@ package inf112.skeleton.view;
 import inf112.skeleton.model.Position;
 
 public interface ViewablePlayerModel {
+
     /**
      * Gets the player´s position
      *
-     * @return the position of the player
+     * @return Position object representing the player´s position
      */
     Position getPosition();
 
