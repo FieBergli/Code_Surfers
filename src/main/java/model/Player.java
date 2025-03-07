@@ -12,25 +12,26 @@ import view.ViewablePlayerModel;
 public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
     private Position position;
-    private final int speed = 5; // pixels
+    private final int speed = 5; // pixels speed of the player when moving left and right
+    private final float walkAnimationSpeed = 0.25f; // Adjust for desired walking animation speed
 
-    private Texture playerTextureLeft;
-    private Texture playerTextureRight;
+    private final Texture playerTextureLeft;
+    private final Texture playerTextureRight;
     private Texture currentPlayerTexture;
 
-    private Texture[] playerWalkTextures;
-    private Texture[] playerWalkRTextures;
+    private final Texture[] playerWalkTextures;
+    private final Texture[] playerWalkRTextures;
     private int walkFrameIndex = 0;
     private float elapsedTime = 0;
-    private final float walkAnimationSpeed = 0.25f; // Adjust for desired speed
+
 
     private int lastDirection = 1; // 1 for right, -1 for left
 
     // variables for jumping:
     private float velocityY = 0;
     private boolean isJumping = false;
-    private final int jumpStrength = (int) GameScreen.getScreenHeight()/60;
-    private final float gravityForce = 0.5f;
+    private final int jumpStrength = (int) GameScreen.getScreenHeight()/60; // How high the player jumps
+    private final float gravityForce = 0.5f; // How fast the player returns to the ground
 
     public Player(int startX, int startY) {
         this.position = new Position(startX, startY);
@@ -77,6 +78,9 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         for (Texture texture : playerWalkTextures) {
             texture.dispose();
         }
+        for (Texture texture : playerWalkRTextures) {
+            texture.dispose();
+        }
     }
 
     @Override
@@ -101,24 +105,14 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
     @Override
     public void move(int deltaX) {
-        if (deltaX != 0 && !isJumping) {
-            lastDirection = deltaX > 0 ? 1 : -1; // Track last movement direction
-
-
-            // Animate walking
-            if (elapsedTime >= walkAnimationSpeed) {
-                walkFrameIndex = (walkFrameIndex + 1) % playerWalkTextures.length;
-                elapsedTime = 0; // Reset animation timer
-            }
-            if (lastDirection == -1) {
-                currentPlayerTexture = playerWalkTextures[walkFrameIndex];
-            }
-            else {currentPlayerTexture = playerWalkRTextures[walkFrameIndex];}
-
+        System.out.println(deltaX);
+        if (deltaX != 0 && !isJumping) { // if moving and not jumping
+            walkingAnimation(deltaX);
         }
         else {
             // If no movement, reset to idle texture
             currentPlayerTexture = (lastDirection > 0) ? playerTextureRight : playerTextureLeft;
+            walkFrameIndex = 0;
         }
 
         int newX = position.getX() + deltaX * speed;
@@ -127,12 +121,20 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         if (checkIfInScreen(newPos)) {
             position = newPos;
         }
+    }
 
-//        if (deltaX > 0) {
-//            currentPlayerTexture = playerTextureRight;
-//        } else if (deltaX < 0) {
-//            currentPlayerTexture = playerTextureLeft;
-//        }
+    private void walkingAnimation(int deltaX) {
+        lastDirection = deltaX > 0 ? 1 : -1; // Track last movement direction
+
+        // Animate walking
+        if (elapsedTime >= walkAnimationSpeed) {
+            walkFrameIndex = (walkFrameIndex + 1) % playerWalkTextures.length;
+            elapsedTime = 0; // Reset animation timer
+        }
+        if (lastDirection == -1) {
+            currentPlayerTexture = playerWalkTextures[walkFrameIndex];
+        }
+        else {currentPlayerTexture = playerWalkRTextures[walkFrameIndex];}
     }
 
     @Override
