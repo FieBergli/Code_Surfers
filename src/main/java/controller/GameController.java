@@ -24,5 +24,7 @@ public class GameController {
         player.move(deltaX);
 
         if (Gdx.input.isKeyPressed(Input.Keys.UP)){ player.jump();}
+        //if space also jump
+        if (Gdx.input.isKeyPressed(Input.Keys.SPACE)){ player.jump();}
     }
 }
