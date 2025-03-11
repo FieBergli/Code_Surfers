@@ -1,7 +1,7 @@
-package inf112.skeleton.app;
+package app;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import inf112.skeleton.view.GameScreen;
+import view.WelcomeScreen;
 
 public class MyGame extends Game {
 
@@ -10,7 +10,7 @@ public class MyGame extends Game {
     @Override
     public void create() {
         batch = new SpriteBatch();
-        setScreen(new GameScreen(this));
+        setScreen(new WelcomeScreen(this));
 
     }
     @Override
