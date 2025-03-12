@@ -1,8 +1,10 @@
 package model;
 
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import controller.ControllablePlayerModel;
 import view.GameScreen;
 import view.ViewablePlayerModel;
@@ -11,17 +13,15 @@ import view.ViewablePlayerModel;
  * This class holds the players position and has the methods to move() and jump()
  */
 public class Player implements ViewablePlayerModel, ControllablePlayerModel {
+    private final int speed = 7; // pixels
 
-    private Position position;
-    private final int speed = 5; // pixels
-
+    private Sprite sprite;
     private Texture playerTextureLeft;
     private Texture playerTextureRight;
     private Texture currentPlayerTexture;
 
-    private Texture[] playerWalkTextures;
-    private Texture[] playerWalkRTextures;
-    private int walkFrameIndex = 0;
+    private Animation<TextureRegion> walkAnimationLeft;
+    private Animation<TextureRegion> walkAnimationRight;
     private float elapsedTime = 0;
     private final float walkAnimationSpeed = 0.25f; // Adjust for desired speed
 
@@ -32,31 +32,26 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     private boolean isJumping = false;
     private final int jumpStrength = (int) GameScreen.getScreenHeight()/40;
     private final float gravityForce = 0.5f;
-    private Sprite sprite;
 
     public Player(int startX, int startY) {
-        this.position = new Position(startX, startY);
-
         this.playerTextureLeft = new Texture("touristLeft.png");
         this.playerTextureRight = new Texture("touristRight.png");
-        sprite = new Sprite(playerTextureRight);
-        sprite.setSize(120, 175);
-        sprite.setPosition(position.getX(), position.getY());
-        this.currentPlayerTexture = playerTextureRight;
 
-        // Load walking textures
-        playerWalkTextures = new Texture[]{
-                new Texture("playerWalk1.png"),
-                new Texture("playerWalk2.png"),
-                new Texture("playerWalk3.png"),
-                new Texture("playerWalk4.png")
-        };
-        playerWalkRTextures = new Texture[]{
-                new Texture("playerWalkR1.png"),
-                new Texture("playerWalkR2.png"),
-                new Texture("playerWalkR3.png"),
-                new Texture("playerWalkR4.png")
-        };
+        sprite = new Sprite(playerTextureRight);
+        //sprite.setSize(120, 175); //TODO: change to dynamic
+        sprite.setPosition(startX, startY);
+
+        // Load walking animations
+        walkAnimationLeft = createAnimation("playerWalk", 4);
+        walkAnimationRight = createAnimation("playerWalkR", 4);
+
+    }
+    private Animation<TextureRegion> createAnimation(String baseFileName, int frameCount) {
+        TextureRegion[] frames = new TextureRegion[frameCount];
+        for (int i = 0; i < frameCount; i++) {
+            frames[i] = new TextureRegion(new Texture(baseFileName + (i + 1) + ".png"));
+        }
+        return new Animation<>(walkAnimationSpeed, frames);
     }
 
     /**
@@ -65,12 +60,9 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
      * @param batch the spritebatch to render the player on
      */
     public void render(SpriteBatch batch, float delta) {
-        //batch.begin();
         elapsedTime += delta;
-//        sprite.draw(batch);
-        batch.draw(currentPlayerTexture, position.getX(), position.getY());
+        sprite.draw(batch);
         gravity();
-        //batch.end();
     }
 
     /**
@@ -80,11 +72,11 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     public void dispose() {
         playerTextureLeft.dispose();
         playerTextureRight.dispose();
-        for (Texture texture : playerWalkTextures) {
-            texture.dispose();
+        for (TextureRegion frame : walkAnimationLeft.getKeyFrames()) {
+            frame.getTexture().dispose();
         }
-        for (Texture texture : playerWalkRTextures) {
-            texture.dispose();
+        for (TextureRegion frame : walkAnimationRight.getKeyFrames()) {
+            frame.getTexture().dispose();
         }
     }
 
@@ -99,8 +91,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     private void gravity() {
         if (!isOnPlatformGround() || velocityY > 0) {
             velocityY -= gravityForce; // Reduces the velocity of the jump over time (mimic gravity)
-            position.setY(position.getY() + (int) velocityY);
-            sprite.setY(position.getY());
+            sprite.setY(sprite.getY() + (int) velocityY);
         }
 
         if (isOnPlatformGround() && velocityY <= 0) { // Resets the velocity and the jump after landing
@@ -113,74 +104,50 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     public void move(int deltaX) {
 
         if (deltaX != 0 && !isJumping) {
-            lastDirection = deltaX > 0 ? 1 : -1; // Track last movement direction
-
-            if (elapsedTime >= walkAnimationSpeed) {
-                walkFrameIndex = (walkFrameIndex + 1) % playerWalkTextures.length;
-                elapsedTime = 0; // Reset animation timer
-            }
-
-            if (lastDirection == -1) {
-                currentPlayerTexture = playerWalkTextures[walkFrameIndex];
-            } else {
-                currentPlayerTexture = playerWalkRTextures[walkFrameIndex];
-            }
-            sprite.setTexture(currentPlayerTexture);
-
-        } else {
-            currentPlayerTexture = (lastDirection > 0) ? playerTextureRight : playerTextureLeft;
+            lastDirection = deltaX > 0 ? 1 : -1;
+            TextureRegion currentFrame = (lastDirection == 1)
+                    ? walkAnimationRight.getKeyFrame(elapsedTime, true)
+                    : walkAnimationLeft.getKeyFrame(elapsedTime, true);
+            sprite.setRegion(currentFrame);
+        }
+        else {
+            sprite.setRegion(lastDirection > 0 ? playerTextureRight : playerTextureLeft);
         }
 
-        if (deltaX < 0 && position.getX() <= GameScreen.getCameraX() - (GameScreen.getScreenWidth() / 2) - sprite.getWidth()) {
+        if (deltaX < 0 && sprite.getX() <= GameScreen.getCameraX() - (GameScreen.getScreenWidth() / 2) - sprite.getWidth()) {
             deltaX = 0;
         }
 
-
-        int newX = position.getX() + deltaX * speed;
-        Position newPos = new Position(newX, position.getY());
-
-        if (checkIfInScreen(newPos)) {
-            position = newPos;
-            sprite.setPosition(position.getX(), position.getY());
+        int newX = (int) sprite.getX() + deltaX * speed;
+        if (checkIfInScreen(new Position(newX, (int) sprite.getY()))) {
+            sprite.setX(newX);
         }
     }
 
     @Override
-    public GameState getGameState() {
-        return null;
-    }
+    public GameState getGameState() {return null;}
 
     @Override
-    public GameState setGameState(GameState newState) {
-        return null;
-    }
+    public GameState setGameState(GameState newState) {return null;}
 
     @Override
     public Position getPosition() {
-        return this.position;
+        return new Position((int)sprite.getX(), (int)sprite.getY());
     }
 
     @Override
-    public boolean isAlive() {
-        return false;
-    }
+    public boolean isAlive() {return false;}
 
     @Override
-    public int getLives() {
-        return 0;
-    }
+    public int getLives() {return 0;}
 
     @Override
-    public boolean isOnPlatformGround() {
-        return position.getY() == GameScreen.getGroundHight();
-    }
+    public boolean isOnPlatformGround() { return sprite.getY() == GameScreen.getGroundHight(); }
 
     @Override
     public boolean isLegalMove(Position pos) {
         return checkIfInScreen(pos);
     }
-
-    // Method to check if the player is within the screen
     private boolean checkIfInScreen(Position pos) { return pos.getX() + sprite.getWidth() <= GameScreen.WORLD_WIDTH; }
 
 }
