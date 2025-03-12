@@ -76,7 +76,10 @@ Vi har da hatt hovedfokus på å bygge basen til spillet og ikke hvem som egentl
 * Kanban passet oss litt bedre denne perioden grunnet fleksibiliteten, men vi ønsker å prøve ut litt fastere roller til oblig 3.
 
 ## Gruppedynamikk og kommunikasjon
-
+* Samarbeidet i gruppa har gått veldig fint til nå. Vi har hatt jevnlige møter og kommunisert via discord ellers. Alle er flinke til å spørre om ting og si ifra hvis de ikke kan komme på møter. 
+* Det at vi har delt opp oppgaver slik at 2 og 2 jobber sammen, gjør at vi blir litt tryggere i det vi skal utføre, fordi man alltid har noen å diskutere og sparre med. 
+* Vi har også prøvd å proggrammere litt sammen muntlig / på storskjerm, slik at alle kan delta og komme med ideer. Det fungerte bra.
+* Gruppemøter fungerer godt for å planelegge hva som skal gjøres fremover.
 ## Hva har vi klart og hva kan forbedres
 * Vi har laget flere interface og implementert disse i de aktuelle klassene. Vi har også basert oss på en model-view-controller struktur, med et ControllablePlayerModel- og 
 ViewablePlayerModel interface som blir implementert i Player-klassen. Slik får vi bedre oversikt over de ulike metodene brukeren trenger. Klassene vi har laget til nå er en 
@@ -105,8 +108,17 @@ Fremover må vi jobbe med nettopp dette, å få på plass spillreglene. Ny funks
 Vi må også komme i gang med å få laget tester til metodene vi oppretter, slik at vi ikke blir hengende etter på den fronten. 
 * Nye funksjonaliteter og hvordan vi fordeler arbeidsoppgaver vil vi avtale ved neste gruppemøte. Der vil vi også bestemme hvordan vi skal prioritere oppgavene fremover.
 
-# Kode
+# Kode 
 ## Dette har vi fikset siden sist
-* 
+* Vi har fått en todimensjonal verden.
+* Vi har en funksjonell spiller som beveger seg frem og tilbake, og som kan hoppe
+* Spilleren beveger seg på en bakke
+* Vi har laget en startskjerm
+* Vi startet opprinnelig å kode med et "shape render" objekt som player, men har endret til "sprite batch" - som endret hele strukturen på koden
+* Vi har opprettet interface og nye klasser
+* Vi har også erfart vår første "merge conflict"
+
+* Klassediagram: ![Image](klassediagram.png)
+
 
 

@@ -1,6 +1,7 @@
 package model;
 
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import controller.ControllablePlayerModel;
 import view.GameScreen;
@@ -12,32 +13,35 @@ import view.ViewablePlayerModel;
 public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
     private Position position;
-    private final int speed = 5; // pixels speed of the player when moving left and right
-    private final float walkAnimationSpeed = 0.25f; // Adjust for desired walking animation speed
+    private final int speed = 5; // pixels
 
-    private final Texture playerTextureLeft;
-    private final Texture playerTextureRight;
+    private Texture playerTextureLeft;
+    private Texture playerTextureRight;
     private Texture currentPlayerTexture;
 
-    private final Texture[] playerWalkTextures;
-    private final Texture[] playerWalkRTextures;
+    private Texture[] playerWalkTextures;
+    private Texture[] playerWalkRTextures;
     private int walkFrameIndex = 0;
     private float elapsedTime = 0;
-
+    private final float walkAnimationSpeed = 0.25f; // Adjust for desired speed
 
     private int lastDirection = 1; // 1 for right, -1 for left
 
     // variables for jumping:
     private float velocityY = 0;
     private boolean isJumping = false;
-    private final int jumpStrength = (int) GameScreen.getScreenHeight()/60; // How high the player jumps
-    private final float gravityForce = 0.5f; // How fast the player returns to the ground
+    private final int jumpStrength = (int) GameScreen.getScreenHeight()/40;
+    private final float gravityForce = 0.5f;
+    private Sprite sprite;
 
     public Player(int startX, int startY) {
         this.position = new Position(startX, startY);
 
         this.playerTextureLeft = new Texture("touristLeft.png");
         this.playerTextureRight = new Texture("touristRight.png");
+        sprite = new Sprite(playerTextureRight);
+        sprite.setSize(120, 175);
+        sprite.setPosition(position.getX(), position.getY());
         this.currentPlayerTexture = playerTextureRight;
 
         // Load walking textures
@@ -63,6 +67,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     public void render(SpriteBatch batch, float delta) {
         //batch.begin();
         elapsedTime += delta;
+//        sprite.draw(batch);
         batch.draw(currentPlayerTexture, position.getX(), position.getY());
         gravity();
         //batch.end();
@@ -95,6 +100,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         if (!isOnPlatformGround() || velocityY > 0) {
             velocityY -= gravityForce; // Reduces the velocity of the jump over time (mimic gravity)
             position.setY(position.getY() + (int) velocityY);
+            sprite.setY(position.getY());
         }
 
         if (isOnPlatformGround() && velocityY <= 0) { // Resets the velocity and the jump after landing
@@ -105,36 +111,38 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
     @Override
     public void move(int deltaX) {
-        System.out.println(deltaX);
-        if (deltaX != 0 && !isJumping) { // if moving and not jumping
-            walkingAnimation(deltaX);
-        }
-        else {
-            // If no movement, reset to idle texture
+
+        if (deltaX != 0 && !isJumping) {
+            lastDirection = deltaX > 0 ? 1 : -1; // Track last movement direction
+
+            if (elapsedTime >= walkAnimationSpeed) {
+                walkFrameIndex = (walkFrameIndex + 1) % playerWalkTextures.length;
+                elapsedTime = 0; // Reset animation timer
+            }
+
+            if (lastDirection == -1) {
+                currentPlayerTexture = playerWalkTextures[walkFrameIndex];
+            } else {
+                currentPlayerTexture = playerWalkRTextures[walkFrameIndex];
+            }
+            sprite.setTexture(currentPlayerTexture);
+
+        } else {
             currentPlayerTexture = (lastDirection > 0) ? playerTextureRight : playerTextureLeft;
-            walkFrameIndex = 0;
         }
+
+        if (deltaX < 0 && position.getX() <= GameScreen.getCameraX() - (GameScreen.getScreenWidth() / 2) - sprite.getWidth()) {
+            deltaX = 0;
+        }
+
 
         int newX = position.getX() + deltaX * speed;
         Position newPos = new Position(newX, position.getY());
 
         if (checkIfInScreen(newPos)) {
             position = newPos;
+            sprite.setPosition(position.getX(), position.getY());
         }
-    }
-
-    private void walkingAnimation(int deltaX) {
-        lastDirection = deltaX > 0 ? 1 : -1; // Track last movement direction
-
-        // Animate walking
-        if (elapsedTime >= walkAnimationSpeed) {
-            walkFrameIndex = (walkFrameIndex + 1) % playerWalkTextures.length;
-            elapsedTime = 0; // Reset animation timer
-        }
-        if (lastDirection == -1) {
-            currentPlayerTexture = playerWalkTextures[walkFrameIndex];
-        }
-        else {currentPlayerTexture = playerWalkRTextures[walkFrameIndex];}
     }
 
     @Override
@@ -173,9 +181,6 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     }
 
     // Method to check if the player is within the screen
-    private boolean checkIfInScreen(Position pos) {
-        // TODO implement
-        return true;
-    }
+    private boolean checkIfInScreen(Position pos) { return pos.getX() + sprite.getWidth() <= GameScreen.WORLD_WIDTH; }
 
 }

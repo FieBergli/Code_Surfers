@@ -11,7 +11,7 @@ import org.lwjgl.opengl.GL20;
 import app.MyGame;
 
 public class GameScreen implements Screen {
-    private OrthographicCamera camera; // used to make 2D 'camera' controls what is shown on screen
+    private static OrthographicCamera camera; // used to make 2D 'camera' controls what is shown on screen
     private Player player;
     private GameController controller;
 
@@ -24,8 +24,9 @@ public class GameScreen implements Screen {
     private static float SCREENWIDTH = 800;
     private static float SCREENHEIGHT = 600;
     private static int GROUNDHIGHT = (int) SCREENHEIGHT/100;
-    public final int WORLD_WIDTH = 8000; // full game world width
+    public static final int WORLD_WIDTH = 8000; // full game world width
     public final int WORLD_HEIGHT = 800; // keep same height as camera
+    private final int GROUND_HEIGHT = 50;
 
     public GameScreen(MyGame game) {
         this.game = game;
@@ -58,7 +59,6 @@ public class GameScreen implements Screen {
         game.batch.end();
 
     }
-
     private void drawRollingBackround(){
         float backroundRatio = background.getWidth() / (float) background.getHeight();
         float backroundHeight = gamePort.getWorldHeight() / 2;
@@ -80,10 +80,16 @@ public class GameScreen implements Screen {
     }
 
     private void updateCamera(){
-        camera.position.x = player.getPosition().getX();
+        if (player.getPosition().getX() > camera.position.x) {
+            camera.position.x = player.getPosition().getX();
+        }
 
         clampCamera();
         camera.update();
+    }
+
+    public static float getCameraX() {
+        return camera.position.x;
     }
 
     private void clampCamera(){
@@ -119,7 +125,7 @@ public class GameScreen implements Screen {
     public void dispose() {
         background.dispose(); // dispose of the background texture so it doesn't take up memory
         sky.dispose();
-        player.dispose();    
+        player.dispose();
     }
 
     public static float getScreenHeight() {return SCREENHEIGHT;}
