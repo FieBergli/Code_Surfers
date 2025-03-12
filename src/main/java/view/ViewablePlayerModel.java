@@ -1,12 +1,13 @@
-package inf112.skeleton.model;
+package view;
 
-import com.badlogic.gdx.math.Rectangle;
+import model.Position;
 
 public interface ViewablePlayerModel {
+
     /**
      * Gets the player´s position
      *
-     * @return the position of the player
+     * @return Position object representing the player´s position
      */
     Position getPosition();
 
