@@ -77,7 +77,7 @@ public class GameScreen implements Screen {
 
         // Tegner en gammel dame på gitt posisjon
         game.batch.draw(oldLadyPicture, oldLady.getPosition().getX(), oldLady.getPosition().getY(), oldLady.getWidth() ,oldLady.getHeight());
-        oldLady.move(0.23F);
+        oldLady.move((float) 0.1);
         game.batch.end();
 
         game.batch.setProjectionMatrix(camera.combined);

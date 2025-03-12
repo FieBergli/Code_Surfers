@@ -5,6 +5,7 @@ public class OldLady implements Obstacle{
     private Position endPosition;
     private Position position;
     private int speed;
+    private int direction = 1;
 
     private int distance;
     private int width = 150;
@@ -35,11 +36,17 @@ public class OldLady implements Obstacle{
 
     @Override
     public void move(float deltaTime) {
-        int newX = (int) ( position.getX() + speed * deltaTime);
-        position.setX(newX);
+        int x = (int) (position.getX() + (speed * deltaTime * direction));
 
-        if (position.getX() >= startPosition.getX() + distance || position.getX() <= startPosition.getX()) {
-            speed = -speed;
+        // Hvis vi når en av grensene, juster posisjonen nøyaktig og snu retningen
+        if (x >= position.getX() + distance) {
+            x = position.getX() + distance; // Sikrer at vi ikke går forbi grensen
+            direction = -1; // Snu til venstre
+        } else if (x <= position.getX()) {
+            x = position.getX(); // Sikrer at vi ikke går forbi grensen
+            direction = 1; // Snu til høyre
         }
+
+        position.setX(x);
     }
 }
