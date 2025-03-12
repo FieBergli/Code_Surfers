@@ -1,4 +1,4 @@
-package inf112.skeleton.view;
+package view;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -11,7 +11,7 @@ import org.lwjgl.opengl.GL20;
 import app.MyGame;
 
 public class GameScreen implements Screen {
-    private OrthographicCamera camera; // used to make 2D 'camera' controls what is shown on screen
+    private static OrthographicCamera camera; // used to make 2D 'camera' controls what is shown on screen
     private Player player;
     private GameController controller;
 
@@ -24,7 +24,7 @@ public class GameScreen implements Screen {
     private static float SCREENWIDTH = 800;
     private static float SCREENHEIGHT = 600;
     private static int GROUNDHIGHT = (int) SCREENHEIGHT/100;
-    public final int WORLD_WIDTH = 8000; // full game world width
+    public static final int WORLD_WIDTH = 8000; // full game world width
     public final int WORLD_HEIGHT = 800; // keep same height as camera
     private final int GROUND_HEIGHT = 50;
 

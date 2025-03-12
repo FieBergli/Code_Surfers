@@ -1,6 +1,7 @@
 package model;
 
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import controller.ControllablePlayerModel;
 import view.GameScreen;
@@ -29,14 +30,18 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     // variables for jumping:
     private float velocityY = 0;
     private boolean isJumping = false;
-    private final int jumpStrength = (int) GameScreen.getScreenHeight()/60;
+    private final int jumpStrength = (int) GameScreen.getScreenHeight()/40;
     private final float gravityForce = 0.5f;
+    private Sprite sprite;
 
     public Player(int startX, int startY) {
         this.position = new Position(startX, startY);
 
         this.playerTextureLeft = new Texture("touristLeft.png");
         this.playerTextureRight = new Texture("touristRight.png");
+        sprite = new Sprite(playerTextureRight);
+        sprite.setSize(120, 175);
+        sprite.setPosition(position.getX(), position.getY());
         this.currentPlayerTexture = playerTextureRight;
 
         // Load walking textures
@@ -62,6 +67,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     public void render(SpriteBatch batch, float delta) {
         //batch.begin();
         elapsedTime += delta;
+//        sprite.draw(batch);
         batch.draw(currentPlayerTexture, position.getX(), position.getY());
         gravity();
         //batch.end();
@@ -75,6 +81,9 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         playerTextureLeft.dispose();
         playerTextureRight.dispose();
         for (Texture texture : playerWalkTextures) {
+            texture.dispose();
+        }
+        for (Texture texture : playerWalkRTextures) {
             texture.dispose();
         }
     }
@@ -91,6 +100,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         if (!isOnPlatformGround() || velocityY > 0) {
             velocityY -= gravityForce; // Reduces the velocity of the jump over time (mimic gravity)
             position.setY(position.getY() + (int) velocityY);
+            sprite.setY(position.getY());
         }
 
         if (isOnPlatformGround() && velocityY <= 0) { // Resets the velocity and the jump after landing
@@ -101,38 +111,38 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
     @Override
     public void move(int deltaX) {
+
         if (deltaX != 0 && !isJumping) {
             lastDirection = deltaX > 0 ? 1 : -1; // Track last movement direction
 
-
-            // Animate walking
             if (elapsedTime >= walkAnimationSpeed) {
                 walkFrameIndex = (walkFrameIndex + 1) % playerWalkTextures.length;
                 elapsedTime = 0; // Reset animation timer
             }
+
             if (lastDirection == -1) {
                 currentPlayerTexture = playerWalkTextures[walkFrameIndex];
+            } else {
+                currentPlayerTexture = playerWalkRTextures[walkFrameIndex];
             }
-            else {currentPlayerTexture = playerWalkRTextures[walkFrameIndex];}
+            sprite.setTexture(currentPlayerTexture);
 
-        }
-        else {
-            // If no movement, reset to idle texture
+        } else {
             currentPlayerTexture = (lastDirection > 0) ? playerTextureRight : playerTextureLeft;
         }
+
+        if (deltaX < 0 && position.getX() <= GameScreen.getCameraX() - (GameScreen.getScreenWidth() / 2) - sprite.getWidth()) {
+            deltaX = 0;
+        }
+
 
         int newX = position.getX() + deltaX * speed;
         Position newPos = new Position(newX, position.getY());
 
         if (checkIfInScreen(newPos)) {
             position = newPos;
+            sprite.setPosition(position.getX(), position.getY());
         }
-
-//        if (deltaX > 0) {
-//            currentPlayerTexture = playerTextureRight;
-//        } else if (deltaX < 0) {
-//            currentPlayerTexture = playerTextureLeft;
-//        }
     }
 
     @Override
@@ -171,9 +181,6 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     }
 
     // Method to check if the player is within the screen
-    private boolean checkIfInScreen(Position pos) {
-        // TODO implement
-        return true;
-    }
+    private boolean checkIfInScreen(Position pos) { return pos.getX() + sprite.getWidth() <= GameScreen.WORLD_WIDTH; }
 
 }
