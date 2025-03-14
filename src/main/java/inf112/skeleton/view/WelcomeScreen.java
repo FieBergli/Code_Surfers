@@ -13,13 +13,23 @@ public class WelcomeScreen implements Screen {
     private Texture background;
     private Texture startButton;
 
+    private int buttonX;
+    private int buttonY;
+    private int buttonWidth = 250;
+    private int buttonHeight = 120;
+
+
+
     public WelcomeScreen(MyGame game) {
         this.game = game;
         camera = new OrthographicCamera();
         camera.setToOrtho(false, 800, 600);
 
         background = new Texture("sky.png");
-        startButton = new Texture("start.png"); // Knapp-tekstur
+        startButton = new Texture("start.png");
+
+        buttonX = (Gdx.graphics.getWidth() - buttonWidth) / 2;
+        buttonY = (Gdx.graphics.getHeight() - buttonHeight) / 3;
     }
 
     @Override
@@ -36,8 +46,14 @@ public class WelcomeScreen implements Screen {
         game.batch.end();
 
         if (Gdx.input.justTouched()) {
-            game.setScreen(new GameScreen(game));
-            dispose();
+            int touchX = Gdx.input.getX();
+            int touchY = Gdx.graphics.getHeight() - Gdx.input.getY();
+
+            if (touchX >= buttonX && touchX <= buttonX + buttonWidth &&
+                    touchY >= buttonY && touchY <= buttonY + buttonHeight) {
+                game.setScreen(new GameScreen(game));
+                dispose();
+            }
         }
     }
 
