@@ -1,30 +1,30 @@
-package inf112.skeleton.view;
+package view;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
-import inf112.skeleton.controller.GameController;
-import inf112.skeleton.model.Player;
+import controller.GameController;
+import model.Player;
 import org.lwjgl.opengl.GL20;
-import inf112.skeleton.app.MyGame;
+import app.MyGame;
 
 public class GameScreen implements Screen {
-    private OrthographicCamera camera; // bruker for å lage 2D 'kamera' kontrollerer hva som vises på skjerm
+    private static OrthographicCamera camera; // used to make 2D 'camera' controls what is shown on screen
     private Player player;
     private GameController controller;
 
-    private static float SCREENWIDTH = 800;
-    private static float SCREENHEIGHT = 600;
-    private static int GROUNDHIGHT = (int) SCREENHEIGHT/100;
-
-    private Texture backround = new Texture(Gdx.files.internal("bybanePink.png"));
+    private Texture background = new Texture(Gdx.files.internal("bybanePink.png"));
     private Texture sky = new Texture(Gdx.files.internal("sky.png"));
 
     private MyGame game;
     private Viewport gamePort;
-    public final int WORLD_WIDTH = 8000; // full game world width
+
+    private static float SCREENWIDTH = 800;
+    private static float SCREENHEIGHT = 600;
+    private static int GROUNDHIGHT = (int) SCREENHEIGHT/100;
+    public static final int WORLD_WIDTH = 8000; // full game world width
     public final int WORLD_HEIGHT = 800; // keep same height as camera
     private final int GROUND_HEIGHT = 50;
 
@@ -33,7 +33,7 @@ public class GameScreen implements Screen {
         camera = new OrthographicCamera();
         camera.setToOrtho(false, SCREENWIDTH, SCREENHEIGHT);
         camera.position.set(400, WORLD_HEIGHT / 2, 0); // start cam on left side
-        gamePort = new FitViewport(1000, 800, camera);
+        gamePort = new FitViewport(1000, WORLD_HEIGHT, camera);
 
         this.player = new Player(1, GROUNDHIGHT);
         this.controller = new GameController(player);
@@ -55,16 +55,14 @@ public class GameScreen implements Screen {
 
         game.batch.begin();
         drawRollingBackround();
-        player.render(game.batch);
+        player.render(game.batch, deltaTime);
         game.batch.end();
 
     }
     private void drawRollingBackround(){
-        float backroundRatio = backround.getWidth() / (float) backround.getHeight();
+        float backroundRatio = background.getWidth() / (float) background.getHeight();
         float backroundHeight = gamePort.getWorldHeight() / 2;
         float backroundWidth = backroundHeight * backroundRatio;
-
-        float cameraTravelled = camera.position.x - camera.viewportWidth/2;
 
         int numBackrounds = (int) Math.ceil(WORLD_WIDTH/backroundWidth);
 
@@ -75,18 +73,25 @@ public class GameScreen implements Screen {
             //check if end of game
             if ((currentWidth + backroundWidth)> WORLD_WIDTH){
                 float remainingWidth = WORLD_WIDTH - currentWidth;
-                game.batch.draw(backround, currentWidth, 0, remainingWidth, backroundHeight);
+                game.batch.draw(background, currentWidth, 0, remainingWidth, backroundHeight);
             }
-            game.batch.draw(backround, currentWidth,0, backroundWidth, backroundHeight);
+            game.batch.draw(background, currentWidth,0, backroundWidth, backroundHeight);
         }
     }
 
     private void updateCamera(){
-        camera.position.x = player.getPosition().getX();
+        if (player.getPosition().getX() > camera.position.x) {
+            camera.position.x = player.getPosition().getX();
+        }
 
         clampCamera();
         camera.update();
     }
+
+    public static float getCameraX() {
+        return camera.position.x;
+    }
+
     private void clampCamera(){
         float halfViewportWidth = camera.viewportWidth / 2;
 
@@ -118,17 +123,14 @@ public class GameScreen implements Screen {
 
     @Override
     public void dispose() {
-        backround.dispose(); // Frigjør bakgrunnsteksturen
-        player.dispose();    // Frigjør ressurser i Player, hvis den har dispose()
+        background.dispose(); // dispose of the background texture so it doesn't take up memory
+        sky.dispose();
+        player.dispose();
     }
 
-    public static float getScreenHeight() {
-        return SCREENHEIGHT;
-    }
+    public static float getScreenHeight() {return SCREENHEIGHT;}
 
-    public static float getScreenWidth() {
-        return SCREENWIDTH;
-    }
+    public static float getScreenWidth() {return SCREENWIDTH;}
 
     public static float getGroundHight() {return GROUNDHIGHT; }
 }

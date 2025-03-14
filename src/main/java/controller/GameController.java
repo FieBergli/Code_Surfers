@@ -1,19 +1,21 @@
-package inf112.skeleton.controller;
+package controller;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
-import inf112.skeleton.model.Ground;
-import inf112.skeleton.model.Player;
+import model.Player;
 
 public class GameController {
 
     private final Player player;
 
-
     public GameController(Player player) {
         this.player = player;
     }
 
+    /**
+     * Handles the input from the player
+     * @param deltaTime the time since the last frame
+     */
     public void handleInput(int deltaTime){
         int deltaX = 0;
 
@@ -22,5 +24,7 @@ public class GameController {
         player.move(deltaX);
 
         if (Gdx.input.isKeyPressed(Input.Keys.UP)){ player.jump();}
+        //if space also jump
+        if (Gdx.input.isKeyPressed(Input.Keys.SPACE)){ player.jump();}
     }
 }
