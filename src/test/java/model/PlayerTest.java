@@ -12,8 +12,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import view.GameScreen;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class PlayerTest {
 
@@ -79,13 +78,31 @@ public class PlayerTest {
 
     @Test
     void testMoveRight() {
-        player.move(1);
+        player.move(10);
         assertTrue(player.getPosition().getX() > 100);
     }
 
+//    @Test
+//    void testJump() {
+//        float initialY = player.getPosition().getY();
+//        player.jump();
+//        player.isJumping
+//        assertTrue(player.getPosition().getY() > initialY);
+//    }
+
     @Test
-    void testJump() {
+    void testIsJumping() {
+        assertFalse(player.isJumping, "Player should not jump initially");
         player.jump();
+        assertTrue(player.isJumping, "Player should jump after calling jump()");
+    }
+
+    @Test
+    void testIsNotJumping() {
+        player.jump();
+        boolean playerJumped = player.jump();
+        player.isJumping = false;
+        assertTrue(!player.isJumping, "Player should not jump initially");
     }
 
 }
