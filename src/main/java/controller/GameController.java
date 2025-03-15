@@ -12,19 +12,22 @@ public class GameController {
         this.player = player;
     }
 
+    public void update(float deltaTime) {
+        handleInput();
+        player.update(deltaTime);
+    }
     /**
      * Handles the input from the player
-     * @param deltaTime the time since the last frame
      */
-    public void handleInput(int deltaTime){
+    public void handleInput(){
         int deltaX = 0;
 
         if (Gdx.input.isKeyPressed(Input.Keys.LEFT)) deltaX = -1;
         if (Gdx.input.isKeyPressed(Input.Keys.RIGHT)) deltaX = 1;
         player.move(deltaX);
 
-        if (Gdx.input.isKeyPressed(Input.Keys.UP)){ player.jump();}
-        //if space also jump
-        if (Gdx.input.isKeyPressed(Input.Keys.SPACE)){ player.jump();}
+        if (Gdx.input.isKeyPressed(Input.Keys.UP) || Gdx.input.isKeyPressed(Input.Keys.SPACE)) {
+            player.jump();
+        }
     }
 }

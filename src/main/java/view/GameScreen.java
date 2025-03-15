@@ -46,11 +46,13 @@ public class GameScreen implements Screen {
     @Override
     public void render(float deltaTime) {
         // blandet controller og view
-        controller.handleInput((int) deltaTime);
-        player.update(deltaTime);
+//        controller.handleInput((int) deltaTime);
+//        player.update(deltaTime);
 
         Gdx.gl.glClearColor(173.0f/255.0f, 216.0f/255.0f, 231.0f/255.0f, 1.0f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+
+        controller.update(deltaTime);
 
         updateCamera();
         gamePort.apply();
