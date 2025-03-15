@@ -31,7 +31,7 @@ public class GameScreen implements Screen {
 
     private static float SCREENWIDTH = 800;
     private static float SCREENHEIGHT = 600;
-    private static int GROUNDHIGHT = (int) SCREENHEIGHT/100;
+    private static int GROUNDHEIGHT = (int) SCREENHEIGHT/100;
     public static final int WORLD_WIDTH = 8000; // full game world width
     public final int WORLD_HEIGHT = 800; // keep same height as camera
     private final int GROUND_HEIGHT = 50;
@@ -44,7 +44,7 @@ public class GameScreen implements Screen {
         camera.position.set(400, WORLD_HEIGHT / 2, 0); // start cam on left side
         gamePort = new FitViewport(1000, WORLD_HEIGHT, camera);
 
-        this.player = new Player(1, GROUNDHIGHT);
+        this.player = new Player(1, GROUNDHEIGHT);
         this.controller = new GameController(player);
     }
 
@@ -57,16 +57,19 @@ public class GameScreen implements Screen {
         controller.handleInput((int)deltaTime);
         Gdx.gl.glClearColor(173.0f/255.0f, 216.0f/255.0f, 231.0f/255.0f, 1.0f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+
+        controller.update(deltaTime);
+
         updateCamera();
 
         gamePort.apply();
         game.batch.setProjectionMatrix(camera.combined);
 
-
         game.batch.begin();
         drawRollingBackround();
+        player.render(game.batch);
+
         drawObstacle();
-        player.render(game.batch, deltaTime);
         game.batch.end();
 
     }
@@ -150,5 +153,5 @@ public class GameScreen implements Screen {
 
     public static float getScreenWidth() {return SCREENWIDTH;}
 
-    public static float getGroundHight() {return GROUNDHIGHT; }
+    public static float getGroundHight() {return GROUNDHEIGHT; }
 }
