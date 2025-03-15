@@ -1,0 +1,41 @@
+package model;
+
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Sprite;
+import view.GameScreen;
+
+public class Coin implements PowerUpsModel {
+    private Sprite sprite;
+    private Texture coinTexture;
+
+    public Coin(Position pos) {
+        this.coinTexture = new Texture("coin.png");
+        this.sprite = new Sprite(coinTexture);
+        sprite.setPosition(pos.getX(), GameScreen.getGroundHight());
+    }
+
+    @Override
+    public Position getPosition() {
+        return new Position((int) sprite.getX(), (int) sprite.getY());
+    }
+
+    @Override
+    public int getWidth() {
+        return (int) sprite.getWidth();
+    }
+
+    @Override
+    public int getHeight() {
+        return (int) sprite.getHeight();
+    }
+
+    @Override
+    public boolean move() {
+        return false;
+    }
+
+    public void dispose() {
+        coinTexture.dispose();
+    }
+
+}
