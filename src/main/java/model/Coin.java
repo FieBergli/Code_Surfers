@@ -11,7 +11,11 @@ public class Coin implements PowerUpsModel {
     public Coin(Position pos) {
         this.coinTexture = new Texture("coin.png");
         this.sprite = new Sprite(coinTexture);
-        sprite.setPosition(pos.getX(), GameScreen.getGroundHight());
+        float coinWidth = GameScreen.getScreenWidth()/12;  // Set desired size
+        float coinHeight = GameScreen.getScreenHeight()/12;
+        float coinGround = GameScreen.getGroundHight() + 50;
+        this.sprite.setSize(coinWidth, coinHeight);
+        sprite.setPosition(pos.getX(), coinGround);
     }
 
     @Override
@@ -36,6 +40,10 @@ public class Coin implements PowerUpsModel {
 
     public void dispose() {
         coinTexture.dispose();
+    }
+
+    public Texture getTexture() {
+        return coinTexture;
     }
 
 }
