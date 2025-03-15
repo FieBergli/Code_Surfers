@@ -16,6 +16,7 @@ public class GameController {
         handleInput();
         player.update(deltaTime);
     }
+
     /**
      * Handles the input from the player
      */

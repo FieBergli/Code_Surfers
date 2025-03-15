@@ -11,7 +11,7 @@ import org.lwjgl.opengl.GL20;
 import app.MyGame;
 
 public class GameScreen implements Screen {
-    public static OrthographicCamera camera; // used to make 2D 'camera' controls what is shown on screen
+    private static OrthographicCamera camera; // used to make 2D 'camera' controls what is shown on screen
     private Player player;
     private GameController controller;
 
@@ -45,25 +45,19 @@ public class GameScreen implements Screen {
 
     @Override
     public void render(float deltaTime) {
-        // blandet controller og view
-//        controller.handleInput((int) deltaTime);
-//        player.update(deltaTime);
-
         Gdx.gl.glClearColor(173.0f/255.0f, 216.0f/255.0f, 231.0f/255.0f, 1.0f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
         controller.update(deltaTime);
 
         updateCamera();
+
         gamePort.apply();
         game.batch.setProjectionMatrix(camera.combined);
 
         game.batch.begin();
-        // her tegner vi
-
         drawRollingBackround();
         player.render(game.batch);
-//        player.update();
 
         game.batch.end();
 
@@ -141,5 +135,6 @@ public class GameScreen implements Screen {
 
     public static float getScreenWidth() {return SCREENWIDTH;}
 
+    public static float getGroundHight() {return GROUNDHEIGHT; }
     public static float getGroundHeight() {return GROUNDHEIGHT; }
 }

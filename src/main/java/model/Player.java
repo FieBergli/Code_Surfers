@@ -60,11 +60,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
      * @param batch the spritebatch to render the player on
      */
     public void render(SpriteBatch batch) {
-//        elapsedTime += delta;
         sprite.draw(batch);
-//        update(elapsedTime);
-//        gravity();
-        // det eneste render skal gjøre er å tegne, egen funksjon til å oppdatere player
     }
 
     public void update(float delta) {

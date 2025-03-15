@@ -13,7 +13,7 @@ public class Main {
 		}
 
 		Lwjgl3ApplicationConfiguration cfg = new Lwjgl3ApplicationConfiguration();
-		cfg.setTitle("hello-world");
+		cfg.setTitle("Bybane Surfers");
 		cfg.setWindowedMode(1000, 800);
 		//cfg.setResizable(false);
 		new Lwjgl3Application(new MyGame(), cfg);
