@@ -1,12 +1,12 @@
 package model;
 
 import com.badlogic.gdx.ApplicationListener;
-import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.backends.headless.HeadlessApplication;
 import com.badlogic.gdx.backends.headless.HeadlessApplicationConfiguration;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
@@ -15,14 +15,14 @@ import view.GameScreen;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class PlayerTest {
-
+//    private static SpriteBatch batch;
     private static Player player;
 
     @BeforeAll
     static void setUpBeforeAll() {
         HeadlessApplicationConfiguration config = new HeadlessApplicationConfiguration();
+//        batch = new SpriteBatch();
         ApplicationListener listener = new ApplicationListener() {
-
             @Override
             public void create() {
                 // TODO Auto-generated method stub
@@ -73,6 +73,7 @@ public class PlayerTest {
     @Test
     void testMoveLeft() {
         player.move(-1);
+        System.out.println(player.getPosition().getX());
         assertTrue(player.getPosition().getX() < 100);
     }
 
@@ -81,14 +82,6 @@ public class PlayerTest {
         player.move(10);
         assertTrue(player.getPosition().getX() > 100);
     }
-
-//    @Test
-//    void testJump() {
-//        float initialY = player.getPosition().getY();
-//        player.jump();
-//        player.isJumping
-//        assertTrue(player.getPosition().getY() > initialY);
-//    }
 
     @Test
     void testIsJumping() {
@@ -99,10 +92,55 @@ public class PlayerTest {
 
     @Test
     void testIsNotJumping() {
-        player.jump();
+        player.isJumping = true;
         boolean playerJumped = player.jump();
-        player.isJumping = false;
-        assertTrue(!player.isJumping, "Player should not jump initially");
+        assertFalse(playerJumped, "Player should not jump after calling jump()");
     }
+
+//    @Test
+//    void testGravity() {
+//        player.jump();
+//        float initialY = player.getPosition().getY();
+//        player.render(null, 0.5f);
+//        assertTrue(player.getPosition().getY() > initialY, "Player should fall after jumping");
+//    }
+
+//    @Test
+//    void testPlayerLandingOnGround() {
+//        player.jump();
+//        boolean playerJumped = player.jump();
+//        while (player.isJumping) {
+////            player.update();
+//        }
+//        assertFalse(playerJumped, "Player should not jump after landing");
+//        assertEquals(GameScreen.getGroundHeight(), player.getPosition().getY());
+//    }
+//
+//    @Test
+//    void testMoveWhileJumping() {
+//        player.jump();
+//        float initialX = player.getPosition().getX();
+//        player.move(10);
+//        assertTrue(player.getPosition().getX() > initialX);
+//    }
+//
+//    @Test
+//    void testJumpAfterLanding() {
+//        player.jump();
+//        while (player.isJumping) {
+//            player.render(null, 0.5f);
+//        }
+//        player.jump();
+//        assertTrue(player.isJumping, "Player should be able to jump after landing");
+//    }
+//
+//    @Test
+//    void testRender() {
+//        SpriteBatch batch = new SpriteBatch();
+//        player.render(batch, 0.5f);
+//        batch.dispose();
+//    }
+
+
 
 }

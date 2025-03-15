@@ -59,9 +59,16 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
      * Used in the GameScreen class
      * @param batch the spritebatch to render the player on
      */
-    public void render(SpriteBatch batch, float delta) {
-        elapsedTime += delta;
+    public void render(SpriteBatch batch) {
+//        elapsedTime += delta;
         sprite.draw(batch);
+//        update(elapsedTime);
+//        gravity();
+        // det eneste render skal gjøre er å tegne, egen funksjon til å oppdatere player
+    }
+
+    public void update(float delta) {
+        elapsedTime += delta;
         gravity();
     }
 
@@ -144,7 +151,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     public int getLives() {return 0;}
 
     @Override
-    public boolean isOnPlatformGround() { return sprite.getY() == GameScreen.getGroundHight(); }
+    public boolean isOnPlatformGround() { return sprite.getY() == GameScreen.getGroundHeight(); }
 
     @Override
     public boolean isLegalMove(Position pos) {
