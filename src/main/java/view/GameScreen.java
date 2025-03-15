@@ -54,7 +54,6 @@ public class GameScreen implements Screen {
 
     @Override
     public void render(float deltaTime) {
-        controller.handleInput((int)deltaTime);
         Gdx.gl.glClearColor(173.0f/255.0f, 216.0f/255.0f, 231.0f/255.0f, 1.0f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
@@ -67,9 +66,8 @@ public class GameScreen implements Screen {
 
         game.batch.begin();
         drawRollingBackround();
-        player.render(game.batch);
-
         drawObstacle();
+        player.render(game.batch);
         game.batch.end();
 
     }
