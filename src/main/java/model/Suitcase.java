@@ -7,8 +7,8 @@ import view.GameScreen;
 public class Suitcase implements Obstacle {
     private Position position;
 
-    private int width = 150;
-    private int height = 150;
+    private int width = 130;
+    private int height = 130;
 
     public Suitcase(Position position) {
         this.position = position;

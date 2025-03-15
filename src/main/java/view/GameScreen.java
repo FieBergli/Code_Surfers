@@ -12,6 +12,10 @@ import model.OldLady;
 import org.lwjgl.opengl.GL20;
 import app.MyGame;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
+
 public class GameScreen implements Screen {
     private static OrthographicCamera camera; // used to make 2D 'camera' controls what is shown on screen
     private Player player;
@@ -22,7 +26,7 @@ public class GameScreen implements Screen {
 
     private Texture suitcasePicture = new Texture(Gdx.files.internal("suitcase.png"));
     private Suitcase suitcase = new Suitcase(new Position(300, 10));
-
+    private List<Suitcase> suitcases = new ArrayList<>();
     private Texture oldLadyPicture = new Texture(Gdx.files.internal("oldlady.png"));
     private OldLady oldLady= new OldLady(new Position(500,50), 200, 4);
 
@@ -46,6 +50,7 @@ public class GameScreen implements Screen {
 
         this.player = new Player(1, GROUNDHEIGHT);
         this.controller = new GameController(player);
+        generateSuitcases(10);
     }
 
     @Override
@@ -92,10 +97,20 @@ public class GameScreen implements Screen {
     }
 
     private void drawObstacle(){
-        game.batch.draw(suitcasePicture, suitcase.getPosition().getX(), suitcase.getPosition().getY(), suitcase.getWidth() ,suitcase.getHeight());
+        for (Suitcase s : suitcases) {
+            game.batch.draw(suitcasePicture, s.getPosition().getX(), s.getPosition().getY(), suitcase.getWidth() ,suitcase.getHeight());
+        }
         game.batch.draw(oldLadyPicture, oldLady.getPosition().getX(), oldLady.getPosition().getY(), oldLady.getWidth() ,oldLady.getHeight());
         oldLady.move(0.23F);
-        game.batch.draw(playerTexture, 0, 0);
+//        game.batch.draw(playerTexture, 0, 0);
+    }
+
+    private void generateSuitcases(int count) {
+        for (int i = 0; i < count; i ++) {
+            int x = ThreadLocalRandom.current().nextInt(800, WORLD_WIDTH);
+            int y = suitcase.getPosition().getY();
+            suitcases.add(new Suitcase(new Position(x, y)));
+        }
     }
 
     private void updateCamera(){
