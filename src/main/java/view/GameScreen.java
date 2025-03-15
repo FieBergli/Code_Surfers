@@ -7,6 +7,8 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import controller.GameController;
 import model.Player;
+import model.*;
+import model.OldLady;
 import org.lwjgl.opengl.GL20;
 import app.MyGame;
 
@@ -18,6 +20,12 @@ public class GameScreen implements Screen {
     private Texture background = new Texture(Gdx.files.internal("bybanePink.png"));
     private Texture sky = new Texture(Gdx.files.internal("sky.png"));
 
+    private Texture suitcasePicture = new Texture(Gdx.files.internal("suitcase.png"));
+    private Suitcase suitcase = new Suitcase(new Position(300, 10));
+
+    private Texture oldLadyPicture = new Texture(Gdx.files.internal("oldlady.png"));
+    private OldLady oldLady= new OldLady(new Position(500,50), 200, 4);
+
     private MyGame game;
     private Viewport gamePort;
 
@@ -27,6 +35,7 @@ public class GameScreen implements Screen {
     public static final int WORLD_WIDTH = 8000; // full game world width
     public final int WORLD_HEIGHT = 800; // keep same height as camera
     private final int GROUND_HEIGHT = 50;
+    public static Texture playerTexture = new Texture(Gdx.files.internal("obligator.png"));
 
     public GameScreen(MyGame game) {
         this.game = game;
@@ -53,8 +62,10 @@ public class GameScreen implements Screen {
         gamePort.apply();
         game.batch.setProjectionMatrix(camera.combined);
 
+
         game.batch.begin();
         drawRollingBackround();
+        drawObstacle();
         player.render(game.batch, deltaTime);
         game.batch.end();
 
@@ -77,6 +88,13 @@ public class GameScreen implements Screen {
             }
             game.batch.draw(background, currentWidth,0, backroundWidth, backroundHeight);
         }
+    }
+
+    private void drawObstacle(){
+        game.batch.draw(suitcasePicture, suitcase.getPosition().getX(), suitcase.getPosition().getY(), suitcase.getWidth() ,suitcase.getHeight());
+        game.batch.draw(oldLadyPicture, oldLady.getPosition().getX(), oldLady.getPosition().getY(), oldLady.getWidth() ,oldLady.getHeight());
+        oldLady.move(0.23F);
+        game.batch.draw(playerTexture, 0, 0);
     }
 
     private void updateCamera(){

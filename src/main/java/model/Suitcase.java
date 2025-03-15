@@ -1,8 +1,8 @@
-package inf112.skeleton.model;
+package model;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Rectangle;
-import inf112.skeleton.view.GameScreen;
+import view.GameScreen;
 
 public class Suitcase implements Obstacle {
     private Position position;
