@@ -151,6 +151,8 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     public boolean isLegalMove(Position pos) {
         return checkIfInScreen(pos);
     }
+
+
     private boolean checkIfInScreen(Position pos) { return pos.getX() + sprite.getWidth() <= GameScreen.WORLD_WIDTH; }
 
 }
