@@ -7,8 +7,14 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import controller.GameController;
 import model.Player;
+import model.*;
+import model.OldLady;
 import org.lwjgl.opengl.GL20;
 import app.MyGame;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class GameScreen implements Screen {
     public static OrthographicCamera camera; // used to make 2D 'camera' controls what is shown on screen
@@ -17,6 +23,12 @@ public class GameScreen implements Screen {
 
     private Texture background = new Texture(Gdx.files.internal("bybanePink.png"));
     private Texture sky = new Texture(Gdx.files.internal("sky.png"));
+
+    private Texture suitcasePicture = new Texture(Gdx.files.internal("suitcase.png"));
+    private Suitcase suitcase = new Suitcase(new Position(300, 10));
+    private List<Suitcase> suitcases = new ArrayList<>();
+    private Texture oldLadyPicture = new Texture(Gdx.files.internal("oldlady.png"));
+    private OldLady oldLady= new OldLady(new Position(500,50), 200, 4);
 
     private MyGame game;
     private Viewport gamePort;
@@ -37,6 +49,7 @@ public class GameScreen implements Screen {
 
         this.player = new Player(1, GROUNDHEIGHT);
         this.controller = new GameController(player);
+        generateSuitcases(10);
     }
 
     @Override
@@ -57,8 +70,8 @@ public class GameScreen implements Screen {
 
         game.batch.begin();
         drawRollingBackround();
+        drawObstacle();
         player.render(game.batch);
-
         game.batch.end();
 
     }
@@ -79,6 +92,26 @@ public class GameScreen implements Screen {
                 game.batch.draw(background, currentWidth, 0, remainingWidth, backroundHeight);
             }
             game.batch.draw(background, currentWidth,0, backroundWidth, backroundHeight);
+        }
+    }
+
+    private void drawObstacle(){
+        for (Suitcase s : suitcases) {
+            game.batch.draw(suitcasePicture, s.getPosition().getX(), s.getPosition().getY(), suitcase.getWidth() ,suitcase.getHeight());
+        }
+        game.batch.draw(oldLadyPicture, oldLady.getPosition().getX(), oldLady.getPosition().getY(), oldLady.getWidth() ,oldLady.getHeight());
+        oldLady.move(0.23F);
+    }
+
+    private void generateSuitcases(int count) {
+        int lastX = 800;
+        int minDistance = 300;
+
+        for (int i = 0; i < count; i ++) {
+            int x = lastX + ThreadLocalRandom.current().nextInt(minDistance, lastX);
+            int y = suitcase.getPosition().getY();
+            suitcases.add(new Suitcase(new Position(x, y)));
+            lastX = x;
         }
     }
 
