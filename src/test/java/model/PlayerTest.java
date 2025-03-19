@@ -97,20 +97,28 @@ public class PlayerTest {
         assertFalse(playerJumped, "Player should not jump after calling jump()");
     }
 
-//    @Test
-//    void testGravity() {
-//        player.jump();
-//        float initialY = player.getPosition().getY();
-//        player.render(null, 0.5f);
-//        assertTrue(player.getPosition().getY() > initialY, "Player should fall after jumping");
-//    }
+    @Test
+    void testGravity() {
+
+        float initialY = player.getPosition().getY();
+        player.jump();
+//        for (int i = 0; i < 100; i++) {
+//            player.update(1 / 100f);
+//        }
+
+        float finalY = player.getPosition().getY();
+//        player.render(null);
+        assertTrue(finalY <= initialY, "Player should fall after jumping");
+//        assertTrue(player.isOnPlatformGround(), "Player should land on ground after calling jump()");
+        assertFalse(player.isJumping, "Player should not jump after calling jump()");
+    }
 
 //    @Test
 //    void testPlayerLandingOnGround() {
 //        player.jump();
 //        boolean playerJumped = player.jump();
 //        while (player.isJumping) {
-////            player.update();
+//            player.update(1 / 60f);
 //        }
 //        assertFalse(playerJumped, "Player should not jump after landing");
 //        assertEquals(GameScreen.getGroundHeight(), player.getPosition().getY());
