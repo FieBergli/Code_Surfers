@@ -106,10 +106,14 @@ public class GameScreen implements Screen {
     }
 
     private void generateSuitcases(int count) {
+        int lastX = 800;
+        int minDistance = 300;
+
         for (int i = 0; i < count; i ++) {
-            int x = ThreadLocalRandom.current().nextInt(800, WORLD_WIDTH);
+            int x = lastX + ThreadLocalRandom.current().nextInt(minDistance, lastX);
             int y = suitcase.getPosition().getY();
             suitcases.add(new Suitcase(new Position(x, y)));
+            lastX = x;
         }
     }
 
