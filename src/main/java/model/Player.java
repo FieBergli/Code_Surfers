@@ -97,30 +97,49 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
     private void gravity() {
         if (!isOnPlatformGround() || velocityY > 0) {
-            velocityY -= gravityForce; // Reduces the velocity of the jump over time (mimic gravity)
+            velocityY -= gravityForce;
             player.setY(player.getY() + (int) velocityY);
         }
+//
+//        if (isJumping && isLandingOnSuitcase()) {
+//            velocityY = 0;
+//            isJumping = false;
+//            return;
+//        }
 
-        if (isOnPlatformGround() && velocityY <= 0) { // Resets the velocity and the jump after landing
+        if (player.getY() < GameScreen.getGroundHight()) {
+            player.setY(GameScreen.getGroundHight());
             velocityY = 0;
             isJumping = false;
         }
     }
 
+//    private boolean isLandingOnSuitcase() {
+//        for (Suitcase suitcase : GameScreen.getSuitcases()) {
+//            boolean isFalling = velocityY <= 0;
+//            boolean isAboveSuitcase = player.getY() >= (suitcase.getPosition().getY() + suitcase.getHeight());
+//            boolean willLandOnSuitcase = player.getY() + velocityY <= suitcase.getPosition().getY() + suitcase.getHeight();
+//            boolean isWithinXBounds = player.getX() + (player.getWidth()/2) > suitcase.getPosition().getX() &&
+//                    player.getX() < suitcase.getPosition().getX() + ((float) suitcase.getWidth() /2);
+//
+//            if (isFalling && isAboveSuitcase && willLandOnSuitcase && isWithinXBounds) {
+//                player.setY(suitcase.getPosition().getY() + suitcase.getHeight());
+//                return true;
+//            }
+//        }
+//        return false;
+//    }
+
+
     private boolean collidesWithSuitcase(){
         List<Suitcase> suitcases = GameScreen.getSuitcases();
-
         Rectangle playerBounds = new Rectangle((int)player.getX(), (int)player.getY(), (int)player.getWidth()/2, (int)player.getHeight()/2);
-
         for (Suitcase suitcase : suitcases) {
             Rectangle suitcaseBounds = new Rectangle(suitcase.getPosition().getX(), suitcase.getPosition().getY(), suitcase.getWidth()/2, suitcase.getHeight()/2);
 
             if (playerBounds.intersects(suitcaseBounds)) {
-                return true;
-            }
-        }
-
-        return false;
+                return true;}
+        }return false;
     }
 
 
@@ -137,11 +156,9 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         else {
             player.setRegion(lastDirection > 0 ? playerTextureRight : playerTextureLeft);
         }
-
         if (deltaX < 0 && player.getX() <= GameScreen.getCameraX() - (GameScreen.getScreenWidth() / 2) - player.getWidth()) {
             deltaX = 0;
         }
-
         int newX = (int) player.getX() + deltaX * speed;
         if (checkIfInScreen(new Position(newX, (int) player.getY())) && !collidesWithSuitcase()) {
             player.setX(newX);
@@ -166,13 +183,23 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     public int getLives() {return 0;}
 
     @Override
-    public boolean isOnPlatformGround() { return player.getY() == GameScreen.getGroundHight(); }
+    public boolean isOnPlatformGround() { return player.getY() == GameScreen.getGroundHight();}
+
+//            || isStandingOnSuitcase(); }
+//
+//    private boolean isStandingOnSuitcase() {
+//        for (Suitcase suitcase : GameScreen.getSuitcases()) {
+//            if (player.getY() == suitcase.getPosition().getY() + suitcase.getHeight() &&
+//                    player.getX() + player.getWidth() > suitcase.getPosition().getX() &&
+//                    player.getX() < suitcase.getPosition().getX() + suitcase.getWidth()) {
+//                return true;}
+//        }return false;
+//    }
 
     @Override
     public boolean isLegalMove(Position pos) {
         return checkIfInScreen(pos);
     }
-
 
     private boolean checkIfInScreen(Position pos) { return pos.getX() + player.getWidth() <= GameScreen.WORLD_WIDTH; }
 
