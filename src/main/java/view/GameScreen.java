@@ -39,7 +39,6 @@ public class GameScreen implements Screen {
     public static final int WORLD_WIDTH = 8000; // full game world width
     public final int WORLD_HEIGHT = 800; // keep same height as camera
     private final int GROUND_HEIGHT = 50;
-    public static Texture playerTexture = new Texture(Gdx.files.internal("obligator.png"));
 
     public GameScreen(MyGame game) {
         this.game = game;
@@ -102,7 +101,6 @@ public class GameScreen implements Screen {
         }
         game.batch.draw(oldLadyPicture, oldLady.getPosition().getX(), oldLady.getPosition().getY(), oldLady.getWidth() ,oldLady.getHeight());
         oldLady.move(0.23F);
-//        game.batch.draw(playerTexture, 0, 0);
     }
 
     private void generateSuitcases(int count) {
