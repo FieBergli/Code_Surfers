@@ -26,7 +26,7 @@ public class GameScreen implements Screen {
 
     private Texture suitcasePicture = new Texture(Gdx.files.internal("suitcase.png"));
     private Suitcase suitcase = new Suitcase(new Position(300, 10));
-    private List<Suitcase> suitcases = new ArrayList<>();
+    private static List<Suitcase> suitcases = new ArrayList<>();
     private Texture oldLadyPicture = new Texture(Gdx.files.internal("oldlady.png"));
     private OldLady oldLady= new OldLady(new Position(500,50), 200, 4);
 
@@ -113,6 +113,10 @@ public class GameScreen implements Screen {
             suitcases.add(new Suitcase(new Position(x, y)));
             lastX = x;
         }
+    }
+
+    public static List<Suitcase> getSuitcases() {
+        return suitcases;
     }
 
     private void updateCamera(){
