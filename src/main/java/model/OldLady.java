@@ -2,7 +2,6 @@ package model;
 
 public class OldLady implements Obstacle{
     private Position startPosition;
-    private Position endPosition;
     private Position position;
     private int speed;
     private int direction = 1;
@@ -36,12 +35,10 @@ public class OldLady implements Obstacle{
 
     @Override
     public void move() {
-            // Oppdater posisjonen basert på retning og fart
             position = new Position(position.getX() + (speed * direction), position.getY());
 
-            // Sjekk om OldLady har nådd endepunktet, snu retningen hvis nødvendig
             if (position.getX() >= startPosition.getX() + distance || position.getX() <= startPosition.getX()) {
-                direction *= -1; // Snu retningen
+                direction *= -1;
             }
     }
 

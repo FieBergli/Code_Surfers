@@ -25,7 +25,6 @@ public interface Obstacle {
 
     /**
      * Moves the obstacle
-     *
      */
     void move();
 }
