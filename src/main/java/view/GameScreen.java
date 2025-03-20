@@ -28,7 +28,7 @@ public class GameScreen implements Screen {
     private Suitcase suitcase = new Suitcase(new Position(300, 10));
     private List<Suitcase> suitcases = new ArrayList<>();
     private Texture oldLadyPicture = new Texture(Gdx.files.internal("oldlady.png"));
-    private OldLady oldLady= new OldLady(new Position(500,50), 200, 4);
+    private OldLady oldLady= new OldLady(new Position(500,50), 500, 1);
 
     private MyGame game;
     private Viewport gamePort;
@@ -100,7 +100,8 @@ public class GameScreen implements Screen {
             game.batch.draw(suitcasePicture, s.getPosition().getX(), s.getPosition().getY(), suitcase.getWidth() ,suitcase.getHeight());
         }
         game.batch.draw(oldLadyPicture, oldLady.getPosition().getX(), oldLady.getPosition().getY(), oldLady.getWidth() ,oldLady.getHeight());
-        oldLady.move(0.23F);
+        oldLady.move();
+
     }
 
     private void generateSuitcases(int count) {

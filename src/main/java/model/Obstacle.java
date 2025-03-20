@@ -26,7 +26,6 @@ public interface Obstacle {
     /**
      * Moves the obstacle
      *
-     * @param deltaTime
      */
-    void move(float deltaTime);
+    void move();
 }

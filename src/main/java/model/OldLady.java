@@ -35,18 +35,14 @@ public class OldLady implements Obstacle{
     }
 
     @Override
-    public void move(float deltaTime) {
-        int x = (int) (position.getX() + (speed * deltaTime * direction));
+    public void move() {
+            // Oppdater posisjonen basert på retning og fart
+            position = new Position(position.getX() + (speed * direction), position.getY());
 
-        // Hvis vi når en av grensene, juster posisjonen nøyaktig og snu retningen
-        if (x >= position.getX() + distance) {
-            x = position.getX() + distance; // Sikrer at vi ikke går forbi grensen
-            direction = -1; // Snu til venstre
-        } else if (x <= position.getX()) {
-            x = position.getX(); // Sikrer at vi ikke går forbi grensen
-            direction = 1; // Snu til høyre
-        }
-
-        position.setX(x);
+            // Sjekk om OldLady har nådd endepunktet, snu retningen hvis nødvendig
+            if (position.getX() >= startPosition.getX() + distance || position.getX() <= startPosition.getX()) {
+                direction *= -1; // Snu retningen
+            }
     }
+
 }
