@@ -142,9 +142,8 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         List<Suitcase> suitcases = GameScreen.getSuitcases();
         Rectangle playerBounds = new Rectangle(newX, (int)player.getY(), (int)player.getWidth()/2, (int)player.getHeight()/2);
         for (Suitcase suitcase : suitcases) {
-            //Rectangle suitcaseBounds = new Rectangle(suitcase.getPosition().getX(), suitcase.getPosition().getY(), suitcase.getWidth()/2, suitcase.getHeight()/2);
             Position suitcasePosition = suitcase.getPosition();
-            Rectangle suitcaseBounds = new Rectangle(suitcasePosition.getX(), suitcasePosition.getY(), suitcase.getWidth(), suitcase.getHeight());
+            Rectangle suitcaseBounds = new Rectangle(suitcasePosition.getX(), suitcasePosition.getY(), suitcase.getWidth() / 2, suitcase.getHeight() / 2);
             if (playerBounds.intersects(suitcaseBounds)) {
                 return true;
             }
