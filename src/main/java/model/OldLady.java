@@ -1,5 +1,7 @@
 package model;
 
+import view.GameScreen;
+
 public class OldLady implements Obstacle{
     private Position startPosition;
     private Position position;
@@ -37,9 +39,15 @@ public class OldLady implements Obstacle{
     public void move() {
             position = new Position(position.getX() + (speed * direction), position.getY());
 
-            if (position.getX() >= startPosition.getX() + distance || position.getX() <= startPosition.getX()) {
+            if (position.getX() >= startPosition.getX() + distance || position.getX() <= startPosition.getX() || !checksIfInScreen(position) ) {
                 direction *= -1;
             }
     }
+
+
+    private boolean checksIfInScreen(Position pos) {
+        return !(pos.getX() + width < 0 || pos.getX() + width > GameScreen.getWolrdWidth());
+    }
+
 
 }
