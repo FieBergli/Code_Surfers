@@ -53,16 +53,6 @@ public class GameScreen implements Screen {
         spawnCoins();
     }
 
-    private void spawnCoins() {
-        int numCoins = 10;  // Number of coins to generate
-
-        for (int i = 0; i < numCoins; i++) {
-            int x = random.nextInt(WORLD_WIDTH - 50) + 50; // Random X position within the world
-            int y = GROUNDHIGHT + 10; // Slightly above ground
-            coins.add(new Coin(new Position(x, y)));
-        }
-    }
-
     @Override
     public void show() {
     }
@@ -84,6 +74,23 @@ public class GameScreen implements Screen {
         game.batch.end();
     }
 
+    /**
+     * Plasserer coins random på spillbanen
+     */
+    private void spawnCoins() {
+        int numCoins = 10;
+
+        for (int i = 0; i < numCoins; i++) {
+            int x = random.nextInt(WORLD_WIDTH - 50) + 50;
+            int y = GROUNDHIGHT + 10;
+            coins.add(new Coin(new Position(x, y)));
+        }
+    }
+
+    /**
+     * Tegner coins på spillbanen
+     * @param batch
+     */
     private void drawCoins(SpriteBatch batch) {
         for (Coin coin : coins) {
             batch.draw(coin.getTexture(),
@@ -92,8 +99,6 @@ public class GameScreen implements Screen {
                     coin.getWidth(), coin.getHeight());
         }
     }
-
-
 
     private void drawRollingBackround(){
         float backroundRatio = background.getWidth() / (float) background.getHeight();
@@ -124,6 +129,9 @@ public class GameScreen implements Screen {
         camera.update();
     }
 
+    /**
+     * @return posisjonen camera er på nå
+     */
     public static float getCameraX() {
         return camera.position.x;
     }
@@ -164,9 +172,18 @@ public class GameScreen implements Screen {
         player.dispose();
     }
 
+    /**
+     * @return the screenheight
+     */
     public static float getScreenHeight() {return SCREENHEIGHT;}
 
+    /**
+     * @return the screenwidth
+     */
     public static float getScreenWidth() {return SCREENWIDTH;}
 
+    /**
+     * @return the groundheight
+     */
     public static float getGroundHight() {return GROUNDHIGHT; }
 }

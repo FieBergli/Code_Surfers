@@ -42,6 +42,9 @@ public class Coin implements PowerUpsModel {
         coinTexture.dispose();
     }
 
+    /**
+     * @return the texture of the coin
+     */
     public Texture getTexture() {
         return coinTexture;
     }
