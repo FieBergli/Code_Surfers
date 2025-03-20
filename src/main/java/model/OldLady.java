@@ -12,7 +12,7 @@ public class OldLady implements Obstacle{
 
     public OldLady(Position startPos, int distance, int speed) {
         this.startPosition = startPos;
-        this.position = startPosition;
+        this.position = startPos;
         this.distance = distance;
         this.speed = speed;
     }
