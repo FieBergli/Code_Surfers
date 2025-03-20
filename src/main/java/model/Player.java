@@ -101,17 +101,24 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
             player.setY(player.getY() + (int) velocityY);
         }
 //
-//        if (isJumping && isLandingOnSuitcase()) {
-//            velocityY = 0;
-//            isJumping = false;
-//            return;
-//        }
+        if (isJumping && !aboveGround()) {
+            velocityY = 0;
+            return;
+        }
 
         if (player.getY() < GameScreen.getGroundHight()) {
             player.setY(GameScreen.getGroundHight());
             velocityY = 0;
             isJumping = false;
         }
+    }
+
+    private boolean aboveGround() {
+        if (player.getY() > GameScreen.getGroundHight()) {
+            return true;
+        }
+        isJumping = false;
+        return false;
     }
 
 //    private boolean isLandingOnSuitcase() {
@@ -131,37 +138,41 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 //    }
 
 
-    private boolean collidesWithSuitcase(){
+    private boolean collidesWithSuitcase(int newX){
         List<Suitcase> suitcases = GameScreen.getSuitcases();
-        Rectangle playerBounds = new Rectangle((int)player.getX(), (int)player.getY(), (int)player.getWidth()/2, (int)player.getHeight()/2);
+        Rectangle playerBounds = new Rectangle(newX, (int)player.getY(), (int)player.getWidth()/2, (int)player.getHeight()/2);
         for (Suitcase suitcase : suitcases) {
-            Rectangle suitcaseBounds = new Rectangle(suitcase.getPosition().getX(), suitcase.getPosition().getY(), suitcase.getWidth()/2, suitcase.getHeight()/2);
-
+            //Rectangle suitcaseBounds = new Rectangle(suitcase.getPosition().getX(), suitcase.getPosition().getY(), suitcase.getWidth()/2, suitcase.getHeight()/2);
+            Position suitcasePosition = suitcase.getPosition();
+            Rectangle suitcaseBounds = new Rectangle(suitcasePosition.getX(), suitcasePosition.getY(), suitcase.getWidth(), suitcase.getHeight());
             if (playerBounds.intersects(suitcaseBounds)) {
-                return true;}
-        }return false;
+                return true;
+            }
+        }
+        return false;
     }
 
 
     @Override
     public void move(int deltaX) {
-
         if (deltaX != 0 && !isJumping) {
             lastDirection = deltaX > 0 ? 1 : -1;
             TextureRegion currentFrame = (lastDirection == 1)
                     ? walkAnimationRight.getKeyFrame(elapsedTime, true)
                     : walkAnimationLeft.getKeyFrame(elapsedTime, true);
             player.setRegion(currentFrame);
-        }
-        else {
+        } else {
             player.setRegion(lastDirection > 0 ? playerTextureRight : playerTextureLeft);
         }
         if (deltaX < 0 && player.getX() <= GameScreen.getCameraX() - (GameScreen.getScreenWidth() / 2) - player.getWidth()) {
             deltaX = 0;
         }
+
         int newX = (int) player.getX() + deltaX * speed;
-        if (checkIfInScreen(new Position(newX, (int) player.getY())) && !collidesWithSuitcase()) {
-            player.setX(newX);
+        if (checkIfInScreen(new Position(newX, (int) player.getY()))) {
+            if (!collidesWithSuitcase(newX)) {
+                player.setX(newX);
+            }
         }
     }
 
