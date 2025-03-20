@@ -137,17 +137,42 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 //        return false;
 //    }
 
-
     private boolean collidesWithSuitcase(int newX){
         List<Suitcase> suitcases = GameScreen.getSuitcases();
-        Rectangle playerBounds = new Rectangle(newX, (int)player.getY(), (int)player.getWidth()/2, (int)player.getHeight()/2);
+        Rectangle playerBounds = new Rectangle(
+                newX, (int)player.getY(),
+                (int)player.getWidth()/2, (int)player.getHeight()/2);
+        Suitcase landingSuitcase = null;
+
         for (Suitcase suitcase : suitcases) {
             Position suitcasePosition = suitcase.getPosition();
-            Rectangle suitcaseBounds = new Rectangle(suitcasePosition.getX(), suitcasePosition.getY(), suitcase.getWidth() / 2, suitcase.getHeight() / 2);
+            float suitcaseTopY = suitcasePosition.getY() + suitcase.getHeight();
+            Rectangle suitcaseBounds = new Rectangle(
+                    suitcasePosition.getX(), suitcasePosition.getY(),
+                    suitcase.getWidth() / 2, suitcase.getHeight() / 2);
+
             if (playerBounds.intersects(suitcaseBounds)) {
                 return true;
             }
+
+            boolean isFalling = velocityY <= 0;
+            boolean isAboveSuitcase = player.getY() >= suitcaseTopY;
+            boolean willLandOnSuitcase = (player.getY() + velocityY) <= suitcaseTopY;
+            boolean isWithinSuitcaseWidth = newX > suitcasePosition.getX() - suitcase.getWidth() / 2.2
+                    && newX < suitcasePosition.getX() + suitcase.getWidth() / 2;
+
+            if (isFalling && isAboveSuitcase && willLandOnSuitcase && isWithinSuitcaseWidth) {
+                landingSuitcase = suitcase;
+            }
         }
+
+        if (landingSuitcase != null) {
+            player.setY(landingSuitcase.getPosition().getY() + landingSuitcase.getHeight());
+            velocityY = 0;
+            isJumping = false;
+            return true;
+        }
+
         return false;
     }
 
