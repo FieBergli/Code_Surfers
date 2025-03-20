@@ -59,9 +59,12 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
      * Used in the GameScreen class
      * @param batch the spritebatch to render the player on
      */
-    public void render(SpriteBatch batch, float delta) {
-        elapsedTime += delta;
+    public void render(SpriteBatch batch) {
         sprite.draw(batch);
+    }
+
+    public void update(float delta) {
+        elapsedTime += delta;
         gravity();
     }
 

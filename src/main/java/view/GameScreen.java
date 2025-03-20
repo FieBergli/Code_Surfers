@@ -9,6 +9,8 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 import controller.GameController;
 import model.Player;
 import model.Position;
+import model.*;
+import model.OldLady;
 import org.lwjgl.opengl.GL20;
 import app.MyGame;
 import model.Coin;
@@ -16,6 +18,10 @@ import model.Coin;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class GameScreen implements Screen {
     private static OrthographicCamera camera; // used to make 2D 'camera' controls what is shown on screen
@@ -25,12 +31,18 @@ public class GameScreen implements Screen {
     private Texture background = new Texture(Gdx.files.internal("bybanePink.png"));
     private Texture sky = new Texture(Gdx.files.internal("sky.png"));
 
+    private Texture suitcasePicture = new Texture(Gdx.files.internal("suitcase.png"));
+    private Suitcase suitcase = new Suitcase(new Position(300, 10));
+    private List<Suitcase> suitcases = new ArrayList<>();
+    private Texture oldLadyPicture = new Texture(Gdx.files.internal("oldlady.png"));
+    private OldLady oldLady= new OldLady(new Position(500,50), 200, 4);
+
     private MyGame game;
     private Viewport gamePort;
 
     private static float SCREENWIDTH = 800;
     private static float SCREENHEIGHT = 600;
-    private static int GROUNDHIGHT = (int) SCREENHEIGHT/100;
+    private static int GROUNDHEIGHT = (int) SCREENHEIGHT/100;
     public static final int WORLD_WIDTH = 8000; // full game world width
     public final int WORLD_HEIGHT = 800; // keep same height as camera
     private final int GROUND_HEIGHT = 50;
@@ -45,8 +57,9 @@ public class GameScreen implements Screen {
         camera.position.set(400, WORLD_HEIGHT / 2, 0); // start cam on left side
         gamePort = new FitViewport(1000, WORLD_HEIGHT, camera);
 
-        this.player = new Player(1, GROUNDHIGHT);
+        this.player = new Player(1, GROUNDHEIGHT);
         this.controller = new GameController(player);
+        generateSuitcases(10);
 
         coins = new ArrayList<>();
         random = new Random();
@@ -59,9 +72,11 @@ public class GameScreen implements Screen {
 
     @Override
     public void render(float deltaTime) {
-        controller.handleInput((int)deltaTime);
         Gdx.gl.glClearColor(173.0f/255.0f, 216.0f/255.0f, 231.0f/255.0f, 1.0f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+
+        controller.update(deltaTime);
+
         updateCamera();
 
         gamePort.apply();
@@ -69,6 +84,8 @@ public class GameScreen implements Screen {
 
         game.batch.begin();
         drawRollingBackround();
+        drawObstacle();
+        player.render(game.batch);
         player.render(game.batch, deltaTime);
         drawCoins(game.batch);
         game.batch.end();
@@ -117,6 +134,26 @@ public class GameScreen implements Screen {
                 game.batch.draw(background, currentWidth, 0, remainingWidth, backroundHeight);
             }
             game.batch.draw(background, currentWidth,0, backroundWidth, backroundHeight);
+        }
+    }
+
+    private void drawObstacle(){
+        for (Suitcase s : suitcases) {
+            game.batch.draw(suitcasePicture, s.getPosition().getX(), s.getPosition().getY(), suitcase.getWidth() ,suitcase.getHeight());
+        }
+        game.batch.draw(oldLadyPicture, oldLady.getPosition().getX(), oldLady.getPosition().getY(), oldLady.getWidth() ,oldLady.getHeight());
+        oldLady.move(0.23F);
+    }
+
+    private void generateSuitcases(int count) {
+        int lastX = 800;
+        int minDistance = 300;
+
+        for (int i = 0; i < count; i ++) {
+            int x = lastX + ThreadLocalRandom.current().nextInt(minDistance, lastX);
+            int y = suitcase.getPosition().getY();
+            suitcases.add(new Suitcase(new Position(x, y)));
+            lastX = x;
         }
     }
 
@@ -182,8 +219,5 @@ public class GameScreen implements Screen {
      */
     public static float getScreenWidth() {return SCREENWIDTH;}
 
-    /**
-     * @return the groundheight
-     */
-    public static float getGroundHight() {return GROUNDHIGHT; }
+    public static float getGroundHight() {return GROUNDHEIGHT; }
 }
