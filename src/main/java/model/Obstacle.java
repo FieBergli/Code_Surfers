@@ -1,4 +1,4 @@
-package inf112.skeleton.model;
+package model;
 
 public interface Obstacle {
 
