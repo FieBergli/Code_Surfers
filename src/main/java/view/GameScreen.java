@@ -86,7 +86,7 @@ public class GameScreen implements Screen {
         drawRollingBackround();
         drawObstacle();
         player.render(game.batch);
-        player.render(game.batch, deltaTime);
+        player.render(game.batch);
         drawCoins(game.batch);
         game.batch.end();
     }
@@ -99,7 +99,7 @@ public class GameScreen implements Screen {
 
         for (int i = 0; i < numCoins; i++) {
             int x = random.nextInt(WORLD_WIDTH - 50) + 50;
-            int y = GROUNDHIGHT + 10;
+            int y = GROUNDHEIGHT + 10;
             coins.add(new Coin(new Position(x, y)));
         }
     }
@@ -219,5 +219,8 @@ public class GameScreen implements Screen {
      */
     public static float getScreenWidth() {return SCREENWIDTH;}
 
+    /**
+     * @return the groundheight
+     */
     public static float getGroundHight() {return GROUNDHEIGHT; }
 }
