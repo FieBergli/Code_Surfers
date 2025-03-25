@@ -1,8 +1,9 @@
-package model;
+package model.obstacle;
 
+import model.Position;
 import view.GameScreen;
 
-public class OldLady implements Obstacle{
+public class OldLady implements Obstacle {
     private Position startPosition;
     private Position position;
     private int speed;

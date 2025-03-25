@@ -8,7 +8,8 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 import controller.GameController;
 import model.Player;
 import model.*;
-import model.OldLady;
+import model.obstacle.OldLady;
+import model.obstacle.Suitcase;
 import org.lwjgl.opengl.GL20;
 import app.MyGame;
 
@@ -75,7 +76,6 @@ public class GameScreen implements Screen {
         drawObstacle();
         player.render(game.batch);
         game.batch.end();
-
     }
     private void drawRollingBackround(){
         float backroundRatio = background.getWidth() / (float) background.getHeight();

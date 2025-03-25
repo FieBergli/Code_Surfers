@@ -1,6 +1,6 @@
 package inf112.skeleton.app.model;
 
-import model.OldLady;
+import model.obstacle.OldLady;
 import model.Position;
 import org.junit.jupiter.api.Test;
 
