@@ -1,8 +1,6 @@
-package model;
+package model.obstacle;
 
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.math.Rectangle;
-import view.GameScreen;
+import model.Position;
 
 public class Suitcase implements Obstacle {
     private Position position;
@@ -30,7 +28,7 @@ public class Suitcase implements Obstacle {
     }
 
     @Override
-    public void move(float deltaTime) {
+    public void move() {
 
     }
 
