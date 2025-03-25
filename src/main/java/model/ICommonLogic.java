@@ -6,11 +6,38 @@ package model;
  */
 public interface ICommonLogic {
 
-    //collision
 
-    //is in screen
+    /**
+     * if the object crashes into one of the suitcases on screen
+     *
+     * @param hitBox the hitbox of current object
+     * @return true if collides, false else
+     */
+    boolean collisionWithSuitcases(HitBox hitBox);
 
-    //is on ground
+    /**
+     * checks if the hitBoxes of two objects overlap
+     * @param hitBox1 first object
+     * @param hitBox2 second object
+     * @return true if overlapping, false else
+     */
+    boolean collision(HitBox hitBox1, HitBox hitBox2);
+
+    /**
+     * Check if object is in the screen
+     * @param hitBox the hitbox of current object
+     * @return true, if in screen, else false
+     */
+    boolean isInScreen(HitBox hitBox);
+
+
+    /**
+     * Check if object in on ground
+     * @param hitBox the objects hitbox
+     * @return true, if on ground, else false
+     */
+    boolean isOnGround(HitBox hitBox);
+
 
     // is legal move
 
