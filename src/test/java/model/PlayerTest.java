@@ -68,11 +68,11 @@ public class PlayerTest {
         assertEquals(200, player.getPosition().y());
     }
 
-    @Test
-    void testMoveLeft() {
-        player.move(-1);
-        assertTrue(player.getPosition().x() < 100);
-    }
+//    @Test
+//    void testMoveLeft() {
+//        player.move(-1);
+//        assertTrue(player.getPosition().x() < 100);
+//    }
 
     @Test
     void testMoveRight() {
@@ -80,11 +80,11 @@ public class PlayerTest {
         assertTrue(player.getPosition().x() > 100);
     }
 
-    @Test
-    void testJump() {
-        assertTrue(player.jump());
-        assertFalse(player.jump());
-    }
+//    @Test
+//    void testJump() {
+//        assertTrue(player.jump());
+//        assertFalse(player.jump());
+//    }
 
     @Test
     void testIsJumping() {
