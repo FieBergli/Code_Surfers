@@ -27,7 +27,7 @@ public class GameScreen implements Screen {
 
     private Texture suitcasePicture = new Texture(Gdx.files.internal("suitcase.png"));
     private Suitcase suitcase = new Suitcase(new Position(300, 10));
-    private List<Suitcase> suitcases = new ArrayList<>();
+    private static List<Suitcase> suitcases = new ArrayList<>();
     private Texture oldLadyPicture = new Texture(Gdx.files.internal("oldlady.png"));
     private List<OldLady> oldLadys = new ArrayList<>();
 
@@ -127,7 +127,7 @@ public class GameScreen implements Screen {
 
         for (int i = 0; i < 10; i ++) {
             int x = lastX + rand.nextInt(minDistance, lastX);
-            int y = (int) getGroundHight();
+            int y = (int) getGroundHeight();
             Position position = new Position(x, y);
             int distance = rand.nextInt(300, 800);
             OldLady oldLady1 = new OldLady(position, distance, rand.nextInt(1,3));
@@ -135,6 +135,10 @@ public class GameScreen implements Screen {
             minDistance = distance;
             lastX = x;
         }
+    }
+
+    public static List<Suitcase> getSuitcases() {
+        return suitcases;
     }
 
     private void updateCamera(){
@@ -190,7 +194,7 @@ public class GameScreen implements Screen {
 
     public static float getScreenWidth() {return SCREENWIDTH;}
 
-    public static float getGroundHight() {return GROUNDHEIGHT; }
+    public static float getGroundHeight() {return GROUNDHEIGHT; }
 
-    public static float getWolrdWidth() {return WORLD_WIDTH;}
+    public static float getWorldWidth() {return WORLD_WIDTH;}
 }

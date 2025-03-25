@@ -46,7 +46,7 @@ public class OldLady implements Obstacle{
 
 
     private boolean checksIfInScreen(Position pos) {
-        return !(pos.getX() + width < 0 || pos.getX() + width > GameScreen.getWolrdWidth());
+        return !(pos.getX() + width < 0 || pos.getX() + width > GameScreen.getWorldWidth());
     }
 
 
