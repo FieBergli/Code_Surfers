@@ -1,9 +1,11 @@
 package model.obstacle;
 
+import model.HitBox;
 import model.Position;
 
 public class Suitcase implements Obstacle {
     private Position position;
+    private HitBox hitBox;
 
     private int width = 130;
     private int height = 130;
@@ -25,6 +27,10 @@ public class Suitcase implements Obstacle {
     @Override
     public int getHeight() {
         return height;
+    }
+
+    public HitBox getHitBox() {
+        return hitBox;
     }
 
     @Override
