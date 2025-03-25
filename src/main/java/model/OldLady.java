@@ -37,16 +37,16 @@ public class OldLady implements Obstacle{
 
     @Override
     public void move() {
-            position = new Position(position.getX() + (speed * direction), position.getY());
+            position = new Position(position.x() + (speed * direction), position.y());
 
-            if (position.getX() >= startPosition.getX() + distance || position.getX() <= startPosition.getX() || !checksIfInScreen(position) ) {
+            if (position.x() >= startPosition.x() + distance || position.x() <= startPosition.x() || !checksIfInScreen(position) ) {
                 direction *= -1;
             }
     }
 
 
     private boolean checksIfInScreen(Position pos) {
-        return !(pos.getX() + width < 0 || pos.getX() + width > GameScreen.getWolrdWidth());
+        return !(pos.x() + width < 0 || pos.x() + width > GameScreen.getWolrdWidth());
     }
 
 
