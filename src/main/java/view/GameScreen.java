@@ -9,6 +9,7 @@ import controller.GameController;
 import model.Player;
 import model.*;
 import model.obstacle.OldLady;
+import model.obstacle.OldLadyFactory;
 import model.obstacle.Suitcase;
 import org.lwjgl.opengl.GL20;
 import app.MyGame;
@@ -29,7 +30,8 @@ public class GameScreen implements Screen {
     private Suitcase suitcase = new Suitcase(new Position(300, 10));
     private List<Suitcase> suitcases = new ArrayList<>();
 
-    private List<OldLady> oldLadies;
+    private static List<OldLady> oldLadyList;
+    private OldLadyFactory oldLadyFactory = new OldLadyFactory(10);
 
     private MyGame game;
     private Viewport gamePort;
@@ -51,7 +53,7 @@ public class GameScreen implements Screen {
         this.player = new Player(1, GROUNDHEIGHT);
         this.controller = new GameController(player);
         generateSuitcases(10);
-        oldLadies = OldLady.generateOldLadies();
+        this.oldLadyList = oldLadyFactory.getObstaclesList();
 
     }
 
@@ -75,6 +77,8 @@ public class GameScreen implements Screen {
         drawRollingBackround();
         drawObstacle();
         player.render(game.batch);
+        oldLadyFactory.render(game.batch);
+
         game.batch.end();
     }
     private void drawRollingBackround(){
@@ -102,10 +106,10 @@ public class GameScreen implements Screen {
             game.batch.draw(suitcasePicture, s.getPosition().x(), s.getPosition().y(), suitcase.getWidth() ,suitcase.getHeight());
         }
 
-        for (OldLady oldLady : oldLadies) {
-            oldLady.render(game.batch);
-            oldLady.move();
-        }
+//        for (OldLady oldLady : oldLadyList) {
+//            oldLady.render(game.batch);
+//            oldLady.move();
+//        }
 
 
     }
@@ -179,4 +183,6 @@ public class GameScreen implements Screen {
 
     public static float getWolrdWidth() {return WORLD_WIDTH;}
     public static float getGroundHeight() {return GROUNDHEIGHT; }
+
+    public static List<OldLady> getOldLadyList() {return oldLadyList;}
 }
