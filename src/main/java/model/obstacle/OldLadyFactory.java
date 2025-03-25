@@ -8,15 +8,15 @@ import view.GameScreen;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import java.util.Random;
 
 public class OldLadyFactory implements Factory<OldLady> {
     private List<OldLady> oldLadyList = new ArrayList<>();
-    private Texture oldLadyPicture = new Texture(Gdx.files.internal("oldlady.png"));
+    private Texture oldLadyPicture;
 
     public OldLadyFactory(int count) {
         generateObstacleList(count);
+        this.oldLadyPicture = new Texture(Gdx.files.internal("oldlady.png"));
     }
 
     @Override
