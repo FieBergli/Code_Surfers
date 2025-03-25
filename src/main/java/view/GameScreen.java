@@ -172,5 +172,5 @@ public class GameScreen implements Screen {
 
     public static float getScreenWidth() {return SCREENWIDTH;}
 
-    public static float getGroundHight() {return GROUNDHEIGHT; }
+    public static float getGroundHeight() {return GROUNDHEIGHT; }
 }

@@ -10,7 +10,6 @@ import view.GameScreen;
 import view.ViewablePlayerModel;
 
 import java.awt.*;
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -35,7 +34,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     private float velocityY = 0;
     private boolean isJumping = false;
     private final int jumpStrength = (int) GameScreen.getScreenHeight()/40;
-    private final float gravityForce = 0.5f;
+    private static final float gravityForce = 0.5f;
 
     public Player(int startX, int startY) {
         this.playerTextureLeft = new Texture("touristLeft.png");
@@ -112,15 +111,15 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
             return;
         }
 
-        if (player.getY() < GameScreen.getGroundHight()) {
-            player.setY(GameScreen.getGroundHight());
+        if (player.getY() < GameScreen.getGroundHeight()) {
+            player.setY(GameScreen.getGroundHeight());
             velocityY = 0;
             isJumping = false;
         }
     }
 
     private boolean aboveGround() {
-        if (player.getY() > GameScreen.getGroundHight()) {
+        if (player.getY() > GameScreen.getGroundHeight()) {
             return true;
         }
         isJumping = false;
@@ -136,9 +135,8 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
             boolean isFalling = velocityY <= 0;
             boolean isAboveSuitcase = player.getY() >= suitcaseTopY;
             boolean willLandOnSuitcase = (player.getY() + velocityY) <= suitcaseTopY;
-            boolean isWithinSuitcaseWidth = newX > suitcasePosition.getX() - suitcase.getWidth() / 3 &&
-                    newX < suitcasePosition.getX() + suitcase.getWidth() / 3;
-
+            boolean isWithinSuitcaseWidth = newX > suitcasePosition.getX() - suitcase.getWidth() / 3
+                    && newX < suitcasePosition.getX() + suitcase.getWidth() / 3;
 
             if (isFalling && isAboveSuitcase && willLandOnSuitcase && isWithinSuitcaseWidth) {
                 player.setY(suitcaseTopY);
@@ -155,39 +153,16 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
                 newX, (int)player.getY(),
                 (int)player.getWidth() / 2, (int)player.getHeight() / 2);
 
-//        Suitcase landingSuitcase = null;
-
         for (Suitcase suitcase : suitcases) {
             Position suitcasePosition = suitcase.getPosition();
-            float suitcaseTopY = suitcasePosition.getY() + suitcase.getHeight() * 0.66f;
             Rectangle suitcaseBounds = new Rectangle(
                     suitcasePosition.getX(), suitcasePosition.getY(),
                     suitcase.getWidth() / 2, suitcase.getHeight() / 2);
 
-            boolean isStandingOnTop = Math.abs(player.getY() - suitcaseTopY) < 0.5f;
-
-            if (playerBounds.intersects(suitcaseBounds) && !isStandingOnTop) {
+            if (playerBounds.intersects(suitcaseBounds)) {
                 return true;
             }
-
-//            boolean isFalling = velocityY <= 0;
-//            boolean isAboveSuitcase = player.getY() >= suitcaseTopY;
-//            boolean willLandOnSuitcase = (player.getY() + velocityY) <= suitcaseTopY;
-//            boolean isWithinSuitcaseWidth = newX > suitcasePosition.getX() - suitcase.getWidth() / 3
-//                    && newX < suitcasePosition.getX() + suitcase.getWidth() / 3;
-//
-//            if (isFalling && isAboveSuitcase && willLandOnSuitcase && isWithinSuitcaseWidth) {
-//                landingSuitcase = suitcase;
-//            }
-//        }
-//
-//        if (landingSuitcase != null) {
-//            player.setY(landingSuitcase.getPosition().getY() + landingSuitcase.getHeight() * 0.66f);
-//            velocityY = 0;
-//            isJumping = false;
-//            return true;
         }
-
         return false;
     }
 
@@ -234,18 +209,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     public int getLives() {return 0;}
 
     @Override
-    public boolean isOnPlatformGround() { return player.getY() == GameScreen.getGroundHight();}
-
-//            || isStandingOnSuitcase(); }
-//
-//    private boolean isStandingOnSuitcase() {
-//        for (Suitcase suitcase : GameScreen.getSuitcases()) {
-//            if (player.getY() == suitcase.getPosition().getY() + suitcase.getHeight() &&
-//                    player.getX() + player.getWidth() > suitcase.getPosition().getX() &&
-//                    player.getX() < suitcase.getPosition().getX() + suitcase.getWidth()) {
-//                return true;}
-//        }return false;
-//    }
+    public boolean isOnPlatformGround() { return player.getY() == GameScreen.getGroundHeight();}
 
     @Override
     public boolean isLegalMove(Position pos) {
