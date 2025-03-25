@@ -1,4 +1,6 @@
-package model;
+package model.obstacle;
+
+import model.Position;
 
 public interface Obstacle {
 

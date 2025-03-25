@@ -8,7 +8,8 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 import controller.GameController;
 import model.Player;
 import model.*;
-import model.OldLady;
+import model.obstacle.OldLady;
+import model.obstacle.Suitcase;
 import org.lwjgl.opengl.GL20;
 import app.MyGame;
 
@@ -75,7 +76,6 @@ public class GameScreen implements Screen {
         drawObstacle();
         player.render(game.batch);
         game.batch.end();
-
     }
     private void drawRollingBackround(){
         float backroundRatio = background.getWidth() / (float) background.getHeight();
@@ -99,11 +99,11 @@ public class GameScreen implements Screen {
 
     private void drawObstacle(){
         for (Suitcase s : suitcases) {
-            game.batch.draw(suitcasePicture, s.getPosition().getX(), s.getPosition().getY(), suitcase.getWidth() ,suitcase.getHeight());
+            game.batch.draw(suitcasePicture, s.getPosition().x(), s.getPosition().y(), suitcase.getWidth() ,suitcase.getHeight());
         }
 
         for (OldLady ol : oldLadys) {
-            game.batch.draw(oldLadyPicture, ol.getPosition().getX(), ol.getPosition().getY(), ol.getWidth() ,ol.getHeight());
+            game.batch.draw(oldLadyPicture, ol.getPosition().x(), ol.getPosition().y(), ol.getWidth() ,ol.getHeight());
             ol.move();
         }
     }
@@ -114,7 +114,7 @@ public class GameScreen implements Screen {
 
         for (int i = 0; i < count; i ++) {
             int x = lastX + ThreadLocalRandom.current().nextInt(minDistance, lastX);
-            int y = suitcase.getPosition().getY();
+            int y = suitcase.getPosition().y();
             suitcases.add(new Suitcase(new Position(x, y)));
             lastX = x;
         }
@@ -138,8 +138,8 @@ public class GameScreen implements Screen {
     }
 
     private void updateCamera(){
-        if (player.getPosition().getX() > camera.position.x) {
-            camera.position.x = player.getPosition().getX();
+        if (player.getPosition().x() > camera.position.x) {
+            camera.position.x = player.getPosition().x();
         }
 
         clampCamera();
