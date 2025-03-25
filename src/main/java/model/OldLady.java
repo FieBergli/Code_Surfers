@@ -1,10 +1,12 @@
 package model;
 
+import view.GameScreen;
+
 public class OldLady implements Obstacle{
     private Position startPosition;
-    private Position endPosition;
     private Position position;
     private int speed;
+    private int direction = 1;
 
     private int distance;
     private int width = 150;
@@ -12,7 +14,7 @@ public class OldLady implements Obstacle{
 
     public OldLady(Position startPos, int distance, int speed) {
         this.startPosition = startPos;
-        this.position = startPosition;
+        this.position = startPos;
         this.distance = distance;
         this.speed = speed;
     }
@@ -34,12 +36,18 @@ public class OldLady implements Obstacle{
     }
 
     @Override
-    public void move(float deltaTime) {
-        int newX = (int) ( position.getX() + speed * deltaTime);
-        position.setX(newX);
+    public void move() {
+            position = new Position(position.getX() + (speed * direction), position.getY());
 
-        if (position.getX() >= startPosition.getX() + distance || position.getX() <= startPosition.getX()) {
-            speed = -speed;
-        }
+            if (position.getX() >= startPosition.getX() + distance || position.getX() <= startPosition.getX() || !checksIfInScreen(position) ) {
+                direction *= -1;
+            }
     }
+
+
+    private boolean checksIfInScreen(Position pos) {
+        return !(pos.getX() + width < 0 || pos.getX() + width > GameScreen.getWolrdWidth());
+    }
+
+
 }

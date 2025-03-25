@@ -14,6 +14,7 @@ import app.MyGame;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class GameScreen implements Screen {
@@ -26,9 +27,9 @@ public class GameScreen implements Screen {
 
     private Texture suitcasePicture = new Texture(Gdx.files.internal("suitcase.png"));
     private Suitcase suitcase = new Suitcase(new Position(300, 10));
-    private static List<Suitcase> suitcases = new ArrayList<>();
+    private List<Suitcase> suitcases = new ArrayList<>();
     private Texture oldLadyPicture = new Texture(Gdx.files.internal("oldlady.png"));
-    private OldLady oldLady= new OldLady(new Position(500,50), 200, 4);
+    private List<OldLady> oldLadys = new ArrayList<>();
 
     private MyGame game;
     private Viewport gamePort;
@@ -50,6 +51,7 @@ public class GameScreen implements Screen {
         this.player = new Player(1, GROUNDHEIGHT);
         this.controller = new GameController(player);
         generateSuitcases(10);
+        generateOldLadys();
     }
 
     @Override
@@ -99,8 +101,11 @@ public class GameScreen implements Screen {
         for (Suitcase s : suitcases) {
             game.batch.draw(suitcasePicture, s.getPosition().getX(), s.getPosition().getY(), suitcase.getWidth() ,suitcase.getHeight());
         }
-        game.batch.draw(oldLadyPicture, oldLady.getPosition().getX(), oldLady.getPosition().getY(), oldLady.getWidth() ,oldLady.getHeight());
-        oldLady.move(0.23F);
+
+        for (OldLady ol : oldLadys) {
+            game.batch.draw(oldLadyPicture, ol.getPosition().getX(), ol.getPosition().getY(), ol.getWidth() ,ol.getHeight());
+            ol.move();
+        }
     }
 
     private void generateSuitcases(int count) {
@@ -115,8 +120,21 @@ public class GameScreen implements Screen {
         }
     }
 
-    public static List<Suitcase> getSuitcases() {
-        return suitcases;
+    private void generateOldLadys() {
+        int lastX = (int) SCREENWIDTH;
+        int minDistance = 700;
+        Random rand = new Random();
+
+        for (int i = 0; i < 10; i ++) {
+            int x = lastX + rand.nextInt(minDistance, lastX);
+            int y = (int) getGroundHight();
+            Position position = new Position(x, y);
+            int distance = rand.nextInt(300, 800);
+            OldLady oldLady1 = new OldLady(position, distance, rand.nextInt(1,3));
+            oldLadys.add(oldLady1);
+            minDistance = distance;
+            lastX = x;
+        }
     }
 
     private void updateCamera(){
@@ -172,5 +190,7 @@ public class GameScreen implements Screen {
 
     public static float getScreenWidth() {return SCREENWIDTH;}
 
-    public static float getGroundHeight() {return GROUNDHEIGHT; }
+    public static float getGroundHight() {return GROUNDHEIGHT; }
+
+    public static float getWolrdWidth() {return WORLD_WIDTH;}
 }
