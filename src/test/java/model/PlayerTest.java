@@ -64,20 +64,20 @@ public class PlayerTest {
 
     @Test
     void testInitialPosition() {
-        assertEquals(100, player.getPosition().getX());
-        assertEquals(200, player.getPosition().getY());
+        assertEquals(100, player.getPosition().x());
+        assertEquals(200, player.getPosition().y());
     }
 
     @Test
     void testMoveLeft() {
         player.move(-1);
-        assertTrue(player.getPosition().getX() < 100);
+        assertTrue(player.getPosition().x() < 100);
     }
 
     @Test
     void testMoveRight() {
         player.move(10);
-        assertTrue(player.getPosition().getX() > 100);
+        assertTrue(player.getPosition().x() > 100);
     }
 
     @Test
@@ -103,9 +103,9 @@ public class PlayerTest {
     @Test
     void testGravity() {
         player.jump();
-        float initialY = player.getPosition().getY();
+        float initialY = player.getPosition().y();
         player.update(0.1f);
-        float finalY = player.getPosition().getY();
+        float finalY = player.getPosition().y();
 
         assertNotEquals(initialY, finalY);
     }
@@ -119,9 +119,9 @@ public class PlayerTest {
     @Test
     void testMoveWhileJumping() {
         player.jump();
-        float initialX = player.getPosition().getX();
+        float initialX = player.getPosition().x();
         player.move(10);
-        float finalX = player.getPosition().getX();
+        float finalX = player.getPosition().x();
         assertTrue(finalX > initialX);
     }
 }
