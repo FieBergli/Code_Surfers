@@ -7,7 +7,7 @@ public interface ControllablePlayerModel {
     /**
      * Makes the player jump
      */
-    void jump();
+    boolean jump();
 
     /**
      * Moves the player in the x direction

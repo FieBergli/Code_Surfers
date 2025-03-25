@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class GameScreen implements Screen {
-    private static OrthographicCamera camera; // used to make 2D 'camera' controls what is shown on screen
+    public static OrthographicCamera camera; // used to make 2D 'camera' controls what is shown on screen
     private Player player;
     private GameController controller;
 
@@ -178,4 +178,5 @@ public class GameScreen implements Screen {
     public static float getGroundHight() {return GROUNDHEIGHT; }
 
     public static float getWolrdWidth() {return WORLD_WIDTH;}
+    public static float getGroundHeight() {return GROUNDHEIGHT; }
 }

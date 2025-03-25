@@ -9,7 +9,6 @@ public class GameController {
     private final Player player;
 
     public GameController(Player player) {
-
         this.player = player;
     }
 
