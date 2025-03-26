@@ -32,10 +32,12 @@ public class CommonLogic implements ICommonLogic{
         int t2 = hitBox2.topBoundary();
         int b2 = hitBox2.bottomBoundary();
 
-        boolean collisionX = !(r1 < l2 || l1 > r2);
-        boolean collisionY = !(b1 > t2 || t1 < b2);
+
+        boolean collisionX = !(r1 <= l2 || l1 >= r2);
+        boolean collisionY = !(b1 >= t2 || t1 <= b2);
 
         return collisionX && collisionY;
+
 
 //        boolean collisionX = false;
 //        boolean collisionY = false;

@@ -34,9 +34,8 @@ public class OldLadyFactory implements Factory<OldLady> {
 
         for (int i = 0; i < count; i++) {
             boolean addedOldLady = false;
-            int attempts = 0;
 
-            while (!addedOldLady && attempts < 100) {
+            while (!addedOldLady) {
                 int newX = lastX + minDistance + random.nextInt(1500);
                 int y = (int) GameScreen.getGroundHight();
                 int distance = random.nextInt(300, 1000);
@@ -62,8 +61,6 @@ public class OldLadyFactory implements Factory<OldLady> {
                     lastX = newX;
                     addedOldLady = true;
                 }
-
-                attempts++;
             }
         }
 

@@ -43,6 +43,10 @@ public class HitBox {
         return pos.y() - (height/2);
     }
 
+    /**
+     * Updates the hitBox if an object gets a new position
+     * @param newPos is the new position of the object
+     */
     public void updateHitBox(Position newPos) {
         this.pos = newPos;
     }

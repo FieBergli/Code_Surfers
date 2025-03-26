@@ -44,17 +44,15 @@ public class OldLady implements Obstacle {
     @Override
     public void move() {
         Position newPos = new Position(position.x() + (speed * direction), position.y());
-        hitBox.updateHitBox(newPos);
 
         for (Suitcase suitcase : GameScreen.getSuitcaseList()) {
-            if (commonLogic.collision(suitcase.getHitBox(), hitBox)) {
+            if (commonLogic.collision(suitcase.getHitBox(), new HitBox(newPos, width, height))) {
                 direction *= -1;
-                newPos = new Position(position.x() + (speed * direction), position.y());
-                hitBox.updateHitBox(newPos);
                 break;
             }
         }
 
+        hitBox.updateHitBox(newPos);
         position = newPos;
 
         if (position.x() >= startPosition.x() + distance || position.x() <= startPosition.x() || !commonLogic.isInScreen(hitBox)) {
