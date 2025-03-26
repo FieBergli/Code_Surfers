@@ -7,6 +7,7 @@ import com.badlogic.gdx.backends.headless.HeadlessApplicationConfiguration;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import view.GameScreen;
@@ -15,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class PlayerTest {
 
-    private static Player player;
+    private Player player;
 
     @BeforeAll
     static void setUpBeforeAll() {
@@ -59,6 +60,10 @@ public class PlayerTest {
         GameScreen.camera.setToOrtho(false, GameScreen.getScreenWidth(), GameScreen.getScreenHeight());
         GameScreen.camera.position.set(400,GameScreen.getScreenWidth() / 2,0);
 
+    }
+
+    @BeforeEach
+    void setUp() {
         player = new Player(100, 200);
     }
 
