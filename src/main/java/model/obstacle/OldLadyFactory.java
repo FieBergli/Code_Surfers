@@ -45,9 +45,6 @@ public class OldLadyFactory implements Factory<OldLady> {
 
                 boolean validPosition = true;
 
-                // Debugging: Print current newX
-                System.out.println("Trying to place OldLady at x: " + newX);
-
                 for (Suitcase suitcase : GameScreen.getSuitcaseList()) {
                     int distanceToSuitcase = Math.abs(newX - suitcase.getPosition().x());
                     int oldLadyLeftMostPoint = newX - distance;
