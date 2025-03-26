@@ -28,7 +28,7 @@ public class GameScreen implements Screen {
 
     private Texture suitcasePicture = new Texture(Gdx.files.internal("suitcase.png"));
     private Suitcase suitcase = new Suitcase(new Position(300, 10));
-    private List<Suitcase> suitcases = new ArrayList<>();
+    private static List<Suitcase> suitcases = new ArrayList<>();
 
     private static List<OldLady> oldLadyList;
     private OldLadyFactory oldLadyFactory = new OldLadyFactory(10);
@@ -185,4 +185,6 @@ public class GameScreen implements Screen {
     public static float getGroundHeight() {return GROUNDHEIGHT; }
 
     public static List<OldLady> getOldLadyList() {return oldLadyList;}
+
+    public static List<Suitcase> getSuitcaseList(){return suitcases;}
 }

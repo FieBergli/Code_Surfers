@@ -1,14 +1,8 @@
 package model.obstacle;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import model.HitBox;
 import model.Position;
 import view.GameScreen;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
 
 public class OldLady implements Obstacle {
     private Position startPosition;
@@ -20,13 +14,14 @@ public class OldLady implements Obstacle {
     private int width = 150;
     private int height = 150;
 
+    private HitBox hitBox;
 
-
-    public OldLady(Position startPos, int distance, int speed) {
-        this.startPosition = startPos;
-        this.position = new Position(startPos.x(), startPos.y());
+    public OldLady(Position position, int distance, int speed) {
+        this.startPosition = position;
+        this.position = new Position(position.x(), position.y());
         this.distance = distance;
         this.speed = speed;
+        this.hitBox = new HitBox(position, width, height);
     }
 
     @Override
@@ -46,11 +41,20 @@ public class OldLady implements Obstacle {
 
     @Override
     public void move() {
-            position = new Position(position.x() + (speed * direction), position.y());
+        position = new Position(position.x() + (speed * direction), position.y());
 
-            if (position.x() >= startPosition.x() + distance || position.x() <= startPosition.x() || !checksIfInScreen(position) ) {
-                direction *= -1;
-            }
+        for (Suitcase suitcase : GameScreen.getSuitcaseList()){
+            // TO-DO: Kollisjon (fra common logic)
+        }
+
+        if (position.x() >= startPosition.x() + distance || position.x() <= startPosition.x() || !checksIfInScreen(position) ) {
+            direction *= -1;
+        }
+    }
+
+    @Override
+    public HitBox getHitBox() {
+        return hitBox;
     }
 
 
