@@ -11,6 +11,7 @@ import model.*;
 import model.obstacle.OldLady;
 import model.obstacle.OldLadyFactory;
 import model.obstacle.Suitcase;
+import model.obstacle.SuitcaseFactory;
 import org.lwjgl.opengl.GL20;
 import app.MyGame;
 
@@ -26,12 +27,12 @@ public class GameScreen implements Screen {
     private Texture background = new Texture(Gdx.files.internal("bybanePink.png"));
     private Texture sky = new Texture(Gdx.files.internal("sky.png"));
 
-    private Texture suitcasePicture = new Texture(Gdx.files.internal("suitcase.png"));
-    private Suitcase suitcase = new Suitcase(new Position(300, 10));
-    private static List<Suitcase> suitcases = new ArrayList<>();
 
     private static List<OldLady> oldLadyList;
-    private OldLadyFactory oldLadyFactory = new OldLadyFactory(10);
+    private OldLadyFactory oldLadyFactory = new OldLadyFactory();
+
+    private static List<Suitcase> suitcaseList;
+    private SuitcaseFactory suitcaseFactory = new SuitcaseFactory();
 
     private MyGame game;
     private Viewport gamePort;
@@ -52,8 +53,8 @@ public class GameScreen implements Screen {
 
         this.player = new Player(1, GROUNDHEIGHT);
         this.controller = new GameController(player);
-        generateSuitcases(10);
-        this.oldLadyList = oldLadyFactory.getObstaclesList();
+        suitcaseList = suitcaseFactory.generateObstacleList(10);
+        oldLadyList = oldLadyFactory.generateObstacleList(10);
 
     }
 
@@ -75,9 +76,9 @@ public class GameScreen implements Screen {
 
         game.batch.begin();
         drawRollingBackround();
-        drawObstacle();
         player.render(game.batch);
         oldLadyFactory.render(game.batch);
+        suitcaseFactory.render(game.batch);
 
         game.batch.end();
     }
@@ -98,31 +99,6 @@ public class GameScreen implements Screen {
                 game.batch.draw(background, currentWidth, 0, remainingWidth, backroundHeight);
             }
             game.batch.draw(background, currentWidth,0, backroundWidth, backroundHeight);
-        }
-    }
-
-    private void drawObstacle(){
-        for (Suitcase s : suitcases) {
-            game.batch.draw(suitcasePicture, s.getPosition().x(), s.getPosition().y(), suitcase.getWidth() ,suitcase.getHeight());
-        }
-
-//        for (OldLady oldLady : oldLadyList) {
-//            oldLady.render(game.batch);
-//            oldLady.move();
-//        }
-
-
-    }
-
-    private void generateSuitcases(int count) {
-        int lastX = 800;
-        int minDistance = 300;
-
-        for (int i = 0; i < count; i ++) {
-            int x = lastX + ThreadLocalRandom.current().nextInt(minDistance, lastX);
-            int y = suitcase.getPosition().y();
-            suitcases.add(new Suitcase(new Position(x, y)));
-            lastX = x;
         }
     }
 
@@ -186,5 +162,5 @@ public class GameScreen implements Screen {
 
     public static List<OldLady> getOldLadyList() {return oldLadyList;}
 
-    public static List<Suitcase> getSuitcaseList(){return suitcases;}
+    public static List<Suitcase> getSuitcaseList(){return suitcaseList;}
 }

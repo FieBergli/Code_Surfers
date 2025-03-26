@@ -11,11 +11,10 @@ import java.util.List;
 import java.util.Random;
 
 public class OldLadyFactory implements Factory<OldLady> {
-    private List<OldLady> oldLadyList = new ArrayList<>();
-    private Texture oldLadyPicture;
+    private List<OldLady> oldLadyList;
+    private final Texture oldLadyPicture;
 
-    public OldLadyFactory(int count) {
-        generateObstacleList(count);
+    public OldLadyFactory() {
         this.oldLadyPicture = new Texture(Gdx.files.internal("oldlady.png"));
     }
 
@@ -25,21 +24,54 @@ public class OldLadyFactory implements Factory<OldLady> {
     }
 
     @Override
-    public void generateObstacleList(int count) {
+    public List<OldLady> generateObstacleList(int count) {
+        List<OldLady> generateOldLadyList = new ArrayList<>();
+
         int lastX = (int) GameScreen.getScreenWidth();
         int minDistance = 700;
-        Random rand = new Random();
+        int minDistanceToSuitCase = 300;
+        Random random = new Random();
 
         for (int i = 0; i < count; i++) {
-            int x = lastX + rand.nextInt(minDistance, lastX);
-            int y = (int) GameScreen.getGroundHight();
-            Position position = new Position(x, y);
-            int distance = rand.nextInt(300, 800);
-            OldLady oldLady = new OldLady(position, distance, rand.nextInt(1, 3));
-            oldLadyList.add(oldLady);
-            minDistance = distance;
-            lastX = x;
+            boolean addedOldLady = false;
+            int attempts = 0;
+
+            while (!addedOldLady && attempts < 100) {
+                int newX = lastX + minDistance + random.nextInt(1500);
+                int y = (int) GameScreen.getGroundHight();
+                int distance = random.nextInt(300, 1000);
+                Position position = new Position(newX, y);
+                OldLady oldLady = new OldLady(position, distance, random.nextInt(1, 3));
+
+                boolean validPosition = true;
+
+                // Debugging: Print current newX
+                System.out.println("Trying to place OldLady at x: " + newX);
+
+                for (Suitcase suitcase : GameScreen.getSuitcaseList()) {
+                    int distanceToSuitcase = Math.abs(newX - suitcase.getPosition().x());
+                    int oldLadyLeftMostPoint = newX - distance;
+
+                    if (distanceToSuitcase < minDistanceToSuitCase && oldLadyLeftMostPoint < suitcase.getPosition().x()) {
+                        validPosition = false;
+                        break;
+                    }
+                }
+
+                if (validPosition) {
+                    generateOldLadyList.add(oldLady);
+                    minDistance = distance + oldLady.getWidth();
+
+                    lastX = newX;
+                    addedOldLady = true;
+                }
+
+                attempts++;
+            }
         }
+
+        oldLadyList = generateOldLadyList;
+        return generateOldLadyList;
     }
 
     @Override

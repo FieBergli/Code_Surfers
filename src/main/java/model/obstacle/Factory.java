@@ -17,7 +17,7 @@ public interface Factory<T> {
      * Generates random placed obstacle objects, and adds the obstacle to the obstacleList
      * @param count is the number of obstacles added in the list
      */
-    void generateObstacleList(int count);
+    List<T> generateObstacleList(int count);
 
     /**
      * Renders the obstacles on the screen

@@ -1,5 +1,6 @@
 package model.obstacle;
 
+import model.CommonLogic;
 import model.HitBox;
 import model.Position;
 import view.GameScreen;
@@ -15,6 +16,7 @@ public class OldLady implements Obstacle {
     private int height = 150;
 
     private HitBox hitBox;
+    CommonLogic commonLogic = new CommonLogic();
 
     public OldLady(Position position, int distance, int speed) {
         this.startPosition = position;
@@ -41,25 +43,29 @@ public class OldLady implements Obstacle {
 
     @Override
     public void move() {
-        position = new Position(position.x() + (speed * direction), position.y());
+        Position newPos = new Position(position.x() + (speed * direction), position.y());
+        hitBox.updateHitBox(newPos);
 
-        for (Suitcase suitcase : GameScreen.getSuitcaseList()){
-            // TO-DO: Kollisjon (fra common logic)
+        for (Suitcase suitcase : GameScreen.getSuitcaseList()) {
+            if (commonLogic.collision(suitcase.getHitBox(), hitBox)) {
+                direction *= -1;
+                newPos = new Position(position.x() + (speed * direction), position.y());
+                hitBox.updateHitBox(newPos);
+                break;
+            }
         }
 
-        if (position.x() >= startPosition.x() + distance || position.x() <= startPosition.x() || !checksIfInScreen(position) ) {
+        position = newPos;
+
+        if (position.x() >= startPosition.x() + distance || position.x() <= startPosition.x() || !commonLogic.isInScreen(hitBox)) {
             direction *= -1;
         }
+
     }
 
     @Override
     public HitBox getHitBox() {
         return hitBox;
-    }
-
-
-    private boolean checksIfInScreen(Position pos) {
-        return !(pos.x() + width < 0 || pos.x() + width > GameScreen.getWolrdWidth());
     }
 
 

@@ -15,7 +15,7 @@ public class HitBox {
      * calculates the left boundry given width and the current position
      * @return the left boundry of the object
      */
-    int leftBoundary() {
+    public int leftBoundary() {
         return pos.x() - (width/2);
     }
 
@@ -23,7 +23,7 @@ public class HitBox {
      * calculates the right boundry given width and the current position
      * @return the right boundry of the object
      */
-    int rightBoundary() {
+    public int rightBoundary() {
         return pos.x() + (width/2);
     }
 
@@ -31,7 +31,7 @@ public class HitBox {
      * calculates the top boundry given height and the current position
      * @return the top boundry of the object
      */
-    int topBoundary() {
+    public int topBoundary() {
         return pos.y() + (height/2);
     }
 
@@ -39,10 +39,13 @@ public class HitBox {
      * calculates the bottom boundry given height and the current position
      * @return the bottom boundry of the object
      */
-    int bottomBoundary() {
+    public int bottomBoundary() {
         return pos.y() - (height/2);
     }
 
+    public void updateHitBox(Position newPos) {
+        this.pos = newPos;
+    }
 
 
 
