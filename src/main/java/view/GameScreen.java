@@ -7,15 +7,17 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import controller.GameController;
 import model.Player;
-import model.*;
 import model.obstacle.OldLady;
 import model.obstacle.OldLadyFactory;
 import model.obstacle.Suitcase;
 import model.obstacle.SuitcaseFactory;
+import model.powerUps.CoinFactory;
 import org.lwjgl.opengl.GL20;
 import app.MyGame;
+import model.powerUps.Coin;
 
 import java.util.List;
+
 
 public class GameScreen implements Screen {
     public static OrthographicCamera camera; // used to make 2D 'camera' controls what is shown on screen
@@ -31,6 +33,9 @@ public class GameScreen implements Screen {
 
     private static List<Suitcase> suitcaseList;
     private SuitcaseFactory suitcaseFactory = new SuitcaseFactory();
+
+    private static List<Coin> coinList;
+    private CoinFactory coinFactory = new CoinFactory();
 
     private MyGame game;
     private Viewport gamePort;
@@ -51,8 +56,10 @@ public class GameScreen implements Screen {
 
         this.player = new Player(1, GROUNDHEIGHT);
         this.controller = new GameController(player);
-        suitcaseList = suitcaseFactory.generateObstacleList(10);
-        oldLadyList = oldLadyFactory.generateObstacleList(10);
+
+        suitcaseList = suitcaseFactory.generateItemsList(10);
+        oldLadyList = oldLadyFactory.generateItemsList(10);
+        coinList = coinFactory.generateItemsList(20);
 
     }
 
@@ -77,9 +84,12 @@ public class GameScreen implements Screen {
         player.render(game.batch);
         oldLadyFactory.render(game.batch);
         suitcaseFactory.render(game.batch);
+        coinFactory.render(game.batch);
 
+        player.render(game.batch);
         game.batch.end();
     }
+
     private void drawRollingBackround(){
         float backroundRatio = background.getWidth() / (float) background.getHeight();
         float backroundHeight = gamePort.getWorldHeight() / 2;
@@ -109,6 +119,9 @@ public class GameScreen implements Screen {
         camera.update();
     }
 
+    /**
+     * @return posisjonen camera er på nå
+     */
     public static float getCameraX() {
         return camera.position.x;
     }
@@ -149,10 +162,19 @@ public class GameScreen implements Screen {
         player.dispose();
     }
 
+    /**
+     * @return the screenheight
+     */
     public static float getScreenHeight() {return SCREENHEIGHT;}
 
+    /**
+     * @return the screenwidth
+     */
     public static float getScreenWidth() {return SCREENWIDTH;}
 
+    /**
+     * @return the groundheight
+     */
     public static float getGroundHight() {return GROUNDHEIGHT; }
 
     public static float getWolrdWidth() {return WORLD_WIDTH;}
@@ -161,4 +183,6 @@ public class GameScreen implements Screen {
     public static List<OldLady> getOldLadyList() {return oldLadyList;}
 
     public static List<Suitcase> getSuitcaseList(){return suitcaseList;}
+
+    public static List<Coin> getCoinList(){return coinList;}
 }

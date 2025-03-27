@@ -9,6 +9,7 @@ import controller.ControllablePlayerModel;
 import view.GameScreen;
 import view.ViewablePlayerModel;
 
+
 /**
  * This class holds the players position and has the methods to move() and jump()
  */
@@ -18,14 +19,13 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     private Sprite sprite;
     private Texture playerTextureLeft;
     private Texture playerTextureRight;
-    private Texture currentPlayerTexture;
 
     private Animation<TextureRegion> walkAnimationLeft;
     private Animation<TextureRegion> walkAnimationRight;
     private float elapsedTime = 0;
     private final float walkAnimationSpeed = 0.25f; // Adjust for desired speed
 
-    private int lastDirection = 1; // 1 for right, -1 for left
+    private int lastDirection = 1;// 1 for right, -1 for left
 
     // variables for jumping:
     private float velocityY = 0;
@@ -127,7 +127,9 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         if (checkIfInScreen(new Position(newX, (int) sprite.getY()))) {
             sprite.setX(newX);
         }
+
     }
+
 
     @Override
     public GameState getGameState() {return null;}
@@ -154,5 +156,6 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         return checkIfInScreen(pos);
     }
     private boolean checkIfInScreen(Position pos) { return pos.x() + sprite.getWidth() <= GameScreen.WORLD_WIDTH; }
+
 
 }

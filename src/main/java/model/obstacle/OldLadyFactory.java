@@ -19,12 +19,12 @@ public class OldLadyFactory implements Factory<OldLady> {
     }
 
     @Override
-    public List<OldLady> getObstaclesList() {
+    public List<OldLady> getItemsList() {
         return oldLadyList;
     }
 
     @Override
-    public List<OldLady> generateObstacleList(int count) {
+    public List<OldLady> generateItemsList(int count) {
         List<OldLady> generateOldLadyList = new ArrayList<>();
 
         int lastX = (int) GameScreen.getScreenWidth();

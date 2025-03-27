@@ -1,6 +1,7 @@
 package model;
 
 import model.obstacle.Suitcase;
+import model.powerUps.Coin;
 import view.GameScreen;
 
 import java.awt.*;
@@ -14,6 +15,19 @@ public class CommonLogic implements ICommonLogic{
 
         for (Suitcase suitcase : GameScreen.getSuitcaseList()){
             if (collision(suitcase.getHitBox(), hitBox)){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean collisionWithCoin(HitBox hitBox) {
+        for (Coin coin : GameScreen.getCoinList()) {
+            if (collision(coin.getHitBox(), hitBox)) {
+                coin.collectCoin();
+                GameScreen.getCoinList().remove(coin);
+                int counter = coin.getCoinCounter();
+                System.out.println(counter);
                 return true;
             }
         }
