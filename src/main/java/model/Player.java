@@ -32,9 +32,12 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
     // variables for jumping:
     private float velocityY = 0;
-    private boolean isJumping = false;
+    public boolean isJumping = false;
     private final int jumpStrength = (int) GameScreen.getScreenHeight()/40;
     private static final float gravityForce = 0.5f;
+
+    private CommonLogic commonLogic = new CommonLogic();
+    private HitBox hitBox;
 
     public Player(int startX, int startY) {
         this.playerTextureLeft = new Texture("touristLeft.png");
@@ -48,7 +51,14 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         walkAnimationLeft = createAnimation("playerWalk", 4);
         walkAnimationRight = createAnimation("playerWalkR", 4);
 
+        Position midPos = new Position(
+                (int) (player.getX() + player.getWidth() / 2),
+                (int) (player.getY() + player.getHeight() / 2)
+        );
+
+        this.hitBox = new HitBox(midPos, (int)player.getWidth(), (int)player.getHeight());
     }
+
     private Animation<TextureRegion> createAnimation(String baseFileName, int frameCount) {
         TextureRegion[] frames = new TextureRegion[frameCount];
         for (int i = 0; i < frameCount; i++) {
@@ -87,19 +97,26 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     }
 
     @Override
-    public void jump() {
+    public boolean jump() {
         if (!isJumping) {
             velocityY = jumpStrength;  // Gives the player the starting velocity of the jump
             isJumping = true;  // Prevents jumping again until landing
+            return true;
         }
+        return false;
     }
 
     private void gravity() {
-        if (!isOnPlatformGround() || velocityY > 0) {
+        if (!commonLogic.isOnGround(hitBox) || velocityY > 0) {
             velocityY -= gravityForce;
-            player.setY(player.getY() + (int) velocityY);
+            float newY = player.getY() + velocityY;
+            Position newPos = new Position((int) (player.getX()), (int) (newY));
+            hitBox.updateHitBox(newPos);
 
-            if (isLandingOnSuitcase((int)player.getX())) {
+            if (!commonLogic.collisionWithSuitcases(hitBox)) {
+                player.setY(newY);
+                hitBox.updateHitBox(getPosition());
+            } else {
                 velocityY = 0;
                 isJumping = false;
                 return;
@@ -115,6 +132,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
             player.setY(GameScreen.getGroundHeight());
             velocityY = 0;
             isJumping = false;
+            hitBox.updateHitBox(getPosition());
         }
     }
 
@@ -125,47 +143,6 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         isJumping = false;
         return false;
     }
-
-    private boolean isLandingOnSuitcase(int newX) {
-        List<Suitcase> suitcases = GameScreen.getSuitcases();
-        for (Suitcase suitcase : suitcases) {
-            Position suitcasePosition = suitcase.getPosition();
-            float suitcaseTopY = suitcasePosition.getY() + suitcase.getHeight() * 0.66f;
-
-            boolean isFalling = velocityY <= 0;
-            boolean isAboveSuitcase = player.getY() >= suitcaseTopY;
-            boolean willLandOnSuitcase = (player.getY() + velocityY) <= suitcaseTopY;
-            boolean isWithinSuitcaseWidth = newX > suitcasePosition.getX() - suitcase.getWidth() / 3
-                    && newX < suitcasePosition.getX() + suitcase.getWidth() / 3;
-
-            if (isFalling && isAboveSuitcase && willLandOnSuitcase && isWithinSuitcaseWidth) {
-                player.setY(suitcaseTopY);
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    private boolean collidesWithSuitcase(int newX){
-        List<Suitcase> suitcases = GameScreen.getSuitcases();
-        Rectangle playerBounds = new Rectangle(
-                newX, (int)player.getY(),
-                (int)player.getWidth() / 2, (int)player.getHeight() / 2);
-
-        for (Suitcase suitcase : suitcases) {
-            Position suitcasePosition = suitcase.getPosition();
-            Rectangle suitcaseBounds = new Rectangle(
-                    suitcasePosition.getX(), suitcasePosition.getY(),
-                    suitcase.getWidth() / 2, suitcase.getHeight() / 2);
-
-            if (playerBounds.intersects(suitcaseBounds)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
 
     @Override
     public void move(int deltaX) {
@@ -184,9 +161,14 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         }
 
         int newX = (int) player.getX() + deltaX * speed;
-        if (checkIfInScreen(new Position(newX, (int) player.getY()))) {
-            if (!collidesWithSuitcase(newX)) {
+        Position newPos = new Position(newX, (int)player.getY());
+        hitBox.updateHitBox(newPos);
+
+
+        if (checkIfInScreen(newPos)) {
+            if (!commonLogic.collisionWithSuitcases(hitBox)) {
                 player.setX(newX);
+                hitBox.updateHitBox(getPosition());
             }
         }
     }
@@ -209,13 +191,14 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     public int getLives() {return 0;}
 
     @Override
-    public boolean isOnPlatformGround() { return player.getY() == GameScreen.getGroundHeight();}
+    public boolean isOnPlatformGround() { return commonLogic.isOnGround(hitBox);}
 
     @Override
     public boolean isLegalMove(Position pos) {
-        return checkIfInScreen(pos);
+        hitBox.updateHitBox(pos);
+        return commonLogic.isInScreen(hitBox);
     }
 
-    private boolean checkIfInScreen(Position pos) { return pos.getX() + player.getWidth() <= GameScreen.WORLD_WIDTH; }
+    private boolean checkIfInScreen(Position pos) { return pos.x() >= 0 && pos.x() + player.getWidth() <= GameScreen.WORLD_WIDTH; }
 
 }
