@@ -2,12 +2,15 @@ package model.powerUps;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
+import model.HitBox;
 import model.Position;
 import view.GameScreen;
 
 public class Coin implements PowerUpsModel {
     private Sprite sprite;
     private Texture coinTexture;
+    public int coinCounter = 0;
+    private HitBox hitBox;
 
     public Coin(Position pos) {
         this.coinTexture = new Texture("coin.png");
@@ -49,6 +52,20 @@ public class Coin implements PowerUpsModel {
      */
     public Texture getTexture() {
         return coinTexture;
+    }
+
+    @Override
+    public HitBox getHitBox() {
+        return hitBox;
+    }
+
+
+    public void collectCoin() {
+        coinCounter++;
+    }
+
+    public int getCoinCounter() {
+        return coinCounter;
     }
 
 }
