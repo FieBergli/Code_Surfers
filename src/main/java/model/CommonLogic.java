@@ -63,7 +63,7 @@ public class CommonLogic implements ICommonLogic{
         int rightX = hitBox.rightBoundary();
         int bottomY = hitBox.bottomBoundary();
 
-        return leftX >= 0 && rightX <= screenWidth && topY <= screenHeight && bottomY <= 0;
+        return leftX >= 0 && rightX <= screenWidth && topY <= screenHeight && bottomY >= 0;
     }
 
     @Override
