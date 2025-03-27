@@ -7,10 +7,7 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import controller.GameController;
 import model.Player;
-import model.obstacle.OldLady;
-import model.obstacle.OldLadyFactory;
-import model.obstacle.Suitcase;
-import model.obstacle.SuitcaseFactory;
+import model.obstacle.*;
 import model.powerUps.CoinFactory;
 import org.lwjgl.opengl.GL20;
 import app.MyGame;
@@ -37,6 +34,9 @@ public class GameScreen implements Screen {
     private static List<Coin> coinList;
     private CoinFactory coinFactory = new CoinFactory();
 
+    private static List<TicketInspector> ticketInspectorList;
+    private TicketInspectorFactory ticketInspectorFactory = new TicketInspectorFactory();
+
     private MyGame game;
     private Viewport gamePort;
 
@@ -60,6 +60,7 @@ public class GameScreen implements Screen {
         suitcaseList = suitcaseFactory.generateItemsList(10);
         oldLadyList = oldLadyFactory.generateItemsList(10);
         coinList = coinFactory.generateItemsList(20);
+        ticketInspectorList = ticketInspectorFactory.generateItemsList(10);
 
     }
 
@@ -85,6 +86,7 @@ public class GameScreen implements Screen {
         oldLadyFactory.render(game.batch);
         suitcaseFactory.render(game.batch);
         coinFactory.render(game.batch);
+        ticketInspectorFactory.render(game.batch);
 
         player.render(game.batch);
         game.batch.end();
