@@ -49,8 +49,9 @@ public class OldLadyFactory implements Factory<OldLady> {
 
                 for (Suitcase suitcase : GameScreen.getSuitcaseList()) {
                     int distanceToSuitcase = Math.abs(newX - suitcase.getPosition().x());
+                    int oldLadyLeftMostPoint = newX - distance;
 
-                    if (distanceToSuitcase < minDistanceToSuitCase && newX < suitcase.getPosition().x()) {
+                    if (distanceToSuitcase < minDistanceToSuitCase && oldLadyLeftMostPoint < suitcase.getPosition().x()) {
                         validPosition = false;
                         break;
                     }
@@ -80,4 +81,5 @@ public class OldLadyFactory implements Factory<OldLady> {
             oldLady.move();
         }
     }
+
 }
