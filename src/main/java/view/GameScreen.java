@@ -15,9 +15,7 @@ import model.obstacle.SuitcaseFactory;
 import org.lwjgl.opengl.GL20;
 import app.MyGame;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.ThreadLocalRandom;
 
 public class GameScreen implements Screen {
     public static OrthographicCamera camera; // used to make 2D 'camera' controls what is shown on screen

@@ -3,7 +3,6 @@ package model.obstacle;
 import model.CommonLogic;
 import model.HitBox;
 import model.Position;
-import view.GameScreen;
 
 public class OldLady implements Obstacle {
     private Position startPosition;
