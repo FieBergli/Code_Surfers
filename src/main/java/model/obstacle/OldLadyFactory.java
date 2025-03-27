@@ -65,6 +65,10 @@ public class OldLadyFactory implements Factory<OldLady> {
                     addedOldLady = true;
                 }
             }
+
+            if (attempts == 100){
+                lastX = lastX + minDistance;
+            }
             attempts = 0;
         }
 
