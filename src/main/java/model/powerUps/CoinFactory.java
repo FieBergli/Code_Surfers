@@ -25,22 +25,44 @@ public class CoinFactory implements model.obstacle.Factory<Coin> {
         return coinList;
     }
 
+    /**
+     * Coin can not appear where a suitcase is placed
+     * @param count is the number of items added in the list
+     * @return List<Coin>
+     */
     @Override
     public List<Coin> generateItemsList(int count) {
-
         List<Coin> generateCoinList = new ArrayList<>();
+        List<Suitcase> suitcaseList = GameScreen.getSuitcaseList();
+
         int lastX = 800;
         int minDistance = 300;
         Random random = new Random();
 
-        for (int i = 0; i < count; i ++) {
-            int x = lastX + minDistance + random.nextInt(1000);
+        for (int i = 0; i < count; i++) {
+            int x;
+            boolean isOverlapping;
+            do {
+                x = lastX + minDistance + random.nextInt(1000);
+                isOverlapping = false;
+
+                for (Suitcase suitcase : suitcaseList) {
+                    int suitcaseX = suitcase.getPosition().x();
+                    int suitcaseWidth = suitcase.getWidth();
+
+                    if (x >= suitcaseX && x <= suitcaseX + suitcaseWidth) {
+                        isOverlapping = true;
+                        break;
+                    }
+                }
+            } while (isOverlapping);
+
             int y = (int) GameScreen.getGroundHight();
             generateCoinList.add(new Coin(new Position(x, y)));
             lastX = x;
         }
-        coinList = generateCoinList;
 
+        coinList = generateCoinList;
         return generateCoinList;
     }
 
