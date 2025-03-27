@@ -10,7 +10,10 @@ import controller.GameController;
 import model.Player;
 import model.Position;
 import model.*;
-import model.OldLady;
+import model.obstacle.OldLady;
+import model.obstacle.OldLadyFactory;
+import model.obstacle.Suitcase;
+import model.obstacle.SuitcaseFactory;
 import org.lwjgl.opengl.GL20;
 import app.MyGame;
 import model.Coin;
@@ -24,18 +27,19 @@ import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class GameScreen implements Screen {
-    private static OrthographicCamera camera; // used to make 2D 'camera' controls what is shown on screen
+    public static OrthographicCamera camera; // used to make 2D 'camera' controls what is shown on screen
     private Player player;
     private GameController controller;
 
     private Texture background = new Texture(Gdx.files.internal("bybanePink.png"));
     private Texture sky = new Texture(Gdx.files.internal("sky.png"));
 
-    private Texture suitcasePicture = new Texture(Gdx.files.internal("suitcase.png"));
-    private Suitcase suitcase = new Suitcase(new Position(300, 10));
-    private List<Suitcase> suitcases = new ArrayList<>();
-    private Texture oldLadyPicture = new Texture(Gdx.files.internal("oldlady.png"));
-    private OldLady oldLady= new OldLady(new Position(500,50), 200, 4);
+
+    private static List<OldLady> oldLadyList;
+    private OldLadyFactory oldLadyFactory = new OldLadyFactory();
+
+    private static List<Suitcase> suitcaseList;
+    private SuitcaseFactory suitcaseFactory = new SuitcaseFactory();
 
     private MyGame game;
     private Viewport gamePort;
@@ -64,6 +68,9 @@ public class GameScreen implements Screen {
         coins = new ArrayList<>();
         random = new Random();
         spawnCoins();
+        suitcaseList = suitcaseFactory.generateObstacleList(10);
+        oldLadyList = oldLadyFactory.generateObstacleList(10);
+
     }
 
     @Override
@@ -86,6 +93,9 @@ public class GameScreen implements Screen {
         drawRollingBackround();
         drawObstacle();
         player.render(game.batch);
+        oldLadyFactory.render(game.batch);
+        suitcaseFactory.render(game.batch);
+
         player.render(game.batch);
         drawCoins(game.batch);
         game.batch.end();
@@ -158,8 +168,8 @@ public class GameScreen implements Screen {
     }
 
     private void updateCamera(){
-        if (player.getPosition().getX() > camera.position.x) {
-            camera.position.x = player.getPosition().getX();
+        if (player.getPosition().x() > camera.position.x) {
+            camera.position.x = player.getPosition().x();
         }
 
         clampCamera();
@@ -223,4 +233,11 @@ public class GameScreen implements Screen {
      * @return the groundheight
      */
     public static float getGroundHight() {return GROUNDHEIGHT; }
+
+    public static float getWolrdWidth() {return WORLD_WIDTH;}
+    public static float getGroundHeight() {return GROUNDHEIGHT; }
+
+    public static List<OldLady> getOldLadyList() {return oldLadyList;}
+
+    public static List<Suitcase> getSuitcaseList(){return suitcaseList;}
 }

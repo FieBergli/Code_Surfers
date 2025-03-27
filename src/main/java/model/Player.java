@@ -29,7 +29,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
     // variables for jumping:
     private float velocityY = 0;
-    private boolean isJumping = false;
+    boolean isJumping = false;
     private final int jumpStrength = (int) GameScreen.getScreenHeight()/40;
     private final float gravityForce = 0.5f;
 
@@ -84,11 +84,13 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     }
 
     @Override
-    public void jump() {
+    public boolean jump() {
         if (!isJumping) {
             velocityY = jumpStrength;  // Gives the player the starting velocity of the jump
             isJumping = true;  // Prevents jumping again until landing
+            return true;
         }
+        return false;
     }
 
     private void gravity() {
@@ -145,12 +147,12 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     public int getLives() {return 0;}
 
     @Override
-    public boolean isOnPlatformGround() { return sprite.getY() == GameScreen.getGroundHight(); }
+    public boolean isOnPlatformGround() { return sprite.getY() == GameScreen.getGroundHeight(); }
 
     @Override
     public boolean isLegalMove(Position pos) {
         return checkIfInScreen(pos);
     }
-    private boolean checkIfInScreen(Position pos) { return pos.getX() + sprite.getWidth() <= GameScreen.WORLD_WIDTH; }
+    private boolean checkIfInScreen(Position pos) { return pos.x() + sprite.getWidth() <= GameScreen.WORLD_WIDTH; }
 
 }

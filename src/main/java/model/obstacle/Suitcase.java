@@ -1,17 +1,18 @@
-package model;
+package model.obstacle;
 
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.math.Rectangle;
-import view.GameScreen;
+import model.HitBox;
+import model.Position;
 
 public class Suitcase implements Obstacle {
     private Position position;
+    private HitBox hitBox;
 
-    private int width = 130;
+    private int width = 80;
     private int height = 130;
 
     public Suitcase(Position position) {
         this.position = position;
+        this.hitBox = new HitBox(position, width, height);
     }
 
     @Override
@@ -30,8 +31,13 @@ public class Suitcase implements Obstacle {
     }
 
     @Override
-    public void move(float deltaTime) {
+    public void move() {
 
+    }
+
+    @Override
+    public HitBox getHitBox() {
+        return hitBox;
     }
 
 }
