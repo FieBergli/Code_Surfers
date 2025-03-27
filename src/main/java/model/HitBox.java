@@ -16,7 +16,7 @@ public class HitBox {
      * @return the left boundry of the object
      */
     public int leftBoundary() {
-        return pos.x() - (width/2);
+        return pos.x();
     }
 
     /**
@@ -24,7 +24,7 @@ public class HitBox {
      * @return the right boundry of the object
      */
     public int rightBoundary() {
-        return pos.x() + (width/2);
+        return pos.x() + (width);
     }
 
     /**
@@ -32,7 +32,7 @@ public class HitBox {
      * @return the top boundry of the object
      */
     public int topBoundary() {
-        return pos.y() + height;
+        return pos.y()+height;
     }
 
     /**
@@ -47,10 +47,14 @@ public class HitBox {
      * Updates the hitBox if an object gets a new position
      * @param newPos is the new position of the object
      */
-    public void updateHitBox(Position newPos) {
-        this.pos = newPos;
+    public HitBox moveHitBox(Position newPos) {
+        return new HitBox(newPos, width, height);
     }
 
 
+    @Override
+    public String toString() {
+        return "HitBox [pos=" + pos + ", width=" + width + ", height=" + height + "]";
+    }
 
 }

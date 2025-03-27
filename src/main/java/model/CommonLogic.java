@@ -3,10 +3,6 @@ package model;
 import model.obstacle.Suitcase;
 import view.GameScreen;
 
-import java.awt.*;
-import java.util.ArrayList;
-import java.util.List;
-
 public class CommonLogic implements ICommonLogic{
 
     @Override
@@ -33,10 +29,8 @@ public class CommonLogic implements ICommonLogic{
         int t2 = hitBox2.topBoundary();
         int b2 = hitBox2.bottomBoundary();
 
-        boolean collisionX = !(r1 <= l2 || l1 >= r2);
-        boolean collisionY = !(b1 >= t2 || t1 <= b2);
-
-        return collisionX && collisionY;
+        if (r1 < l2 || r2 < l1) {return false;}
+        return b1 <= t2 && b2 <= t1;
     }
 
     @Override
