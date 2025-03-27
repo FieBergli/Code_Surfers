@@ -44,12 +44,10 @@ public class OldLady implements Obstacle {
     @Override
     public void move() {
         Position newPos = new Position(position.x() + (speed * direction), position.y());
+        HitBox newHitBox = new HitBox(newPos, width, height);
 
-        for (Suitcase suitcase : GameScreen.getSuitcaseList()) {
-            if (commonLogic.collision(suitcase.getHitBox(), new HitBox(newPos, width, height))) {
-                direction *= -1;
-                break;
-            }
+        if (commonLogic.collisionWithSuitcases(newHitBox)){
+            direction *= -1;
         }
 
         hitBox.updateHitBox(newPos);

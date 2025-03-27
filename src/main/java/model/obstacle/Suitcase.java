@@ -7,7 +7,7 @@ public class Suitcase implements Obstacle {
     private Position position;
     private HitBox hitBox;
 
-    private int width = 130;
+    private int width = 80;
     private int height = 130;
 
     public Suitcase(Position position) {
