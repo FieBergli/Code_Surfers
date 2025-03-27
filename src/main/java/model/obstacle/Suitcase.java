@@ -12,7 +12,7 @@ public class Suitcase implements Obstacle {
 
     public Suitcase(Position position) {
         this.position = position;
-        this.hitBox = new HitBox(position, width, height);
+        this.hitBox = new HitBox(position, (int)(width * 0.85), (int)(height * 0.7));
     }
 
     @Override
