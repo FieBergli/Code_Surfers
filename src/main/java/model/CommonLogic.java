@@ -1,0 +1,62 @@
+package model;
+
+import model.obstacle.Suitcase;
+import view.GameScreen;
+
+import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
+
+public class CommonLogic implements ICommonLogic{
+
+    @Override
+    public boolean collisionWithSuitcases(HitBox hitBox) {
+
+        for (Suitcase suitcase : GameScreen.getSuitcaseList()){
+            if (collision(suitcase.getHitBox(), hitBox)){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public boolean collision(HitBox hitBox1, HitBox hitBox2) {
+
+        int l1 = hitBox1.leftBoundary();
+        int r1 = hitBox1.rightBoundary();
+        int t1 = hitBox1.topBoundary();
+        int b1 = hitBox1.bottomBoundary();
+
+        int l2 = hitBox2.leftBoundary();
+        int r2 = hitBox2.rightBoundary();
+        int t2 = hitBox2.topBoundary();
+        int b2 = hitBox2.bottomBoundary();
+
+        boolean collisionX = !(r1 <= l2 || l1 >= r2);
+        boolean collisionY = !(b1 >= t2 || t1 <= b2);
+
+        return collisionX && collisionY;
+    }
+
+    @Override
+    public boolean isInScreen(HitBox hitBox) {
+        int screenHeight = (int) GameScreen.getScreenHeight();
+        int screenWidth = (int) GameScreen.getWolrdWidth();
+
+        int leftX = hitBox.leftBoundary();
+        int topY = hitBox.topBoundary();
+        int rightX = hitBox.rightBoundary();
+        int bottomY = hitBox.bottomBoundary();
+
+        return leftX >= 0 && rightX <= screenWidth && topY <= screenHeight && bottomY <= 0;
+    }
+
+    @Override
+    public boolean isOnGround(HitBox hitBox) {
+        int groundHeight = (int) GameScreen.getGroundHight();
+        int bottomY = hitBox.bottomBoundary();
+
+        return groundHeight == bottomY;
+    }
+}

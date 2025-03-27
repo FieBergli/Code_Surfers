@@ -1,7 +1,6 @@
-package inf112.skeleton.app.model;
+package model;
 
-import model.OldLady;
-import model.Position;
+import model.obstacle.OldLady;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -33,7 +32,7 @@ public class OldLadyTest {
         int xPosition = 50;
         OldLady oldLady = new OldLady(new Position(xPosition, 100), 100, 1);
 
-        assertEquals(xPosition, oldLady.getPosition().getX());
+        assertEquals(xPosition, oldLady.getPosition().x());
     }
 
     @Test
@@ -41,7 +40,7 @@ public class OldLadyTest {
         int yPosition = 50;
         OldLady oldLady = new OldLady(new Position(100, yPosition), 100, 1);
 
-        assertEquals(yPosition, oldLady.getPosition().getY());
+        assertEquals(yPosition, oldLady.getPosition().y());
     }
 
     @Test
@@ -49,7 +48,7 @@ public class OldLadyTest {
         OldLady oldLady = new OldLady(new Position(0, 0), 100, 2);
         oldLady.move();
 
-        assertEquals(2, oldLady.getPosition().getX());
+        assertEquals(2, oldLady.getPosition().x());
     }
 
     @Test
@@ -58,14 +57,14 @@ public class OldLadyTest {
         oldLady.move(); // Beveger seg til x = 5
         oldLady.move(); // Beveger seg til x = 10
 
-        assertEquals(10, oldLady.getPosition().getX());
+        assertEquals(10, oldLady.getPosition().x());
 
         oldLady.move(); // Skal snu, og deretter gå tilbake til x = 5
 
-        assertEquals(5, oldLady.getPosition().getX());
+        assertEquals(5, oldLady.getPosition().x());
 
         oldLady.move(); // Tilbake til start posisjon x = 0
 
-        assertEquals(0, oldLady.getPosition().getX());
+        assertEquals(0, oldLady.getPosition().x());
     }
 }

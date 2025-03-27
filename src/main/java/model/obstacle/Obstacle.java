@@ -1,4 +1,7 @@
-package model;
+package model.obstacle;
+
+import model.HitBox;
+import model.Position;
 
 public interface Obstacle {
 
@@ -27,4 +30,10 @@ public interface Obstacle {
      * Moves the obstacle
      */
     void move();
+
+    /**
+     * Gets the HitBox of the obstacle
+     * @return the HitBox of the obstacle
+     */
+    HitBox getHitBox();
 }
