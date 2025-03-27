@@ -15,7 +15,7 @@ public class Coin implements PowerUpsModel {
         float coinHeight = GameScreen.getScreenHeight()/12;
         float coinGround = GameScreen.getGroundHight() + 50;
         this.sprite.setSize(coinWidth, coinHeight);
-        sprite.setPosition(pos.getX(), coinGround);
+        sprite.setPosition(pos.x(), coinGround);
     }
 
     @Override

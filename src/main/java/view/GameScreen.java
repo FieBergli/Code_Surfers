@@ -22,8 +22,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class GameScreen implements Screen {
@@ -63,7 +61,6 @@ public class GameScreen implements Screen {
 
         this.player = new Player(1, GROUNDHEIGHT);
         this.controller = new GameController(player);
-        generateSuitcases(10);
 
         coins = new ArrayList<>();
         random = new Random();
@@ -91,7 +88,6 @@ public class GameScreen implements Screen {
 
         game.batch.begin();
         drawRollingBackround();
-        drawObstacle();
         player.render(game.batch);
         oldLadyFactory.render(game.batch);
         suitcaseFactory.render(game.batch);
@@ -121,8 +117,8 @@ public class GameScreen implements Screen {
     private void drawCoins(SpriteBatch batch) {
         for (Coin coin : coins) {
             batch.draw(coin.getTexture(),
-                    coin.getPosition().getX(),
-                    coin.getPosition().getY(),
+                    coin.getPosition().x(),
+                    coin.getPosition().y(),
                     coin.getWidth(), coin.getHeight());
         }
     }
@@ -147,25 +143,6 @@ public class GameScreen implements Screen {
         }
     }
 
-    private void drawObstacle(){
-        for (Suitcase s : suitcases) {
-            game.batch.draw(suitcasePicture, s.getPosition().getX(), s.getPosition().getY(), suitcase.getWidth() ,suitcase.getHeight());
-        }
-        game.batch.draw(oldLadyPicture, oldLady.getPosition().getX(), oldLady.getPosition().getY(), oldLady.getWidth() ,oldLady.getHeight());
-        oldLady.move(0.23F);
-    }
-
-    private void generateSuitcases(int count) {
-        int lastX = 800;
-        int minDistance = 300;
-
-        for (int i = 0; i < count; i ++) {
-            int x = lastX + ThreadLocalRandom.current().nextInt(minDistance, lastX);
-            int y = suitcase.getPosition().getY();
-            suitcases.add(new Suitcase(new Position(x, y)));
-            lastX = x;
-        }
-    }
 
     private void updateCamera(){
         if (player.getPosition().x() > camera.position.x) {
