@@ -3,26 +3,21 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import controller.GameController;
 import model.Player;
-import model.Position;
-import model.*;
 import model.obstacle.OldLady;
 import model.obstacle.OldLadyFactory;
 import model.obstacle.Suitcase;
 import model.obstacle.SuitcaseFactory;
+import model.powerUps.CoinFactory;
 import org.lwjgl.opengl.GL20;
 import app.MyGame;
-import model.Coin;
+import model.powerUps.Coin;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 
-import java.util.concurrent.ThreadLocalRandom;
 
 public class GameScreen implements Screen {
     public static OrthographicCamera camera; // used to make 2D 'camera' controls what is shown on screen
@@ -39,6 +34,9 @@ public class GameScreen implements Screen {
     private static List<Suitcase> suitcaseList;
     private SuitcaseFactory suitcaseFactory = new SuitcaseFactory();
 
+    private static List<Coin> coinList;
+    private CoinFactory coinFactory = new CoinFactory();
+
     private MyGame game;
     private Viewport gamePort;
 
@@ -48,9 +46,6 @@ public class GameScreen implements Screen {
     public static final int WORLD_WIDTH = 8000; // full game world width
     public final int WORLD_HEIGHT = 800; // keep same height as camera
     private final int GROUND_HEIGHT = 50;
-
-    private List<Coin> coins;
-    private Random random;
 
     public GameScreen(MyGame game) {
         this.game = game;
@@ -62,11 +57,9 @@ public class GameScreen implements Screen {
         this.player = new Player(1, GROUNDHEIGHT);
         this.controller = new GameController(player);
 
-        coins = new ArrayList<>();
-        random = new Random();
-        spawnCoins();
-        suitcaseList = suitcaseFactory.generateObstacleList(10);
-        oldLadyList = oldLadyFactory.generateObstacleList(10);
+        suitcaseList = suitcaseFactory.generateItemsList(10);
+        oldLadyList = oldLadyFactory.generateItemsList(10);
+        coinList = coinFactory.generateItemsList(20);
 
     }
 
@@ -91,36 +84,10 @@ public class GameScreen implements Screen {
         player.render(game.batch);
         oldLadyFactory.render(game.batch);
         suitcaseFactory.render(game.batch);
+        coinFactory.render(game.batch);
 
         player.render(game.batch);
-        drawCoins(game.batch);
         game.batch.end();
-    }
-
-    /**
-     * Plasserer coins random på spillbanen
-     */
-    private void spawnCoins() {
-        int numCoins = 10;
-
-        for (int i = 0; i < numCoins; i++) {
-            int x = random.nextInt(WORLD_WIDTH - 50) + 50;
-            int y = GROUNDHEIGHT + 10;
-            coins.add(new Coin(new Position(x, y)));
-        }
-    }
-
-    /**
-     * Tegner coins på spillbanen
-     * @param batch
-     */
-    private void drawCoins(SpriteBatch batch) {
-        for (Coin coin : coins) {
-            batch.draw(coin.getTexture(),
-                    coin.getPosition().x(),
-                    coin.getPosition().y(),
-                    coin.getWidth(), coin.getHeight());
-        }
     }
 
     private void drawRollingBackround(){
@@ -142,7 +109,6 @@ public class GameScreen implements Screen {
             game.batch.draw(background, currentWidth,0, backroundWidth, backroundHeight);
         }
     }
-
 
     private void updateCamera(){
         if (player.getPosition().x() > camera.position.x) {
@@ -217,4 +183,6 @@ public class GameScreen implements Screen {
     public static List<OldLady> getOldLadyList() {return oldLadyList;}
 
     public static List<Suitcase> getSuitcaseList(){return suitcaseList;}
+
+    public static List<Coin> getCoinList(){return coinList;}
 }

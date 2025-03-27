@@ -1,4 +1,6 @@
-package model;
+package model.powerUps;
+
+import model.Position;
 
 public interface PowerUpsModel {
 
@@ -31,4 +33,9 @@ public interface PowerUpsModel {
      * @return is the element is moving
      */
     boolean move();
+
+    /**
+     * Object can not be used more after method gets called
+     */
+    void dispose();
 }

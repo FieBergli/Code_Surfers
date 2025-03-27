@@ -1,7 +1,8 @@
-package model;
+package model.powerUps;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
+import model.Position;
 import view.GameScreen;
 
 public class Coin implements PowerUpsModel {
@@ -38,6 +39,7 @@ public class Coin implements PowerUpsModel {
         return false;
     }
 
+    @Override
     public void dispose() {
         coinTexture.dispose();
     }
