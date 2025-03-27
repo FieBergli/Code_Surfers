@@ -32,7 +32,7 @@ public class HitBox {
      * @return the top boundry of the object
      */
     public int topBoundary() {
-        return pos.y()+height;
+        return pos.y() + height;
     }
 
     /**

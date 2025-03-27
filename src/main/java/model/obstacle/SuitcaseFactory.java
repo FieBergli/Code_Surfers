@@ -20,12 +20,12 @@ public class SuitcaseFactory implements Factory<Suitcase> {
 
 
     @Override
-    public List<Suitcase> getObstaclesList() {
+    public List<Suitcase> getItemsList() {
         return suitcaseList;
     }
 
     @Override
-    public List<Suitcase> generateObstacleList(int count) {
+    public List<Suitcase> generateItemsList(int count) {
         List<Suitcase> generateSuitcaseList = new ArrayList<>();
         int lastX = 800;
         int minDistance = 300;

@@ -18,14 +18,13 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     private Sprite player;
     private Texture playerTextureLeft;
     private Texture playerTextureRight;
-    private Texture currentPlayerTexture;
 
     private Animation<TextureRegion> walkAnimationLeft;
     private Animation<TextureRegion> walkAnimationRight;
     private float elapsedTime = 0;
     private final float walkAnimationSpeed = 0.25f; // Adjust for desired speed
 
-    private int lastDirection = 1; // 1 for right, -1 for left
+    private int lastDirection = 1;// 1 for right, -1 for left
 
     // variables for jumping:
     private float velocityY = 0;
@@ -98,7 +97,6 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
     @Override
     public boolean jump() {
-        //System.out.println(this);
         if (!isJumping) {
             velocityY = jumpStrength;  // Gives the player the starting velocity of the jump
             isJumping = true;  // Prevents jumping again until landing
@@ -114,10 +112,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
             Position newPos = new Position(position.x(), newY);
 
-
             HitBox newHitBox = hitBox.moveHitBox(newPos);
-            // hitBox.updateHitBox(newPos);
-
 
             if (!commonLogic.collisionWithSuitcases(newHitBox)) {
                 position = newPos;
@@ -157,6 +152,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
     @Override
     public void move(int deltaX) {
+
         if (deltaX != 0 && !isJumping) {
             lastDirection = deltaX > 0 ? 1 : -1;
             TextureRegion currentFrame = (lastDirection == 1)
@@ -217,4 +213,3 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         return "HitBox [pos=" + getPosition() + ", hitbox=" + hitBox + " leftBoundry=" + hitBox.leftBoundary() + " rightBoundry=" + hitBox.rightBoundary() + " TopBoundry=" + hitBox.topBoundary() + " BottomBoundry=" + hitBox.bottomBoundary() + "]";
     }
 }
-
