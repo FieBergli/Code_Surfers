@@ -15,7 +15,7 @@ import view.ViewablePlayerModel;
 public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     private final int speed = 7; // pixels
 
-    private Sprite player;
+    private Sprite playerSprite;
     private Texture playerTextureLeft;
     private Texture playerTextureRight;
 
@@ -42,12 +42,12 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         this.playerTextureLeft = new Texture("touristLeft.png");
         this.playerTextureRight = new Texture("touristRight.png");
 
-        player = new Sprite(playerTextureRight);
+        playerSprite = new Sprite(playerTextureRight);
         //sprite.setSize(120, 175); //TODO: change to dynamic
-        player.setPosition(startX, startY);
+        playerSprite.setPosition(startX, startY);
 
-        playerWidth = (int) player.getWidth();
-        playerHeight = (int) player.getHeight();
+        playerWidth = (int) playerSprite.getWidth();
+        playerHeight = (int) playerSprite.getHeight();
 
         // Load walking animations
         walkAnimationLeft = createAnimation("playerWalk", 4);
@@ -72,7 +72,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
      * @param batch the spritebatch to render the player on
      */
     public void render(SpriteBatch batch) {
-        player.draw(batch);
+        playerSprite.draw(batch);
     }
 
     public void update(float delta) {
@@ -117,7 +117,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
             if (!commonLogic.collisionWithSuitcases(newHitBox)) {
                 position = newPos;
                 hitBox = newHitBox;
-                player.setY(newY);
+                playerSprite.setY(newY);
 
             } else {
                 velocityY = 0;
@@ -133,7 +133,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
         if (position.y() < GameScreen.getGroundHeight()) {
             position = new Position(position.x(), (int) (GameScreen.getGroundHeight()));
-            player.setY(position.y());
+            playerSprite.setY(position.y());
 
             velocityY = 0;
             isJumping = false;
@@ -158,12 +158,12 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
             TextureRegion currentFrame = (lastDirection == 1)
                     ? walkAnimationRight.getKeyFrame(elapsedTime, true)
                     : walkAnimationLeft.getKeyFrame(elapsedTime, true);
-            player.setRegion(currentFrame);
+            playerSprite.setRegion(currentFrame);
         } else {
-            player.setRegion(lastDirection > 0 ? playerTextureRight : playerTextureLeft);
+            playerSprite.setRegion(lastDirection > 0 ? playerTextureRight : playerTextureLeft);
         }
 
-        if (deltaX < 0 && position.x() <= GameScreen.getCameraX() - (GameScreen.getScreenWidth() / 2) - player.getWidth()) {
+        if (deltaX < 0 && position.x() <= GameScreen.getCameraX() - (GameScreen.getScreenWidth() / 2) - playerSprite.getWidth()) {
             deltaX = 0;
         }
 
@@ -173,7 +173,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
         if (checkIfInScreen(newPos)) {
             if (!commonLogic.collisionWithSuitcases(newHitBox)) {
-                player.setX(newX);
+                playerSprite.setX(newX);
                 position = newPos;
                 hitBox = newHitBox;
             }
@@ -206,7 +206,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         return commonLogic.isInScreen(hitBox);
     }
 
-    private boolean checkIfInScreen(Position pos) { return pos.x() >= 0 && pos.x() + player.getWidth() <= GameScreen.WORLD_WIDTH; }
+    private boolean checkIfInScreen(Position pos) { return pos.x() >= 0 && pos.x() + playerSprite.getWidth() <= GameScreen.WORLD_WIDTH; }
 
     @Override
     public String toString() {
