@@ -6,11 +6,16 @@ import com.badlogic.gdx.backends.headless.HeadlessApplication;
 import com.badlogic.gdx.backends.headless.HeadlessApplicationConfiguration;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import model.obstacle.Suitcase;
+import model.obstacle.SuitcaseFactory;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import view.GameScreen;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -65,6 +70,7 @@ public class PlayerTest {
     @BeforeEach
     void setUp() {
         player = new Player(100, 200);
+        GameScreen.setSuitcaseList(new ArrayList<>());
     }
 
     @Test
@@ -118,6 +124,7 @@ public class PlayerTest {
     @Test
     void testMoveOutOfBounds() {
         Position pos = new Position(GameScreen.WORLD_WIDTH + 100, 100);
+        System.out.println(pos);
         assertFalse(player.isLegalMove(pos));
     }
 

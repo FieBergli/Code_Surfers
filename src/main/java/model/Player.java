@@ -202,8 +202,8 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
     @Override
     public boolean isLegalMove(Position pos) {
-        hitBox.moveHitBox(pos);
-        return commonLogic.isInScreen(hitBox);
+        HitBox movedHitBox = hitBox.moveHitBox(pos);
+        return commonLogic.isInScreen(movedHitBox);
     }
 
     private boolean checkIfInScreen(Position pos) { return pos.x() >= 0 && pos.x() + playerSprite.getWidth() <= GameScreen.WORLD_WIDTH; }
