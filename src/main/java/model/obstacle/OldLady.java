@@ -49,7 +49,7 @@ public class OldLady implements Obstacle {
             direction *= -1;
         }
 
-        hitBox.updateHitBox(newPos);
+        hitBox.moveHitBox(newPos);
         position = newPos;
 
         if (position.x() >= startPosition.x() + distance || position.x() <= startPosition.x() || !commonLogic.isInScreen(hitBox)) {
