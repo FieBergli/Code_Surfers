@@ -22,7 +22,7 @@ public class OldLady implements Obstacle {
         this.position = new Position(position.x(), position.y());
         this.distance = distance;
         this.speed = speed;
-        this.hitBox = new HitBox(position, width, height);
+        this.hitBox = new HitBox(position, (int)(width * 0.8), height);
     }
 
     @Override
@@ -43,18 +43,29 @@ public class OldLady implements Obstacle {
     @Override
     public void move() {
         Position newPos = new Position(position.x() + (speed * direction), position.y());
-        HitBox newHitBox = new HitBox(newPos, width, height);
+        HitBox newHitBox = hitBox.moveHitBox(newPos);
 
         if (commonLogic.collisionWithSuitcases(newHitBox)){
             direction *= -1;
+            position = new Position(position.x() + (speed * direction), position.y());
+            hitBox = hitBox.moveHitBox(position);
         }
 
-        hitBox.moveHitBox(newPos);
-        position = newPos;
+        newPos = new Position(position.x() + (speed * direction), position.y());
+        newHitBox = hitBox.moveHitBox(newPos);
 
-        if (position.x() >= startPosition.x() + distance || position.x() <= startPosition.x() || !commonLogic.isInScreen(hitBox)) {
+
+        if (newPos.x() >= startPosition.x() + distance || newPos.x() <= startPosition.x() || !commonLogic.isInScreen(newHitBox)) {
             direction *= -1;
+            position = new Position(position.x() + (speed * direction), position.y());
+            hitBox = hitBox.moveHitBox(position);
         }
+        else {
+            position = newPos;
+            hitBox = newHitBox;
+        }
+
+
 
     }
 
