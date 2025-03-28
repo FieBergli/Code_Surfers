@@ -15,7 +15,7 @@ public class OldLady implements Obstacle {
     private int height = 150;
 
     private HitBox hitBox;
-    CommonLogic commonLogic = new CommonLogic();
+    public CommonLogic commonLogic = new CommonLogic();
 
     public OldLady(Position position, int distance, int speed) {
         this.startPosition = position;
