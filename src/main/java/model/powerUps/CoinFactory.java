@@ -15,17 +15,10 @@ import java.util.List;
 import java.util.Random;
 
 public class CoinFactory implements Factory<Coin> {
-
-    private List<Coin> coinList;
     private final Texture coinPicture;
 
     public CoinFactory(){
         this.coinPicture = new Texture(Gdx.files.internal("coin.png"));
-    }
-
-    @Override
-    public List<Coin> getItemsList() {
-        return coinList;
     }
 
     /**
@@ -66,7 +59,7 @@ public class CoinFactory implements Factory<Coin> {
                     System.out.println("Advarsel: Fant ikke en gyldig plassering for mynt, prøver på nytt.");
                 }
         }
-        coinList = generateCoinList;
+
         return generateCoinList;
     }
 
