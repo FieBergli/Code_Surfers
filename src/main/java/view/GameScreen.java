@@ -7,16 +7,17 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import controller.GameController;
 import model.Player;
-import model.*;
 import model.obstacle.OldLady;
+import model.obstacle.OldLadyFactory;
 import model.obstacle.Suitcase;
+import model.obstacle.SuitcaseFactory;
+import model.powerUps.CoinFactory;
 import org.lwjgl.opengl.GL20;
 import app.MyGame;
+import model.powerUps.Coin;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
-import java.util.concurrent.ThreadLocalRandom;
+
 
 public class GameScreen implements Screen {
     public static OrthographicCamera camera; // used to make 2D 'camera' controls what is shown on screen
@@ -26,11 +27,15 @@ public class GameScreen implements Screen {
     private Texture background = new Texture(Gdx.files.internal("bybanePink.png"));
     private Texture sky = new Texture(Gdx.files.internal("sky.png"));
 
-    private Texture suitcasePicture = new Texture(Gdx.files.internal("suitcase.png"));
-    private Suitcase suitcase = new Suitcase(new Position(300, 10));
-    private List<Suitcase> suitcases = new ArrayList<>();
-    private Texture oldLadyPicture = new Texture(Gdx.files.internal("oldlady.png"));
-    private List<OldLady> oldLadys = new ArrayList<>();
+
+    private static List<OldLady> oldLadyList;
+    private OldLadyFactory oldLadyFactory = new OldLadyFactory();
+
+    private static List<Suitcase> suitcaseList;
+    private SuitcaseFactory suitcaseFactory = new SuitcaseFactory();
+
+    private static List<Coin> coinList;
+    private CoinFactory coinFactory = new CoinFactory();
 
     private MyGame game;
     private Viewport gamePort;
@@ -51,8 +56,11 @@ public class GameScreen implements Screen {
 
         this.player = new Player(1, GROUNDHEIGHT);
         this.controller = new GameController(player);
-        generateSuitcases(10);
-        generateOldLadys();
+
+        suitcaseList = suitcaseFactory.generateItemsList(10);
+        oldLadyList = oldLadyFactory.generateItemsList(10);
+        coinList = coinFactory.generateItemsList(20);
+
     }
 
     @Override
@@ -73,10 +81,15 @@ public class GameScreen implements Screen {
 
         game.batch.begin();
         drawRollingBackround();
-        drawObstacle();
+        player.render(game.batch);
+        oldLadyFactory.render(game.batch);
+        suitcaseFactory.render(game.batch);
+        coinFactory.render(game.batch);
+
         player.render(game.batch);
         game.batch.end();
     }
+
     private void drawRollingBackround(){
         float backroundRatio = background.getWidth() / (float) background.getHeight();
         float backroundHeight = gamePort.getWorldHeight() / 2;
@@ -97,46 +110,6 @@ public class GameScreen implements Screen {
         }
     }
 
-    private void drawObstacle(){
-        for (Suitcase s : suitcases) {
-            game.batch.draw(suitcasePicture, s.getPosition().x(), s.getPosition().y(), suitcase.getWidth() ,suitcase.getHeight());
-        }
-
-        for (OldLady ol : oldLadys) {
-            game.batch.draw(oldLadyPicture, ol.getPosition().x(), ol.getPosition().y(), ol.getWidth() ,ol.getHeight());
-            ol.move();
-        }
-    }
-
-    private void generateSuitcases(int count) {
-        int lastX = 800;
-        int minDistance = 300;
-
-        for (int i = 0; i < count; i ++) {
-            int x = lastX + ThreadLocalRandom.current().nextInt(minDistance, lastX);
-            int y = suitcase.getPosition().y();
-            suitcases.add(new Suitcase(new Position(x, y)));
-            lastX = x;
-        }
-    }
-
-    private void generateOldLadys() {
-        int lastX = (int) SCREENWIDTH;
-        int minDistance = 700;
-        Random rand = new Random();
-
-        for (int i = 0; i < 10; i ++) {
-            int x = lastX + rand.nextInt(minDistance, lastX);
-            int y = (int) getGroundHight();
-            Position position = new Position(x, y);
-            int distance = rand.nextInt(300, 800);
-            OldLady oldLady1 = new OldLady(position, distance, rand.nextInt(1,3));
-            oldLadys.add(oldLady1);
-            minDistance = distance;
-            lastX = x;
-        }
-    }
-
     private void updateCamera(){
         if (player.getPosition().x() > camera.position.x) {
             camera.position.x = player.getPosition().x();
@@ -146,6 +119,9 @@ public class GameScreen implements Screen {
         camera.update();
     }
 
+    /**
+     * @return posisjonen camera er på nå
+     */
     public static float getCameraX() {
         return camera.position.x;
     }
@@ -186,12 +162,27 @@ public class GameScreen implements Screen {
         player.dispose();
     }
 
+    /**
+     * @return the screenheight
+     */
     public static float getScreenHeight() {return SCREENHEIGHT;}
 
+    /**
+     * @return the screenwidth
+     */
     public static float getScreenWidth() {return SCREENWIDTH;}
 
+    /**
+     * @return the groundheight
+     */
     public static float getGroundHight() {return GROUNDHEIGHT; }
 
     public static float getWolrdWidth() {return WORLD_WIDTH;}
     public static float getGroundHeight() {return GROUNDHEIGHT; }
+
+    public static List<OldLady> getOldLadyList() {return oldLadyList;}
+
+    public static List<Suitcase> getSuitcaseList(){return suitcaseList;}
+
+    public static List<Coin> getCoinList(){return coinList;}
 }

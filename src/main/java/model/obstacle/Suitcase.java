@@ -7,11 +7,12 @@ public class Suitcase implements Obstacle {
     private Position position;
     private HitBox hitBox;
 
-    private int width = 130;
+    private int width = 80;
     private int height = 130;
 
     public Suitcase(Position position) {
         this.position = position;
+        this.hitBox = new HitBox(position, (int)(width * 0.85), (int)(height * 0.7));
     }
 
     @Override
@@ -29,13 +30,14 @@ public class Suitcase implements Obstacle {
         return height;
     }
 
-    public HitBox getHitBox() {
-        return hitBox;
-    }
-
     @Override
     public void move() {
 
+    }
+
+    @Override
+    public HitBox getHitBox() {
+        return hitBox;
     }
 
 }

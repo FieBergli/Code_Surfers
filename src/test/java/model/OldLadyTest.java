@@ -1,7 +1,6 @@
-package inf112.skeleton.app.model;
+package model;
 
 import model.obstacle.OldLady;
-import model.Position;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
