@@ -70,10 +70,6 @@ public class CoinTest {
 
     @BeforeEach
     void setUp() {
-        // Mock GameScreen
-        GameScreen mockScreen = Mockito.mock(GameScreen.class);
-        Mockito.when(GameScreen.getGroundHight()).thenReturn(150F);
-
         coin = new Coin(new Position(100, 200));
     }
 
