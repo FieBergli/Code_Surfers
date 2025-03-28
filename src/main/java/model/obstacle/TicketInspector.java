@@ -5,25 +5,16 @@ import model.HitBox;
 import model.Position;
 
 public class TicketInspector implements Obstacle{
-    private Position startPosition;
     private Position position;
-    private int speed;
-    private int direction = 1;
-
-    private int distance;
     private int width = 150;
     private int height = 150;
 
     private HitBox hitBox;
-    CommonLogic commonLogic = new CommonLogic();
 
 
-    public TicketInspector(Position position, int distance, int speed) {
-        this.startPosition = position;
+    public TicketInspector(Position position) {
         this.position = position;
-        this.distance = distance;
-        this.speed = speed;
-        this.hitBox = new HitBox(position, distance, speed);
+        this.hitBox = new HitBox(position, width, height);
     }
 
     @Override
@@ -42,21 +33,7 @@ public class TicketInspector implements Obstacle{
     }
 
     @Override
-    public void move() {
-        Position newPos = new Position(position.x() + (speed * direction), position.y());
-        HitBox newHitBox = new HitBox(newPos, width, height);
-
-        if (commonLogic.collisionWithSuitcases(newHitBox)){
-            direction *= -1;
-        }
-
-        hitBox.updateHitBox(newPos);
-        position = newPos;
-
-        if (position.x() >= startPosition.x() + distance || position.x() <= startPosition.x() || !commonLogic.isInScreen(hitBox)) {
-            direction *= -1;
-        }
-    }
+    public void move() {}
 
     @Override
     public HitBox getHitBox() {
