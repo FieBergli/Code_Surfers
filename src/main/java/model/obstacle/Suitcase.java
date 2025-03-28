@@ -3,7 +3,7 @@ package model.obstacle;
 import model.HitBox;
 import model.Position;
 
-public class Suitcase implements Obstacle {
+public class  Suitcase implements Obstacle {
     private Position position;
     private HitBox hitBox;
 

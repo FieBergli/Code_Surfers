@@ -73,19 +73,15 @@ public class GameScreen implements Screen {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
         controller.update(deltaTime);
-
         updateCamera();
-
         gamePort.apply();
         game.batch.setProjectionMatrix(camera.combined);
 
         game.batch.begin();
         drawRollingBackround();
-        player.render(game.batch);
-        oldLadyFactory.render(game.batch);
         suitcaseFactory.render(game.batch);
+        oldLadyFactory.render(game.batch);
         coinFactory.render(game.batch);
-
         player.render(game.batch);
         game.batch.end();
     }
