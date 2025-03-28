@@ -3,7 +3,6 @@ package model.obstacle;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import model.Player;
 import model.Position;
 import view.GameScreen;
 
@@ -12,15 +11,9 @@ import java.util.List;
 import java.util.Random;
 
 public class OldLadyFactory implements Factory<OldLady> {
-    private List<OldLady> oldLadyList;
 
     public OldLadyFactory() {
 
-    }
-
-    @Override
-    public List<OldLady> getItemsList() {
-        return oldLadyList;
     }
 
     @Override
@@ -65,10 +58,13 @@ public class OldLadyFactory implements Factory<OldLady> {
                     addedOldLady = true;
                 }
             }
+
+            if (attempts == 100){
+                lastX = lastX + minDistance;
+            }
             attempts = 0;
         }
 
-        oldLadyList = generateOldLadyList;
         return generateOldLadyList;
     }
 

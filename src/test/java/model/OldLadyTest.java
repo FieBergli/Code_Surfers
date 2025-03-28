@@ -1,11 +1,28 @@
 package model;
 
+import model.CommonLogic;
+import model.HitBox;
+import model.Position;
 import model.obstacle.OldLady;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
-public class OldLadyTest {
+class OldLadyTest {
+    private OldLady oldLady;
+    private CommonLogic mockLogic;
+
+    @BeforeEach
+    void setUp() {
+        mockLogic = mock(CommonLogic.class);
+        Position startPosition = new Position(100, 200);
+        oldLady = new OldLady(startPosition, 200, 10);
+
+        oldLady.commonLogic = mockLogic;
+    }
 
     @Test
     void startPositionTest() {
@@ -43,28 +60,42 @@ public class OldLadyTest {
         assertEquals(yPosition, oldLady.getPosition().y());
     }
 
-    @Test
-    void moveForwardTest(){
-        OldLady oldLady = new OldLady(new Position(0, 0), 100, 2);
-        oldLady.move();
 
-        assertEquals(2, oldLady.getPosition().x());
+
+    @Test
+    void testMove_NormalMovement() {
+        when(mockLogic.collisionWithSuitcases(any(HitBox.class))).thenReturn(false);
+        when(mockLogic.isInScreen(any(HitBox.class))).thenReturn(true);
+
+        int initialX = oldLady.getPosition().x();
+        oldLady.move();
+        assertEquals(initialX + 10, oldLady.getPosition().x());
     }
 
     @Test
-    void turnAroundTest(){
-        OldLady oldLady = new OldLady(new Position(0, 0), 10, 5);
-        oldLady.move(); // Beveger seg til x = 5
-        oldLady.move(); // Beveger seg til x = 10
+    void testMove_ReverseAtMaxDistance() {
+        when(mockLogic.collisionWithSuitcases(any(HitBox.class))).thenReturn(false);
+        when(mockLogic.isInScreen(any(HitBox.class))).thenReturn(true);
 
-        assertEquals(10, oldLady.getPosition().x());
+        for (int i = 0; i < 20; i++) {
+            oldLady.move();
+        }
 
-        oldLady.move(); // Skal snu, og deretter gå tilbake til x = 5
+        int beforeTurnX = oldLady.getPosition().x();
+        oldLady.move();
+        int afterTurnX = oldLady.getPosition().x();
 
-        assertEquals(5, oldLady.getPosition().x());
+        assertTrue(afterTurnX < beforeTurnX, "OldLady should turn around at max distance");
+    }
 
-        oldLady.move(); // Tilbake til start posisjon x = 0
 
-        assertEquals(0, oldLady.getPosition().x());
+    @Test
+    void testMove_StopsAtScreenEdge() {
+        when(mockLogic.collisionWithSuitcases(any(HitBox.class))).thenReturn(false);
+        when(mockLogic.isInScreen(any(HitBox.class))).thenReturn(false);
+
+        int initialX = oldLady.getPosition().x();
+        oldLady.move();
+        assertEquals(initialX - 10, oldLady.getPosition().x(), "OldLady should turn around at screen edge");
     }
 }
