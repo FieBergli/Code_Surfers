@@ -5,11 +5,12 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 import model.HitBox;
 import model.Position;
 import view.GameScreen;
+import model.Position;
 
 public class Coin implements PowerUpsModel {
     private Sprite sprite;
     private Texture coinTexture;
-    public int coinCounter = 0;
+    public static int coinCounter = 0;
     private HitBox hitBox;
     private float coinWidth;
     private float coinHeight;
@@ -22,7 +23,7 @@ public class Coin implements PowerUpsModel {
         float coinGround = GameScreen.getGroundHight() + 50;
         this.sprite.setSize(coinWidth, coinHeight);
         sprite.setPosition(pos.x(), coinGround);
-        this.hitBox = getHitBox();
+        this.hitBox = new HitBox(getPosition(), (int) coinWidth, (int) coinHeight);
     }
 
     @Override
@@ -62,10 +63,7 @@ public class Coin implements PowerUpsModel {
         return hitBox;
     }
 
-
-    public void collectCoin() {
-        coinCounter++;
-    }
+    public void collectCoin() {coinCounter++;}
 
     public int getCoinCounter() {
         return coinCounter;

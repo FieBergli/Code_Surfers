@@ -63,7 +63,6 @@ public class CoinFactory implements Factory<Coin> {
                 }
                 else {
                     i--;
-                    System.out.println("Advarsel: Fant ikke en gyldig plassering for mynt, prøver på nytt.");
                 }
         }
         coinList = generateCoinList;

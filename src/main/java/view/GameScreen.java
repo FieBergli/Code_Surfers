@@ -185,4 +185,8 @@ public class GameScreen implements Screen {
     public static List<Suitcase> getSuitcaseList(){return suitcaseList;}
 
     public static List<Coin> getCoinList(){return coinList;}
+
+    public static void removeCoin(Coin coin) {
+        coinList.remove(coin);
+    }
 }

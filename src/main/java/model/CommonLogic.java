@@ -19,11 +19,10 @@ public class CommonLogic implements ICommonLogic{
 
     public boolean collisionWithCoin(HitBox hitBox) {
         for (Coin coin : GameScreen.getCoinList()) {
-            if (collision(coin.getHitBox(), hitBox)) {
+            if(coin.getHitBox() != null && collision(hitBox, coin.getHitBox())) {
                 coin.collectCoin();
                 GameScreen.getCoinList().remove(coin);
-                int counter = coin.getCoinCounter();
-                System.out.println(counter);
+                System.out.println(coin.getCoinCounter());
                 return true;
             }
         }

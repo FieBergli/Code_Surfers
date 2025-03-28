@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import controller.ControllablePlayerModel;
+import model.powerUps.Coin;
 import view.GameScreen;
 import view.ViewablePlayerModel;
 
@@ -176,6 +177,9 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
                 playerSprite.setX(newX);
                 position = newPos;
                 hitBox = newHitBox;
+            }
+            if(commonLogic.collisionWithCoin(newHitBox)) {
+                GameScreen.getCoinList().removeIf(coin -> commonLogic.collision(coin.getHitBox(), newHitBox));
             }
         }
     }
