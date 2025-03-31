@@ -32,13 +32,13 @@ public class Coin implements PowerUpsModel {
     }
 
     @Override
-    public int getWidth() {
-        return (int) sprite.getWidth();
+    public float getWidth() {
+        return coinWidth;
     }
 
     @Override
-    public int getHeight() {
-        return (int) sprite.getHeight();
+    public float getHeight() {
+        return coinHeight ;
     }
 
     @Override

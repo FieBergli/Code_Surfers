@@ -8,6 +8,7 @@ import com.badlogic.gdx.backends.headless.HeadlessApplication;
 import com.badlogic.gdx.backends.headless.HeadlessApplicationConfiguration;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Texture;
 import model.powerUps.Coin;
 import org.junit.jupiter.api.*;
 import org.mockito.Mockito;
@@ -103,5 +104,32 @@ public class CoinTest {
         assertEquals(initialPosition.x(), coin.getPosition().x(), "Coin's X position should remain unchanged.");
         assertEquals(initialPosition.y(), coin.getPosition().y(), "Coin's Y position should remain unchanged.");
     }
-    
+
+    @Test
+    void testCoinWidthAndHeight() {
+        assertEquals(coin.getWidth(), GameScreen.getScreenWidth() / 12, "Width should match the expected width.");
+        assertEquals(coin.getHeight(), GameScreen.getScreenHeight() / 12, "Height should match the expected height.");
+    }
+
+    @Test
+    void testCoinMove() {
+        Position initialPosition = coin.getPosition();
+        boolean moved = coin.move();
+
+        assertFalse(moved, "move() should return false as coins do not move.");
+        assertEquals(initialPosition.x(), coin.getPosition().x(), "Coin's X position should remain unchanged.");
+        assertEquals(initialPosition.y(), coin.getPosition().y(), "Coin's Y position should remain unchanged.");
+    }
+
+
+    @Test
+    void testGetTextureNotNull() {
+        assertNotNull(coin.getTexture(), "Coin texture should not be null.");
+    }
+
+    @Test
+    void testGetHitBoxNotNull() {
+        assertNotNull(coin.getHitBox(), "HitBox should not be null.");
+    }
+
 }

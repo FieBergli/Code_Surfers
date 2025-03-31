@@ -40,7 +40,7 @@ public class CoinFactory implements Factory<Coin> {
             int y = (int) GameScreen.getGroundHight() + 50;
             Position position = new Position(x, y);
             Coin coin = new Coin(position);
-            HitBox coinHitBox = new HitBox(position, coin.getWidth(), coin.getHeight());
+            HitBox coinHitBox = new HitBox(position, (int) coin.getWidth(), (int) coin.getHeight());
 
             boolean isOverlapping = false;
 

@@ -18,7 +18,7 @@ public interface PowerUpsModel {
      *
      * @return the width of the element
      */
-    int getWidth();
+    float getWidth();
 
     /**
      * To get the height of the element
@@ -26,7 +26,7 @@ public interface PowerUpsModel {
      *
      * @return the height of the element
      */
-    int getHeight();
+    float getHeight();
 
     /**
      * If the element has movement
