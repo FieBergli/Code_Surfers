@@ -63,9 +63,15 @@ public class Coin implements PowerUpsModel {
         return hitBox;
     }
 
+    /**
+     * @return the updated coinCounter
+     */
     public void collectCoin() {coinCounter++;}
 
-    public int getCoinCounter() {
+    /**
+     * @return the coinCounter
+     */
+    public static int getCoinCounter() {
         return coinCounter;
     }
 

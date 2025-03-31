@@ -31,8 +31,8 @@ public class CoinFactory implements Factory<Coin> {
         List<Coin> generateCoinList = new ArrayList<>();
         CommonLogic commonLogic = new CommonLogic();
 
-        int lastX = 600;
-        int minDistance = 250;
+        int lastX = 300;
+        int minDistance = 200;
         Random random = new Random();
 
         for (int i = 0; i < count; i++) {
