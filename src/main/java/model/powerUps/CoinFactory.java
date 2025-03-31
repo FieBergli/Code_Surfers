@@ -58,10 +58,8 @@ public class CoinFactory implements Factory<Coin> {
                     i--;
                 }
         }
-
         return generateCoinList;
     }
-
 
     @Override
     public void render(SpriteBatch batch) {

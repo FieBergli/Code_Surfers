@@ -69,7 +69,6 @@ public class GameScreen implements Screen {
         coinFont = new BitmapFont();
         coinFont.getData().setScale(2);
         coinLayout = new GlyphLayout();
-
     }
 
     @Override
@@ -103,7 +102,6 @@ public class GameScreen implements Screen {
 
         player.render(game.batch);
         game.batch.end();
-
     }
 
     private void drawRollingBackround(){
@@ -130,7 +128,6 @@ public class GameScreen implements Screen {
         if (player.getPosition().x() > camera.position.x) {
             camera.position.x = player.getPosition().x();
         }
-
         clampCamera();
         camera.update();
     }
