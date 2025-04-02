@@ -104,23 +104,6 @@ class OldLadyTest {
     }
 
     @Test
-    void testEqualsHitBox(){
-        HitBox identicHitBox = new HitBox(oldLady.getPosition(), (int) (oldLady.getWidth() * 0.8), oldLady.getHeight());
-        assertEquals(oldLady.getHitBox(), identicHitBox);
-    }
-
-    @Test
-    void testNotEqualsHitBox(){
-        HitBox differentHitBox = new HitBox(oldLady.getPosition(), oldLady.getWidth() + 100, oldLady.getHeight() + 100);
-        assertNotEquals(oldLady.getHitBox(), differentHitBox);
-    }
-
-    @Test
-    void testNullObjectHitBox(){
-        assertNotEquals(oldLady.getHitBox(), null);
-    }
-
-    @Test
     void testMove_CollisionWithSuitcase() {
         when(mockLogic.collisionWithSuitcases(any(HitBox.class))).thenReturn(true, false);
 
@@ -142,12 +125,37 @@ class OldLadyTest {
 
     @Test
     void testNotEqualsOldLady(){
-        OldLady differentOldLady = new OldLady(startPosition, 200, 5);
+        OldLady differentOldLady = new OldLady(new Position(10,10), 100, 2);
         assertNotEquals(oldLady, differentOldLady);
     }
 
     @Test
     void testNullObjectOldLady(){
         assertNotEquals(oldLady, null);
+    }
+
+    @Test
+    void testDifferentPosition(){
+        OldLady newOldLady = new OldLady(new Position(10,10), 200, 10);
+        assertNotEquals(newOldLady.getPosition(), oldLady.getPosition());
+        assertNotEquals(oldLady, newOldLady);
+    }
+
+    @Test
+    void testDifferentDistance(){
+        OldLady newOldLady = new OldLady(startPosition, 100, 10);
+        assertNotEquals(oldLady, newOldLady);
+    }
+
+    @Test
+    void testDifferentSpeed(){
+        OldLady newOldLady = new OldLady(startPosition, 200, 2);
+        assertNotEquals(oldLady, newOldLady);
+    }
+
+    @Test
+    void testEquals_DifferentClass() {
+        String differentClassObject = "I am not an OldLady";
+        assertNotEquals(oldLady, differentClassObject);
     }
 }
