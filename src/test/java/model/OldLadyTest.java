@@ -98,9 +98,15 @@ class OldLadyTest {
     }
 
     @Test
-    void getHitBox(){
+    void testGetHitBox(){
         HitBox hitBox = new HitBox(oldLady.getPosition(), (int) (oldLady.getWidth()*0.8), oldLady.getHeight());
         assertEquals(oldLady.getHitBox(), hitBox);
+    }
+
+    @Test
+    void testEqualsHitBox(){
+        HitBox identicHitBox = new HitBox(oldLady.getPosition(), (int) (oldLady.getWidth() * 0.8), oldLady.getHeight());
+        assertTrue(oldLady.getHitBox().equals(identicHitBox));
     }
 
     @Test
@@ -115,5 +121,11 @@ class OldLadyTest {
         int newX = oldLady.getPosition().x();
 
         assertEquals(initialX - 10, newX, "OldLady should reverse direction after colliding with suitcase");
+    }
+
+    @Test
+    void testEqualsOldLady(){
+        OldLady identicOldLady = new OldLady(startPosition, 200, 10);
+        assertTrue(identicOldLady.equals(identicOldLady));
     }
 }
