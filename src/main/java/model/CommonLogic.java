@@ -49,6 +49,7 @@ public class CommonLogic implements ICommonLogic{
 
         if (r1 < l2 || r2 < l1) {return false;}
         return b1 <= t2 && b2 <= t1;
+
     }
 
     @Override

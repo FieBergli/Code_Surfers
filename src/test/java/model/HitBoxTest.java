@@ -90,4 +90,9 @@ public class HitBoxTest {
         assertNotEquals(differentHeightHitBox, hitBox);
     }
 
+    @Test
+    void sameHitBox(){
+        assertEquals(hitBox, hitBox);
+    }
+
 }
