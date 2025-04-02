@@ -77,6 +77,6 @@ public class OldLady implements Obstacle {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
         OldLady oldLady = (OldLady) obj;
-        return position.equals(oldLady.position) && width == oldLady.width && height == oldLady.height;
+        return position.equals(oldLady.position) && width == oldLady.width && height == oldLady.height && oldLady.speed == speed;
     }
 }
