@@ -57,4 +57,11 @@ public class HitBox {
         return "HitBox [pos=" + pos + ", width=" + width + ", height=" + height + "]";
     }
 
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        HitBox other = (HitBox) obj;
+        return pos.equals(other.pos) && width == other.width && height == other.height;
+    }
 }

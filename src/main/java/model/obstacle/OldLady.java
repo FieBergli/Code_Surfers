@@ -65,8 +65,6 @@ public class OldLady implements Obstacle {
             hitBox = newHitBox;
         }
 
-
-
     }
 
     @Override
@@ -74,5 +72,11 @@ public class OldLady implements Obstacle {
         return hitBox;
     }
 
-
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        OldLady oldLady = (OldLady) obj;
+        return position.equals(oldLady.position) && width == oldLady.width && height == oldLady.height;
+    }
 }
