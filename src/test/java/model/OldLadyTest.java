@@ -1,12 +1,8 @@
 package model;
 
-import model.CommonLogic;
-import model.HitBox;
-import model.Position;
 import model.obstacle.OldLady;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -14,11 +10,12 @@ import static org.mockito.Mockito.*;
 class OldLadyTest {
     private OldLady oldLady;
     private CommonLogic mockLogic;
+    private Position startPosition;
 
     @BeforeEach
     void setUp() {
         mockLogic = mock(CommonLogic.class);
-        Position startPosition = new Position(100, 200);
+        startPosition = new Position(100, 200);
         oldLady = new OldLady(startPosition, 200, 10);
 
         oldLady.commonLogic = mockLogic;
@@ -26,15 +23,11 @@ class OldLadyTest {
 
     @Test
     void startPositionTest() {
-        Position startPosition = new Position(50, 50);
-        OldLady oldLady = new OldLady(startPosition, 100, 1);
-
         assertEquals(oldLady.getPosition(), startPosition);
     }
 
     @Test
     void getWidthTest() {
-        OldLady oldLady = new OldLady(new Position(50, 50), 100, 1);
         assertEquals(150, oldLady.getWidth());
     }
 
@@ -97,5 +90,64 @@ class OldLadyTest {
         int initialX = oldLady.getPosition().x();
         oldLady.move();
         assertEquals(initialX - 10, oldLady.getPosition().x(), "OldLady should turn around at screen edge");
+    }
+
+    @Test
+    void testGetHitBoxNotNull(){
+        assertNotNull(oldLady.getHitBox());
+    }
+
+    @Test
+    void testGetHitBox(){
+        HitBox hitBox = new HitBox(oldLady.getPosition(), (int) (oldLady.getWidth()*0.8), oldLady.getHeight());
+        assertEquals(oldLady.getHitBox(), hitBox);
+    }
+
+    @Test
+    void testEqualsHitBox(){
+        HitBox identicHitBox = new HitBox(oldLady.getPosition(), (int) (oldLady.getWidth() * 0.8), oldLady.getHeight());
+        assertEquals(oldLady.getHitBox(), identicHitBox);
+    }
+
+    @Test
+    void testNotEqualsHitBox(){
+        HitBox differentHitBox = new HitBox(oldLady.getPosition(), oldLady.getWidth() + 100, oldLady.getHeight() + 100);
+        assertNotEquals(oldLady.getHitBox(), differentHitBox);
+    }
+
+    @Test
+    void testNullObjectHitBox(){
+        assertNotEquals(oldLady.getHitBox(), null);
+    }
+
+    @Test
+    void testMove_CollisionWithSuitcase() {
+        when(mockLogic.collisionWithSuitcases(any(HitBox.class))).thenReturn(true, false);
+
+        int initialX = oldLady.getPosition().x();
+
+        oldLady.move();
+        oldLady.move();
+
+        int newX = oldLady.getPosition().x();
+
+        assertEquals(initialX - 10, newX, "OldLady should reverse direction after colliding with suitcase");
+    }
+
+    @Test
+    void testEqualsOldLady(){
+        OldLady identicOldLady = new OldLady(startPosition, 200, 10);
+        assertEquals(oldLady, identicOldLady);
+    }
+
+    @Test
+    void testNotEqualsOldLady(){
+        OldLady differentOldLady = new OldLady(startPosition, 200, 5);
+        assertNotEquals(oldLady, differentOldLady);
+    }
+
+    @Test
+    void testNullObjectOldLady(){
+        assertNotEquals(oldLady, null);
     }
 }

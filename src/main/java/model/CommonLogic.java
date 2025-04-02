@@ -17,13 +17,17 @@ public class CommonLogic implements ICommonLogic{
         return false;
     }
 
+    /**
+     * Checks if a hitBox collides with the coins
+     * Coin gets removed when hit
+     * @param hitBox
+     * @return
+     */
     public boolean collisionWithCoin(HitBox hitBox) {
         for (Coin coin : GameScreen.getCoinList()) {
-            if (collision(coin.getHitBox(), hitBox)) {
+            if(coin.getHitBox() != null && collision(hitBox, coin.getHitBox())) {
                 coin.collectCoin();
                 GameScreen.getCoinList().remove(coin);
-                int counter = coin.getCoinCounter();
-                System.out.println(counter);
                 return true;
             }
         }

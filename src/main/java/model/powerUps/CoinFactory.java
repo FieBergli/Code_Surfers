@@ -15,17 +15,10 @@ import java.util.List;
 import java.util.Random;
 
 public class CoinFactory implements Factory<Coin> {
-
-    private List<Coin> coinList;
     private final Texture coinPicture;
 
     public CoinFactory(){
         this.coinPicture = new Texture(Gdx.files.internal("coin.png"));
-    }
-
-    @Override
-    public List<Coin> getItemsList() {
-        return coinList;
     }
 
     /**
@@ -38,8 +31,8 @@ public class CoinFactory implements Factory<Coin> {
         List<Coin> generateCoinList = new ArrayList<>();
         CommonLogic commonLogic = new CommonLogic();
 
-        int lastX = 600;
-        int minDistance = 250;
+        int lastX = 300;
+        int minDistance = 200;
         Random random = new Random();
 
         for (int i = 0; i < count; i++) {
@@ -47,7 +40,7 @@ public class CoinFactory implements Factory<Coin> {
             int y = (int) GameScreen.getGroundHight() + 50;
             Position position = new Position(x, y);
             Coin coin = new Coin(position);
-            HitBox coinHitBox = new HitBox(position, coin.getWidth(), coin.getHeight());
+            HitBox coinHitBox = new HitBox(position, (int) coin.getWidth(), (int) coin.getHeight());
 
             boolean isOverlapping = false;
 
@@ -63,13 +56,10 @@ public class CoinFactory implements Factory<Coin> {
                 }
                 else {
                     i--;
-                    System.out.println("Advarsel: Fant ikke en gyldig plassering for mynt, prøver på nytt.");
                 }
         }
-        coinList = generateCoinList;
         return generateCoinList;
     }
-
 
     @Override
     public void render(SpriteBatch batch) {
