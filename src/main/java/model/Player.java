@@ -6,7 +6,6 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import controller.ControllablePlayerModel;
-import model.powerUps.Coin;
 import view.GameScreen;
 import view.ViewablePlayerModel;
 
@@ -14,16 +13,15 @@ import view.ViewablePlayerModel;
  * This class holds the players position and has the methods to move() and jump()
  */
 public class Player implements ViewablePlayerModel, ControllablePlayerModel {
-    private final int speed = 7; // pixels
+    private static final int speed = 7; // pixels
 
-    private Sprite playerSprite;
-    private Texture playerTextureLeft;
-    private Texture playerTextureRight;
+    private final Sprite playerSprite;
+    private final Texture playerTextureLeft;
+    private final Texture playerTextureRight;
 
-    private Animation<TextureRegion> walkAnimationLeft;
-    private Animation<TextureRegion> walkAnimationRight;
+    private final Animation<TextureRegion> walkAnimationLeft;
+    private final Animation<TextureRegion> walkAnimationRight;
     private float elapsedTime = 0;
-    private final float walkAnimationSpeed = 0.25f; // Adjust for desired speed
 
     private int lastDirection = 1;// 1 for right, -1 for left
 
@@ -33,22 +31,19 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     private final int jumpStrength = (int) GameScreen.getScreenHeight()/40;
     private static final float gravityForce = 0.5f;
 
-    private CommonLogic commonLogic = new CommonLogic();
+    private final CommonLogic commonLogic = new CommonLogic();
     private HitBox hitBox;
     private Position position;
-
-    private int playerHeight, playerWidth;
 
     public Player(int startX, int startY) {
         this.playerTextureLeft = new Texture("touristLeft.png");
         this.playerTextureRight = new Texture("touristRight.png");
 
         playerSprite = new Sprite(playerTextureRight);
-        //sprite.setSize(120, 175); //TODO: change to dynamic
         playerSprite.setPosition(startX, startY);
 
-        playerWidth = (int) playerSprite.getWidth();
-        playerHeight = (int) playerSprite.getHeight();
+        int playerWidth = (int) playerSprite.getWidth();
+        int playerHeight = (int) playerSprite.getHeight();
 
         // Load walking animations
         walkAnimationLeft = createAnimation("playerWalk", 4);
@@ -64,6 +59,8 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         for (int i = 0; i < frameCount; i++) {
             frames[i] = new TextureRegion(new Texture(baseFileName + (i + 1) + ".png"));
         }
+        // Adjust for desired speed
+        float walkAnimationSpeed = 0.25f;
         return new Animation<>(walkAnimationSpeed, frames);
     }
 
@@ -168,7 +165,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
             deltaX = 0;
         }
 
-        int newX = (int) position.x() + deltaX * speed;
+        int newX = position.x() + deltaX * speed;
         Position newPos = new Position(newX, position.y());
         HitBox newHitBox =  hitBox.moveHitBox(newPos);
 
@@ -214,6 +211,6 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
     @Override
     public String toString() {
-        return "HitBox [pos=" + getPosition() + ", hitbox=" + hitBox + " leftBoundry=" + hitBox.leftBoundary() + " rightBoundry=" + hitBox.rightBoundary() + " TopBoundry=" + hitBox.topBoundary() + " BottomBoundry=" + hitBox.bottomBoundary() + "]";
+        return "HitBox [pos=" + getPosition() + ", hitBox=" + hitBox + " leftBoundary=" + hitBox.leftBoundary() + " rightBoundary=" + hitBox.rightBoundary() + " TopBoundary=" + hitBox.topBoundary() + " BottomBoundary=" + hitBox.bottomBoundary() + "]";
     }
 }

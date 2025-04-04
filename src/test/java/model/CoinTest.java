@@ -8,14 +8,13 @@ import com.badlogic.gdx.backends.headless.HeadlessApplication;
 import com.badlogic.gdx.backends.headless.HeadlessApplicationConfiguration;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.graphics.Texture;
 import model.powerUps.Coin;
 import org.junit.jupiter.api.*;
 import org.mockito.Mockito;
 import view.GameScreen;
 
 /**
- * Testklasse for implementasjonen av coins og coincounter
+ * Test class for implementation of coins og coin counter
  */
 public class CoinTest {
 

@@ -5,14 +5,14 @@ import model.HitBox;
 import model.Position;
 
 public class OldLady implements Obstacle {
-    private Position startPosition;
+    private final Position startPosition;
     private Position position;
-    private int speed;
+    private final int speed;
     private int direction = 1;
 
-    private int distance;
-    private int width = 150;
-    private int height = 150;
+    private final int distance;
+    private final int width = 150;
+    private final int height = 150;
 
     private HitBox hitBox;
     public CommonLogic commonLogic = new CommonLogic();

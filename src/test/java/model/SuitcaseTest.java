@@ -34,8 +34,8 @@ public class SuitcaseTest {
     }
 
     @Test
-    void testGetHitboxNotNull() {
-        assertNotNull(suitcase.getHitBox(), "Hitbox shouldn't be null");
+    void testGetHitBoxNotNull() {
+        assertNotNull(suitcase.getHitBox(), "HitBox shouldn't be null");
     }
 
     @Test
@@ -48,8 +48,8 @@ public class SuitcaseTest {
     }
 
     @Test
-    void testGetHitboxCorrectSizeAndPosition() {
+    void testGetHitBoxCorrectSizeAndPosition() {
         HitBox expectedHitbox = new HitBox(position, (int)(80 * 0.85), (int)(130 * 0.7));
-        assertEquals(expectedHitbox, suitcase.getHitBox(), "Hitbox should match");
+        assertEquals(expectedHitbox, suitcase.getHitBox(), "HitBox should match");
     }
 }

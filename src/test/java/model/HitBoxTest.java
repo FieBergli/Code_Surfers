@@ -69,13 +69,13 @@ public class HitBoxTest {
 
     @Test
     void testNullObject(){
-        assertNotEquals(hitBox, null);
+        assertNotEquals(null, hitBox);
     }
 
     @Test
     void differentClass(){
         String differentClass = "String";
-        assertNotEquals(hitBox, differentClass);
+        assertNotEquals(differentClass, hitBox);
     }
 
     @Test

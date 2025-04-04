@@ -20,8 +20,7 @@ public class CommonLogic implements ICommonLogic{
     /**
      * Checks if a hitBox collides with the coins
      * Coin gets removed when hit
-     * @param hitBox
-     * @return
+     * @return true if hitBox collides with coin
      */
     public boolean collisionWithCoin(HitBox hitBox) {
         for (Coin coin : GameScreen.getCoinList()) {
