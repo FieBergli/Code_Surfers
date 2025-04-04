@@ -46,4 +46,10 @@ public class SuitcaseTest {
 
         assertEquals(beforeMove, afterMove, "Suitcase should not move");
     }
+
+    @Test
+    void testGetHitboxCorrectSizeAndPosition() {
+        HitBox expectedHitbox = new HitBox(position, (int)(80 * 0.85), (int)(130 * 0.7));
+        assertEquals(expectedHitbox, suitcase.getHitBox(), "Hitbox should match");
+    }
 }

@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-class OldLadyTest {
+public class OldLadyTest {
     private OldLady oldLady;
     private CommonLogic mockLogic;
     private Position startPosition;
