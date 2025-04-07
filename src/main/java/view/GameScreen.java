@@ -224,11 +224,10 @@ public class GameScreen implements Screen {
         float halfViewportWidth = camera.viewportWidth / 2;
 
         // Define camera limits based on background size
-        float minCameraX = halfViewportWidth;
         float maxCameraX = WORLD_WIDTH - halfViewportWidth;
 
         // Clamp the camera position within world boundaries
-        camera.position.x = Math.max(minCameraX, Math.min(camera.position.x, maxCameraX));
+        camera.position.x = Math.max(halfViewportWidth, Math.min(camera.position.x, maxCameraX));
     }
 
     @Override
