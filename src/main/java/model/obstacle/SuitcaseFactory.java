@@ -18,12 +18,6 @@ public class SuitcaseFactory implements Factory<Suitcase> {
         this.suitcasePicture = new Texture(Gdx.files.internal("suitcase.png"));
     }
 
-
-    @Override
-    public List<Suitcase> getItemsList() {
-        return suitcaseList;
-    }
-
     @Override
     public List<Suitcase> generateItemsList(int count) {
         List<Suitcase> generateSuitcaseList = new ArrayList<>();
@@ -33,7 +27,7 @@ public class SuitcaseFactory implements Factory<Suitcase> {
 
         for (int i = 0; i < count; i ++) {
             int x = lastX + minDistance + random.nextInt(1000);
-            int y = (int) GameScreen.getGroundHight();
+            int y = (int) GameScreen.getGroundHeight();
             generateSuitcaseList.add(new Suitcase(new Position(x, y)));
             lastX = x;
         }
