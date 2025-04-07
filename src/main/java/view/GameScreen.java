@@ -6,9 +6,12 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
+import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
+import controller.ControllablePlayerModel;
 import controller.GameController;
+import model.GameState;
 import model.Player;
 import model.obstacle.OldLady;
 import model.obstacle.OldLadyFactory;
@@ -18,6 +21,7 @@ import model.powerUps.CoinFactory;
 import org.lwjgl.opengl.GL20;
 import app.MyGame;
 import model.powerUps.Coin;
+import model.GameState;
 
 import java.util.List;
 
@@ -27,7 +31,7 @@ public class GameScreen implements Screen {
     private Player player;
     private GameController controller;
 
-    private Texture background = new Texture(Gdx.files.internal("bybanePink.png"));
+    private Texture gameBackground = new Texture(Gdx.files.internal("bybanePink.png"));
     private Texture sky = new Texture(Gdx.files.internal("sky.png"));
 
 
@@ -42,6 +46,7 @@ public class GameScreen implements Screen {
 
     private MyGame game;
     private Viewport gamePort;
+    private GameState currentGameState = GameState.WELCOME_SCREEN;
 
     private static float SCREENWIDTH = 800;
     private static float SCREENHEIGHT = 600;
@@ -51,6 +56,15 @@ public class GameScreen implements Screen {
     private final int GROUND_HEIGHT = 50;
     private BitmapFont coinFont;
     private GlyphLayout coinLayout;
+
+    private final Texture background;
+    private final Texture playAgainButton;
+    private final Texture startButton;
+
+    private final int buttonX;
+    private final int buttonY;
+    private final int buttonWidth = 250;
+    private final int buttonHeight = 120;
 
     public GameScreen(MyGame game) {
         this.game = game;
@@ -69,6 +83,13 @@ public class GameScreen implements Screen {
         coinFont = new BitmapFont();
         coinFont.getData().setScale(2);
         coinLayout = new GlyphLayout();
+
+        background = new Texture("sky.png");
+        playAgainButton = new Texture("play-again.png");
+        startButton = new Texture("start.png");
+
+        buttonX = (Gdx.graphics.getWidth() - buttonWidth) / 2;
+        buttonY = (Gdx.graphics.getHeight() - buttonHeight) / 3;
     }
 
     @Override
@@ -77,8 +98,70 @@ public class GameScreen implements Screen {
 
     @Override
     public void render(float deltaTime) {
-        Gdx.gl.glClearColor(173.0f/255.0f, 216.0f/255.0f, 231.0f/255.0f, 1.0f);
+        ScreenUtils.clear(0, 0, 0, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+
+        switch (currentGameState) {
+            case WELCOME_SCREEN:
+                renderWelcomeScreen();
+                break;
+
+            case ACTIVE_GAME:
+                renderGameScreen(deltaTime);
+                break;
+
+            case GAME_OVER:
+                renderGameOverScreen();
+                break;
+        }
+
+    }
+
+    private void renderWelcomeScreen() {
+        //camera.position.set(SCREENWIDTH / 2f, GROUNDHEIGHT / 2f, 0);
+        updateCamera();
+
+        gamePort.apply();
+        game.batch.setProjectionMatrix(camera.combined);
+
+        game.batch.begin();
+        game.batch.draw(background, 0, 0, SCREENWIDTH, SCREENHEIGHT);
+        game.batch.draw(startButton, 300, 200, 200, 80);
+        game.batch.end();
+
+        if (Gdx.input.justTouched()) {
+            int touchX = Gdx.input.getX();
+            int touchY = Gdx.graphics.getHeight() - Gdx.input.getY();
+
+            if (touchX >= buttonX && touchX <= buttonX + buttonWidth &&
+                    touchY >= buttonY && touchY <= buttonY + buttonHeight) {
+                currentGameState = GameState.ACTIVE_GAME;
+            }
+        }
+    }
+
+    private void renderGameOverScreen() {
+        updateCamera();
+
+        game.batch.setProjectionMatrix(camera.combined);
+        game.batch.begin();
+        game.batch.draw(background, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        game.batch.draw(playAgainButton, buttonX, buttonY, buttonWidth, buttonHeight);
+        game.batch.end();
+
+        if (Gdx.input.justTouched()) {
+            int touchX = Gdx.input.getX();
+            int touchY = Gdx.graphics.getHeight() - Gdx.input.getY();
+
+            if (touchX >= buttonX && touchX <= buttonX + buttonWidth &&
+                    touchY >= buttonY && touchY <= buttonY + buttonHeight) {
+                currentGameState = GameState.WELCOME_SCREEN;
+            }
+        }
+    }
+
+    private void renderGameScreen(float deltaTime) {
+        //Gdx.gl.glClearColor(173.0f/255.0f, 216.0f/255.0f, 231.0f/255.0f, 1.0f);
 
         controller.update(deltaTime);
 
@@ -102,10 +185,15 @@ public class GameScreen implements Screen {
 
         player.render(game.batch);
         game.batch.end();
+
+//        if (!player.isAlive()) {
+//            currentGameState = GameState.GAME_OVER;
+//        }
     }
 
+
     private void drawRollingBackground(){
-        float backgroundRatio = background.getWidth() / (float) background.getHeight();
+        float backgroundRatio = gameBackground.getWidth() / (float) gameBackground.getHeight();
         float backgroundHeight = gamePort.getWorldHeight() / 2;
         float backgroundWidth = backgroundHeight * backgroundRatio;
 
@@ -118,9 +206,9 @@ public class GameScreen implements Screen {
             //check if end of game
             if ((currentWidth + backgroundWidth)> WORLD_WIDTH){
                 float remainingWidth = WORLD_WIDTH - currentWidth;
-                game.batch.draw(background, currentWidth, 0, remainingWidth, backgroundHeight);
+                game.batch.draw(gameBackground, currentWidth, 0, remainingWidth, backgroundHeight);
             }
-            game.batch.draw(background, currentWidth,0, backgroundWidth, backgroundHeight);
+            game.batch.draw(gameBackground, currentWidth,0, backgroundWidth, backgroundHeight);
         }
     }
 
@@ -170,10 +258,13 @@ public class GameScreen implements Screen {
 
     @Override
     public void dispose() {
-        background.dispose(); // dispose of the background texture so it doesn't take up memory
+        gameBackground.dispose(); // dispose of the background texture so it doesn't take up memory
         sky.dispose();
         player.dispose();
         coinFont.dispose();
+        background.dispose();
+        playAgainButton.dispose();
+        startButton.dispose();
     }
 
     /**
