@@ -61,6 +61,10 @@ public class GameScreen implements Screen {
     private final int buttonWidth = 250;
     private final int buttonHeight = 120;
 
+    /**
+     * GameScreen constructor that initiates a game
+     * @param game the game
+     */
     public GameScreen(MyGame game) {
         camera = new OrthographicCamera();
         camera.setToOrtho(false, SCREEN_WIDTH, SCREEN_HEIGHT);
@@ -112,8 +116,6 @@ public class GameScreen implements Screen {
     }
 
     private void renderWelcomeScreen() {
-        //camera.position.set(SCREENWIDTH / 2f, GROUNDHEIGHT / 2f, 0);
-        //updateCamera();
         camera.position.set(camera.viewportWidth/2f, camera.viewportHeight/2f, 0);
         updateCamera();
 
@@ -156,10 +158,7 @@ public class GameScreen implements Screen {
     }
 
     private void renderGameScreen(float deltaTime) {
-        //Gdx.gl.glClearColor(173.0f/255.0f, 216.0f/255.0f, 231.0f/255.0f, 1.0f);
-
         controller.update(deltaTime);
-
         updateCamera();
 
         gamePort.apply();
@@ -185,7 +184,6 @@ public class GameScreen implements Screen {
 //            currentGameState = GameState.GAME_OVER;
 //        }
     }
-
 
     private void drawRollingBackground(){
         float backgroundRatio = gameBackground.getWidth() / (float) gameBackground.getHeight();
