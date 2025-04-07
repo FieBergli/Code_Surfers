@@ -21,7 +21,7 @@ public class OldLadyFactoryTest {
 
         mockStatic(GameScreen.class);
         when(GameScreen.getScreenWidth()).thenReturn(1920F);
-        when(GameScreen.getGroundHight()).thenReturn(100F);
+        when(GameScreen.getGroundHeight()).thenReturn(100F);
         when(GameScreen.getSuitcaseList()).thenReturn(new ArrayList<>());
         when(GameScreen.getOldLadyList()).thenReturn(new ArrayList<>());
     }

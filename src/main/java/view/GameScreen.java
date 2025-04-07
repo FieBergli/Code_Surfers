@@ -88,7 +88,7 @@ public class GameScreen implements Screen {
         game.batch.setProjectionMatrix(camera.combined);
 
         game.batch.begin();
-        drawRollingBackround();
+        drawRollingBackground();
         player.render(game.batch);
         oldLadyFactory.render(game.batch);
         suitcaseFactory.render(game.batch);
@@ -104,23 +104,23 @@ public class GameScreen implements Screen {
         game.batch.end();
     }
 
-    private void drawRollingBackround(){
-        float backroundRatio = background.getWidth() / (float) background.getHeight();
-        float backroundHeight = gamePort.getWorldHeight() / 2;
-        float backroundWidth = backroundHeight * backroundRatio;
+    private void drawRollingBackground(){
+        float backgroundRatio = background.getWidth() / (float) background.getHeight();
+        float backgroundHeight = gamePort.getWorldHeight() / 2;
+        float backgroundWidth = backgroundHeight * backgroundRatio;
 
-        int numBackrounds = (int) Math.ceil(WORLD_WIDTH/backroundWidth);
+        int numBackgrounds = (int) Math.ceil(WORLD_WIDTH/backgroundWidth);
 
-        for (int i = 0; i < numBackrounds; i ++) {
+        for (int i = 0; i < numBackgrounds; i ++) {
 
-            float currentWidth = i * backroundWidth;
+            float currentWidth = i * backgroundWidth;
             game.batch.draw(sky, currentWidth, WORLD_HEIGHT - sky.getHeight(), sky.getWidth(), sky.getHeight());
             //check if end of game
-            if ((currentWidth + backroundWidth)> WORLD_WIDTH){
+            if ((currentWidth + backgroundWidth)> WORLD_WIDTH){
                 float remainingWidth = WORLD_WIDTH - currentWidth;
-                game.batch.draw(background, currentWidth, 0, remainingWidth, backroundHeight);
+                game.batch.draw(background, currentWidth, 0, remainingWidth, backgroundHeight);
             }
-            game.batch.draw(background, currentWidth,0, backroundWidth, backroundHeight);
+            game.batch.draw(background, currentWidth,0, backgroundWidth, backgroundHeight);
         }
     }
 
@@ -187,14 +187,9 @@ public class GameScreen implements Screen {
     public static float getScreenWidth() {return SCREENWIDTH;}
 
     /**
-     * @return the groundheight
-     */
-    public static float getGroundHight() {return GROUNDHEIGHT; }
-
-    /**
      * @return the total width of the game world.
      */
-    public static float getWolrdWidth() {return WORLD_WIDTH;}
+    public static float getWorldWidth() {return WORLD_WIDTH;}
 
     /**
      * @return the height of the ground in the game world.
@@ -210,7 +205,6 @@ public class GameScreen implements Screen {
      * @return a list of all Suitcase obstacles currently in the game.
      */
     public static List<Suitcase> getSuitcaseList(){return suitcaseList;}
-
 
     /**
      * Sets the list of Suitcase obstacles in the game.

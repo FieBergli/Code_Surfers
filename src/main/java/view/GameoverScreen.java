@@ -9,14 +9,14 @@ import com.badlogic.gdx.utils.ScreenUtils;
 
 public class GameoverScreen implements Screen {
     private final MyGame game;
-    private OrthographicCamera camera;
-    private Texture background;
-    private Texture playAgainButton;
+    private final OrthographicCamera camera;
+    private final Texture background;
+    private final Texture playAgainButton;
 
-    private int buttonX;
-    private int buttonY;
-    private int buttonWidth = 250;
-    private int buttonHeight = 120;
+    private final int buttonX;
+    private final int buttonY;
+    private final int buttonWidth = 250;
+    private final int buttonHeight = 120;
 
     public GameoverScreen(MyGame game) {
         this.game = game;
