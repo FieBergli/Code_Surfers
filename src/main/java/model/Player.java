@@ -83,6 +83,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
     public void update(float delta) {
         elapsedTime += delta;
         gravity();
+        checkPlayerCollisionObsticles();
     }
 
     /**
@@ -204,7 +205,8 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
 
     @Override
     public boolean isInvincible() {
-        return invincibleUntil.compareTo(LocalDateTime.now()) == -1;
+        return invincibleUntil.compareTo(LocalDateTime.now()) ==
+                -1;
     }
 
     @Override
@@ -219,7 +221,12 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
             setGameState(GameState.GAME_OVER);
         }
     }
-    public void checkPlayerCollision(){
+
+    /**
+     * Checks if player collides with an Obsticle of type OldLady and/or ticket condctor.
+     * If collision detected, one life is lost. If all three lives are lost, its GAMEOVER.
+     */
+    public void checkPlayerCollisionObsticles(){
         if (commonLogic.collisionWithOldLadies(hitBox) && isInvincible() ){
             loseLife();
             invincibleUntil = LocalDateTime.now().plusSeconds(1);
