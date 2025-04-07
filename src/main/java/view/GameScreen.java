@@ -32,6 +32,10 @@ public class GameScreen implements Screen {
     private final Texture gameBackground = new Texture(Gdx.files.internal("bybanePink.png"));
     private final Texture sky = new Texture(Gdx.files.internal("sky.png"));
 
+    private final Texture background = new Texture("sky.png");
+    private final Texture playAgainButton = new Texture("play-again.png");
+    private final Texture startButton = new Texture("start.png");
+
     private static List<OldLady> oldLadyList;
     private final OldLadyFactory oldLadyFactory = new OldLadyFactory();
 
@@ -52,9 +56,6 @@ public class GameScreen implements Screen {
     private final BitmapFont coinFont;
     private final GlyphLayout coinLayout;
 
-    private final Texture background;
-    private final Texture playAgainButton;
-    private final Texture startButton;
 
     private final int buttonX;
     private final int buttonY;
@@ -81,10 +82,6 @@ public class GameScreen implements Screen {
         coinFont = new BitmapFont();
         coinFont.getData().setScale(2);
         coinLayout = new GlyphLayout();
-
-        background = new Texture("sky.png");
-        playAgainButton = new Texture("play-again.png");
-        startButton = new Texture("start.png");
 
         buttonX = (Gdx.graphics.getWidth() - buttonWidth) / 2;
         buttonY = (Gdx.graphics.getHeight() - buttonHeight) / 3;
@@ -116,15 +113,9 @@ public class GameScreen implements Screen {
     }
 
     private void renderWelcomeScreen() {
-        camera.position.set(camera.viewportWidth/2f, camera.viewportHeight/2f, 0);
-        updateCamera();
-
-        gamePort.apply();
-        MyGame.batch.setProjectionMatrix(camera.combined);
-
         MyGame.batch.begin();
-        MyGame.batch.draw(background, 0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
-        MyGame.batch.draw(startButton, 300, 200, 200, 80);
+        MyGame.batch.draw(background, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        MyGame.batch.draw(startButton, buttonX, buttonY, buttonWidth, buttonHeight);
         MyGame.batch.end();
 
         if (Gdx.input.justTouched()) {
