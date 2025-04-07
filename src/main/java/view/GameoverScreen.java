@@ -37,11 +37,11 @@ public class GameoverScreen implements Screen {
     public void render(float delta) {
         ScreenUtils.clear(0, 0, 0, 1);
 
-        game.batch.setProjectionMatrix(camera.combined);
-        game.batch.begin();
-        game.batch.draw(background, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        game.batch.draw(playAgainButton, buttonX, buttonY, buttonWidth, buttonHeight);
-        game.batch.end();
+        MyGame.batch.setProjectionMatrix(camera.combined);
+        MyGame.batch.begin();
+        MyGame.batch.draw(background, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        MyGame.batch.draw(playAgainButton, buttonX, buttonY, buttonWidth, buttonHeight);
+        MyGame.batch.end();
 
         if (Gdx.input.justTouched()) {
             int touchX = Gdx.input.getX();
