@@ -1,8 +1,11 @@
 package view;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import controller.GameController;
@@ -46,6 +49,8 @@ public class GameScreen implements Screen {
     public static final int WORLD_WIDTH = 8000; // full game world width
     public final int WORLD_HEIGHT = 800; // keep same height as camera
     private final int GROUND_HEIGHT = 50;
+    private BitmapFont coinFont;
+    private GlyphLayout coinLayout;
 
     public GameScreen(MyGame game) {
         this.game = game;
@@ -61,6 +66,9 @@ public class GameScreen implements Screen {
         oldLadyList = oldLadyFactory.generateItemsList(10);
         coinList = coinFactory.generateItemsList(20);
 
+        coinFont = new BitmapFont();
+        coinFont.getData().setScale(2);
+        coinLayout = new GlyphLayout();
     }
 
     @Override
@@ -73,15 +81,25 @@ public class GameScreen implements Screen {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
         controller.update(deltaTime);
+
         updateCamera();
+
         gamePort.apply();
         game.batch.setProjectionMatrix(camera.combined);
 
         game.batch.begin();
         drawRollingBackround();
-        suitcaseFactory.render(game.batch);
+        player.render(game.batch);
         oldLadyFactory.render(game.batch);
+        suitcaseFactory.render(game.batch);
         coinFactory.render(game.batch);
+
+        float textX = camera.position.x - camera.viewportWidth / 2 + 20;
+        float textY = camera.position.y + camera.viewportHeight / 2 - 20;
+        coinLayout.setText(coinFont, "Coins: " + Coin.getCoinCounter());
+        coinFont.setColor(Color.GOLD);
+        coinFont.draw(game.batch, coinLayout, textX, textY);
+
         player.render(game.batch);
         game.batch.end();
     }
@@ -110,7 +128,6 @@ public class GameScreen implements Screen {
         if (player.getPosition().x() > camera.position.x) {
             camera.position.x = player.getPosition().x();
         }
-
         clampCamera();
         camera.update();
     }
@@ -156,6 +173,7 @@ public class GameScreen implements Screen {
         background.dispose(); // dispose of the background texture so it doesn't take up memory
         sky.dispose();
         player.dispose();
+        coinFont.dispose();
     }
 
     /**
@@ -173,12 +191,36 @@ public class GameScreen implements Screen {
      */
     public static float getGroundHight() {return GROUNDHEIGHT; }
 
+    /**
+     * @return the total width of the game world.
+     */
     public static float getWolrdWidth() {return WORLD_WIDTH;}
+
+    /**
+     * @return the height of the ground in the game world.
+     */
     public static float getGroundHeight() {return GROUNDHEIGHT; }
 
+    /**
+     * @return a list of all OldLady obstacles currently in the game.
+     */
     public static List<OldLady> getOldLadyList() {return oldLadyList;}
 
+    /**
+     * @return a list of all Suitcase obstacles currently in the game.
+     */
     public static List<Suitcase> getSuitcaseList(){return suitcaseList;}
 
+
+    /**
+     * Sets the list of Suitcase obstacles in the game.
+     * @param list the new list of Suitcase objects.
+     */
+    public static void setSuitcaseList(List<Suitcase> list) {suitcaseList = list;}
+
+    /**
+     * @return a list of all Coins currently in the game.
+     */
     public static List<Coin> getCoinList(){return coinList;}
+
 }

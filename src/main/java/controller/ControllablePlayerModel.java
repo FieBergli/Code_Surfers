@@ -16,9 +16,9 @@ public interface ControllablePlayerModel {
     void move(int deltaX);
 
     /**
-     * Get the gamestate of the game
+     * Get the gameState of the game
      * 
-     * @return the gamestate
+     * @return the gameState
      */
 
     GameState getGameState();

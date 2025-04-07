@@ -10,7 +10,7 @@ public interface ICommonLogic {
     /**
      * if the object crashes into one of the suitcases on screen
      *
-     * @param hitBox the hitbox of current object
+     * @param hitBox the hitBox of current object
      * @return true if collides, false else
      */
     boolean collisionWithSuitcases(HitBox hitBox);
@@ -34,7 +34,7 @@ public interface ICommonLogic {
 
     /**
      * Check if object is in the screen
-     * @param hitBox the hitbox of current object
+     * @param hitBox the hitBox of current object
      * @return true, if in screen, else false
      */
     boolean isInScreen(HitBox hitBox);
@@ -42,7 +42,7 @@ public interface ICommonLogic {
 
     /**
      * Check if object in on ground
-     * @param hitBox the objects hitbox
+     * @param hitBox the objects hitBox
      * @return true, if on ground, else false
      */
     boolean isOnGround(HitBox hitBox);

@@ -4,25 +4,21 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import model.Position;
+import model.obstacle.Factory;
 import model.obstacle.Suitcase;
 import view.GameScreen;
+import model.CommonLogic;
+import model.HitBox;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-public class CoinFactory implements model.obstacle.Factory<Coin> {
-
-    private List<Coin> coinList;
+public class CoinFactory implements Factory<Coin> {
     private final Texture coinPicture;
 
     public CoinFactory(){
         this.coinPicture = new Texture(Gdx.files.internal("coin.png"));
-    }
-
-    @Override
-    public List<Coin> getItemsList() {
-        return coinList;
     }
 
     /**
@@ -33,36 +29,35 @@ public class CoinFactory implements model.obstacle.Factory<Coin> {
     @Override
     public List<Coin> generateItemsList(int count) {
         List<Coin> generateCoinList = new ArrayList<>();
-        List<Suitcase> suitcaseList = GameScreen.getSuitcaseList();
+        CommonLogic commonLogic = new CommonLogic();
 
-        int lastX = 800;
-        int minDistance = 300;
+        int lastX = 300;
+        int minDistance = 200;
         Random random = new Random();
 
         for (int i = 0; i < count; i++) {
-            int x;
-            boolean isOverlapping;
-            do {
-                x = lastX + minDistance + random.nextInt(1000);
-                isOverlapping = false;
+            int x = lastX + minDistance + random.nextInt(1000);
+            int y = (int) GameScreen.getGroundHight() + 50;
+            Position position = new Position(x, y);
+            Coin coin = new Coin(position);
+            HitBox coinHitBox = new HitBox(position, (int) coin.getWidth(), (int) coin.getHeight());
 
-                for (Suitcase suitcase : suitcaseList) {
-                    int suitcaseX = suitcase.getPosition().x();
-                    int suitcaseWidth = suitcase.getWidth();
+            boolean isOverlapping = false;
 
-                    if (x >= suitcaseX && x <= suitcaseX + suitcaseWidth) {
-                        isOverlapping = true;
-                        break;
-                    }
+            for (Suitcase suitcase : GameScreen.getSuitcaseList()) {
+                if (commonLogic.collision(coinHitBox, suitcase.getHitBox())) {
+                    isOverlapping = true;
+                    break;
                 }
-            } while (isOverlapping);
-
-            int y = (int) GameScreen.getGroundHight();
-            generateCoinList.add(new Coin(new Position(x, y)));
-            lastX = x;
+            }
+                if (!isOverlapping) {
+                    generateCoinList.add(coin);
+                    lastX = x;
+                }
+                else {
+                    i--;
+                }
         }
-
-        coinList = generateCoinList;
         return generateCoinList;
     }
 

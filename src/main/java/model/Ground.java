@@ -4,8 +4,11 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 public class Ground {
-    private int x, y, width, height;
-    private Texture texture;
+    private final int x;
+    private final int y;
+    private final int width;
+    private final int height;
+    private final Texture texture;
 
 
     public Ground(int x, int y, int width, int height) {

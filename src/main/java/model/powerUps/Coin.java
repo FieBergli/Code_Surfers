@@ -5,21 +5,25 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 import model.HitBox;
 import model.Position;
 import view.GameScreen;
+import model.Position;
 
 public class Coin implements PowerUpsModel {
     private Sprite sprite;
     private Texture coinTexture;
-    public int coinCounter = 0;
+    public static int coinCounter = 0;
     private HitBox hitBox;
+    private float coinWidth;
+    private float coinHeight;
 
     public Coin(Position pos) {
         this.coinTexture = new Texture("coin.png");
         this.sprite = new Sprite(coinTexture);
-        float coinWidth = GameScreen.getScreenWidth()/12;  // Set desired size
-        float coinHeight = GameScreen.getScreenHeight()/12;
+        this.coinWidth = GameScreen.getScreenWidth()/12;  // Set desired size
+        this.coinHeight = GameScreen.getScreenHeight()/12;
         float coinGround = GameScreen.getGroundHight() + 50;
         this.sprite.setSize(coinWidth, coinHeight);
         sprite.setPosition(pos.x(), coinGround);
+        this.hitBox = new HitBox(getPosition(), (int) coinWidth, (int) coinHeight);
     }
 
     @Override
@@ -28,13 +32,13 @@ public class Coin implements PowerUpsModel {
     }
 
     @Override
-    public int getWidth() {
-        return (int) sprite.getWidth();
+    public float getWidth() {
+        return coinWidth;
     }
 
     @Override
-    public int getHeight() {
-        return (int) sprite.getHeight();
+    public float getHeight() {
+        return coinHeight ;
     }
 
     @Override
@@ -59,12 +63,15 @@ public class Coin implements PowerUpsModel {
         return hitBox;
     }
 
+    /**
+     * @return the updated coinCounter
+     */
+    public void collectCoin() {coinCounter++;}
 
-    public void collectCoin() {
-        coinCounter++;
-    }
-
-    public int getCoinCounter() {
+    /**
+     * @return the coinCounter
+     */
+    public static int getCoinCounter() {
         return coinCounter;
     }
 

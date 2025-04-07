@@ -18,12 +18,6 @@ public class SuitcaseFactory implements Factory<Suitcase> {
         this.suitcasePicture = new Texture(Gdx.files.internal("suitcase.png"));
     }
 
-
-    @Override
-    public List<Suitcase> getItemsList() {
-        return suitcaseList;
-    }
-
     @Override
     public List<Suitcase> generateItemsList(int count) {
         List<Suitcase> generateSuitcaseList = new ArrayList<>();

@@ -3,12 +3,12 @@ package model.obstacle;
 import model.HitBox;
 import model.Position;
 
-public class  Suitcase implements Obstacle {
-    private Position position;
-    private HitBox hitBox;
+public class Suitcase implements Obstacle {
+    private final Position position;
+    private final HitBox hitBox;
 
-    private int width = 80;
-    private int height = 130;
+    private final int width = 80;
+    private final int height = 130;
 
     public Suitcase(Position position) {
         this.position = position;

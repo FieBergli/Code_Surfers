@@ -5,18 +5,11 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import java.util.List;
 
 /**
- * Factory of items that appears on the gamescreen.
+ * Factory of items that appears on the gameScreen.
  * T is the item
  * @param <T>
  */
 public interface Factory<T> {
-
-    /**
-     * Gets the list with the items
-     * Used in the GameScreen class
-     * @return a list with the items
-     */
-    List<T> getItemsList();
 
     /**
      * Generates random placed items objects, and adds the items to the itemsList

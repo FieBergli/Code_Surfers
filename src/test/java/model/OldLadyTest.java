@@ -1,23 +1,33 @@
 package model;
 
 import model.obstacle.OldLady;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
 public class OldLadyTest {
+    private OldLady oldLady;
+    private CommonLogic mockLogic;
+    private Position startPosition;
+
+    @BeforeEach
+    void setUp() {
+        mockLogic = mock(CommonLogic.class);
+        startPosition = new Position(100, 200);
+        oldLady = new OldLady(startPosition, 200, 10);
+
+        oldLady.commonLogic = mockLogic;
+    }
 
     @Test
     void startPositionTest() {
-        Position startPosition = new Position(50, 50);
-        OldLady oldLady = new OldLady(startPosition, 100, 1);
-
         assertEquals(oldLady.getPosition(), startPosition);
     }
 
     @Test
     void getWidthTest() {
-        OldLady oldLady = new OldLady(new Position(50, 50), 100, 1);
         assertEquals(150, oldLady.getWidth());
     }
 
@@ -43,28 +53,114 @@ public class OldLadyTest {
         assertEquals(yPosition, oldLady.getPosition().y());
     }
 
-    @Test
-    void moveForwardTest(){
-        OldLady oldLady = new OldLady(new Position(0, 0), 100, 2);
-        oldLady.move();
 
-        assertEquals(2, oldLady.getPosition().x());
+
+    @Test
+    void testMove_NormalMovement() {
+        when(mockLogic.collisionWithSuitcases(any(HitBox.class))).thenReturn(false);
+        when(mockLogic.isInScreen(any(HitBox.class))).thenReturn(true);
+
+        int initialX = oldLady.getPosition().x();
+        oldLady.move();
+        assertEquals(initialX + 10, oldLady.getPosition().x());
     }
 
     @Test
-    void turnAroundTest(){
-        OldLady oldLady = new OldLady(new Position(0, 0), 10, 5);
-        oldLady.move(); // Beveger seg til x = 5
-        oldLady.move(); // Beveger seg til x = 10
+    void testMove_ReverseAtMaxDistance() {
+        when(mockLogic.collisionWithSuitcases(any(HitBox.class))).thenReturn(false);
+        when(mockLogic.isInScreen(any(HitBox.class))).thenReturn(true);
 
-        assertEquals(10, oldLady.getPosition().x());
+        for (int i = 0; i < 20; i++) {
+            oldLady.move();
+        }
 
-        oldLady.move(); // Skal snu, og deretter gå tilbake til x = 5
+        int beforeTurnX = oldLady.getPosition().x();
+        oldLady.move();
+        int afterTurnX = oldLady.getPosition().x();
 
-        assertEquals(5, oldLady.getPosition().x());
+        assertTrue(afterTurnX < beforeTurnX, "OldLady should turn around at max distance");
+    }
 
-        oldLady.move(); // Tilbake til start posisjon x = 0
 
-        assertEquals(0, oldLady.getPosition().x());
+    @Test
+    void testMove_StopsAtScreenEdge() {
+        when(mockLogic.collisionWithSuitcases(any(HitBox.class))).thenReturn(false);
+        when(mockLogic.isInScreen(any(HitBox.class))).thenReturn(false);
+
+        int initialX = oldLady.getPosition().x();
+        oldLady.move();
+        assertEquals(initialX - 10, oldLady.getPosition().x(), "OldLady should turn around at screen edge");
+    }
+
+    @Test
+    void testGetHitBoxNotNull(){
+        assertNotNull(oldLady.getHitBox());
+    }
+
+    @Test
+    void testGetHitBox(){
+        HitBox hitBox = new HitBox(oldLady.getPosition(), (int) (oldLady.getWidth()*0.8), oldLady.getHeight());
+        assertEquals(oldLady.getHitBox(), hitBox);
+    }
+
+    @Test
+    void testMove_CollisionWithSuitcase() {
+        when(mockLogic.collisionWithSuitcases(any(HitBox.class))).thenReturn(true, false);
+
+        int initialX = oldLady.getPosition().x();
+
+        oldLady.move();
+        oldLady.move();
+
+        int newX = oldLady.getPosition().x();
+
+        assertEquals(initialX - 10, newX, "OldLady should reverse direction after colliding with suitcase");
+    }
+
+    @Test
+    void testEqualsOldLady(){
+        OldLady identicOldLady = new OldLady(startPosition, 200, 10);
+        assertEquals(oldLady, identicOldLady);
+    }
+
+    @Test
+    void testNotEqualsOldLady(){
+        OldLady differentOldLady = new OldLady(new Position(10,10), 100, 2);
+        assertNotEquals(oldLady, differentOldLady);
+    }
+
+    @Test
+    void testNullObjectOldLady(){
+        assertNotEquals(oldLady, null);
+    }
+
+    @Test
+    void testDifferentPosition(){
+        OldLady newOldLady = new OldLady(new Position(10,10), 200, 10);
+        assertNotEquals(newOldLady.getPosition(), oldLady.getPosition());
+        assertNotEquals(oldLady, newOldLady);
+    }
+
+    @Test
+    void testDifferentDistance(){
+        OldLady newOldLady = new OldLady(startPosition, 100, 10);
+        assertNotEquals(oldLady, newOldLady);
+    }
+
+    @Test
+    void testDifferentSpeed(){
+        OldLady newOldLady = new OldLady(startPosition, 200, 2);
+        assertNotEquals(oldLady, newOldLady);
+    }
+
+    @Test
+    void testEquals_DifferentClass() {
+        String differentClassObject = "I am not an OldLady";
+        assertNotEquals(oldLady, differentClassObject);
+    }
+
+    @Test
+    void sameOldLadyObject(){
+        assertEquals(oldLady, oldLady);
     }
 }
