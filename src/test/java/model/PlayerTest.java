@@ -91,8 +91,9 @@ public class PlayerTest {
 
     @Test
     void testJump() {
-        assertTrue(player.jump());
-        assertFalse(player.jump());
+        Player.isJumping = false;
+        assertTrue(player.jump(), "Player should jump after calling jump");
+        assertFalse(player.jump(), "Player should not jump when already jumping");
     }
 
     @Test
@@ -122,7 +123,6 @@ public class PlayerTest {
     @Test
     void testMoveOutOfBounds() {
         Position pos = new Position(GameScreen.WORLD_WIDTH + 100, 100);
-        System.out.println(pos);
         assertFalse(player.isLegalMove(pos));
     }
 

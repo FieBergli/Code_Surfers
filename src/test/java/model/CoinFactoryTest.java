@@ -37,7 +37,7 @@ class CoinFactoryTest {
     @Test
     void testGenerateItemsList() {
         // Sett opp mock for GameScreen.getGroundHeight() og andre nødvendige metoder
-        when(GameScreen.getGroundHight()).thenReturn(100F);
+        when(GameScreen.getGroundHeight()).thenReturn(100F);
         when(GameScreen.getCoinList()).thenReturn(new ArrayList<>());
 
         // Generer en liste med mynter
