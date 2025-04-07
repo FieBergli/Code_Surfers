@@ -2,7 +2,6 @@ package app;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import view.GameScreen;
-import view.WelcomeScreen;
 
 public class MyGame extends Game {
 
