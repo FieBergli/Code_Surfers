@@ -9,14 +9,17 @@ import model.Position;
 
 public class Coin implements PowerUpsModel {
     private Sprite sprite;
-    private Texture coinTexture;
+    private static Texture coinTexture;
     public static int coinCounter = 0;
     private HitBox hitBox;
     private float coinWidth;
     private float coinHeight;
 
     public Coin(Position pos) {
-        this.coinTexture = new Texture("coin.png");
+//        this.coinTexture = new Texture("coin.png");
+        if (coinTexture == null) {
+            throw new IllegalStateException("Coin texture is not initialized.");
+        }
         this.sprite = new Sprite(coinTexture);
         this.coinWidth = GameScreen.getScreenWidth()/12;  // Set desired size
         this.coinHeight = GameScreen.getScreenHeight()/12;
@@ -25,6 +28,19 @@ public class Coin implements PowerUpsModel {
         sprite.setPosition(pos.x(), coinGround);
         this.hitBox = new HitBox(getPosition(), (int) coinWidth, (int) coinHeight);
     }
+
+    /**
+     * Sets a shared coin texture used in coinFactory
+     * @param texture
+     */
+    public static void setCoinTexture(Texture texture) {
+        if (coinTexture == null) {
+            coinTexture = texture;
+        } else {
+            throw new IllegalStateException("Coin texture is already initialized.");
+        }
+    }
+
 
     @Override
     public Position getPosition() {
