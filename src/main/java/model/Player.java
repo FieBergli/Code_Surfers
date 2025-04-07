@@ -14,8 +14,8 @@ import java.time.LocalDateTime;
 /**
  * This class holds the players position and has the methods to move() and jump()
  */
-public class Player implements ViewablePlayerModel, ControllablePlayerModel, LifeHandler {
-    private final int speed = 7; // pixels
+public class Player implements ViewablePlayerModel, ControllablePlayerModel {
+    private static final int SPEED = 7; // pixels
 
     private final Sprite playerSprite;
     private final Texture playerTextureLeft;
@@ -29,9 +29,9 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
 
     // variables for jumping:
     private float velocityY = 0;
-    public boolean isJumping = false;
+    public static boolean isJumping = false;
     private final int jumpStrength = (int) GameScreen.getScreenHeight()/40;
-    private static final float gravityForce = 0.5f;
+    private static final float GRAVITY_FORCE = 0.5f;
 
     private final CommonLogic commonLogic = new CommonLogic();
     private HitBox hitBox;
@@ -53,17 +53,17 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
         int playerHeight = (int) playerSprite.getHeight();
 
         // Load walking animations
-        walkAnimationLeft = createAnimation("playerWalk", 4);
-        walkAnimationRight = createAnimation("playerWalkR", 4);
+        walkAnimationLeft = createAnimation("playerWalk");
+        walkAnimationRight = createAnimation("playerWalkR");
 
         position = new Position(startX, startY);
 
         this.hitBox = new HitBox(position, (int)(playerWidth * 0.8), playerHeight);
     }
 
-    private Animation<TextureRegion> createAnimation(String baseFileName, int frameCount) {
-        TextureRegion[] frames = new TextureRegion[frameCount];
-        for (int i = 0; i < frameCount; i++) {
+    private Animation<TextureRegion> createAnimation(String baseFileName) {
+        TextureRegion[] frames = new TextureRegion[4];
+        for (int i = 0; i < 4; i++) {
             frames[i] = new TextureRegion(new Texture(baseFileName + (i + 1) + ".png"));
         }
         // Adjust for desired speed
@@ -113,7 +113,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
 
     private void gravity() {
         if (!commonLogic.isOnGround(hitBox) || velocityY > 0) {
-            velocityY -= gravityForce;
+            velocityY -= GRAVITY_FORCE;
             int newY = (int) (position.y() + velocityY);
 
             Position newPos = new Position(position.x(), newY);
@@ -173,7 +173,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
             deltaX = 0;
         }
 
-        int newX = position.x() + deltaX * speed;
+        int newX = position.x() + deltaX * SPEED;
         Position newPos = new Position(newX, position.y());
         HitBox newHitBox =  hitBox.moveHitBox(newPos);
 
@@ -234,8 +234,6 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
     }
 
 
-    @Override
-    public boolean isOnPlatformGround() { return commonLogic.isOnGround(hitBox);}
 
     @Override
     public boolean isLegalMove(Position pos) {

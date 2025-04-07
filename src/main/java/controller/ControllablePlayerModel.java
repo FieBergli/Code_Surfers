@@ -31,13 +31,6 @@ public interface ControllablePlayerModel {
     GameState setGameState(GameState newState);
 
     /**
-     * Checks if the player is on solid ground and therefor can jump
-     *
-     * @return true if the player is on solid ground
-     */
-    boolean isOnPlatformGround();
-
-    /**
      * Checks if the move is legal
      * in other words the player can move to the position if 
      * there is no obstacle in the way or the position is not out of bounds

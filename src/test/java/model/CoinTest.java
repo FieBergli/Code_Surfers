@@ -9,6 +9,7 @@ import com.badlogic.gdx.backends.headless.HeadlessApplicationConfiguration;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import model.powerUps.Coin;
+import model.powerUps.CoinFactory;
 import org.junit.jupiter.api.*;
 import org.mockito.Mockito;
 import view.GameScreen;
@@ -120,6 +121,22 @@ public class CoinTest {
         assertEquals(initialPosition.y(), coin.getPosition().y(), "Coin's Y position should remain unchanged.");
     }
 
+    @Test
+    void testCollisionWithCoin() {
+        Coin coin = new Coin(new Position(100, (int) GameScreen.getGroundHight() + 50));
+        GameScreen.getCoinList().add(coin);
+
+        HitBox hitBox = new HitBox(new Position(100, (int) GameScreen.getGroundHight() + 50), (int) coin.getWidth(), (int) coin.getHeight());
+
+        int initialCoinCounter = Coin.getCoinCounter();
+
+        CommonLogic commonLogic = new CommonLogic();
+        boolean collided = commonLogic.collisionWithCoin(hitBox);
+
+        assertTrue(collided, "Collision should be detected.");
+        assertFalse(GameScreen.getCoinList().contains(coin), "Coin should be removed from the game.");
+        assertEquals(initialCoinCounter + 1, Coin.getCoinCounter(), "Coin counter should increase after collecting a coin.");
+    }
 
     @Test
     void testGetTextureNotNull() {
@@ -130,5 +147,6 @@ public class CoinTest {
     void testGetHitBoxNotNull() {
         assertNotNull(coin.getHitBox(), "HitBox should not be null.");
     }
+
 
 }

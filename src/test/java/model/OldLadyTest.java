@@ -18,7 +18,7 @@ public class OldLadyTest {
         startPosition = new Position(100, 200);
         oldLady = new OldLady(startPosition, 200, 10);
 
-        oldLady.commonLogic = mockLogic;
+        OldLady.commonLogic = mockLogic;
     }
 
     @Test

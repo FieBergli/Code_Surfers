@@ -10,7 +10,6 @@ import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import controller.GameController;
-import model.GameState;
 import model.Player;
 import model.obstacle.OldLady;
 import model.obstacle.OldLadyFactory;
@@ -20,6 +19,7 @@ import model.powerUps.CoinFactory;
 import org.lwjgl.opengl.GL20;
 import app.MyGame;
 import model.powerUps.Coin;
+import model.GameState;
 
 import java.util.List;
 
@@ -31,6 +31,10 @@ public class GameScreen implements Screen {
 
     private final Texture gameBackground = new Texture(Gdx.files.internal("bybanePink.png"));
     private final Texture sky = new Texture(Gdx.files.internal("sky.png"));
+
+    private final Texture background = new Texture("sky.png");
+    private final Texture playAgainButton = new Texture("play-again.png");
+    private final Texture startButton = new Texture("start.png");
 
     private static List<OldLady> oldLadyList;
     private final OldLadyFactory oldLadyFactory = new OldLadyFactory();
@@ -47,14 +51,11 @@ public class GameScreen implements Screen {
     private static final float SCREEN_WIDTH = 800;
     private static final float SCREEN_HEIGHT = 600;
     private static final int GROUND_HEIGHT = (int) SCREEN_HEIGHT /100;
-    public static final int WORLD_WIDTH = 8000; // full game world width
+    public static final int WORLD_WIDTH = 16000; // full game world width
     public final int WORLD_HEIGHT = 800; // keep same height as camera
     private final BitmapFont coinFont;
     private final GlyphLayout coinLayout;
 
-    private final Texture background;
-    private final Texture playAgainButton;
-    private final Texture startButton;
 
     private final int buttonX;
     private final int buttonY;
@@ -81,10 +82,6 @@ public class GameScreen implements Screen {
         coinFont = new BitmapFont();
         coinFont.getData().setScale(2);
         coinLayout = new GlyphLayout();
-
-        background = new Texture("sky.png");
-        playAgainButton = new Texture("play-again.png");
-        startButton = new Texture("start.png");
 
         buttonX = (Gdx.graphics.getWidth() - buttonWidth) / 2;
         buttonY = (Gdx.graphics.getHeight() - buttonHeight) / 3;
@@ -116,15 +113,9 @@ public class GameScreen implements Screen {
     }
 
     private void renderWelcomeScreen() {
-        camera.position.set(camera.viewportWidth/2f, camera.viewportHeight/2f, 0);
-        updateCamera();
-
-        gamePort.apply();
-        MyGame.batch.setProjectionMatrix(camera.combined);
-
         MyGame.batch.begin();
-        MyGame.batch.draw(background, 0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
-        MyGame.batch.draw(startButton, 300, 200, 200, 80);
+        MyGame.batch.draw(background, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        MyGame.batch.draw(startButton, buttonX, buttonY, buttonWidth, buttonHeight);
         MyGame.batch.end();
 
         if (Gdx.input.justTouched()) {
@@ -224,11 +215,10 @@ public class GameScreen implements Screen {
         float halfViewportWidth = camera.viewportWidth / 2;
 
         // Define camera limits based on background size
-        float minCameraX = halfViewportWidth;
         float maxCameraX = WORLD_WIDTH - halfViewportWidth;
 
         // Clamp the camera position within world boundaries
-        camera.position.x = Math.max(minCameraX, Math.min(camera.position.x, maxCameraX));
+        camera.position.x = Math.max(halfViewportWidth, Math.min(camera.position.x, maxCameraX));
     }
 
     @Override
@@ -300,5 +290,11 @@ public class GameScreen implements Screen {
      * @return a list of all Coins currently in the game.
      */
     public static List<Coin> getCoinList(){return coinList;}
+
+    /**
+     * Sets the list of coins in the game.
+     * @param list the new list of coins
+     */
+    public static void setCoinList(List<Coin> list) {coinList = list;}
 
 }
