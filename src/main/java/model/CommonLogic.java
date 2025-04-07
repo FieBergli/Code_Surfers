@@ -1,6 +1,7 @@
 package model;
 
 import model.obstacle.Suitcase;
+import model.obstacle.TicketInspector;
 import model.powerUps.Coin;
 import view.GameScreen;
 
@@ -11,6 +12,15 @@ public class CommonLogic implements ICommonLogic{
 
         for (Suitcase suitcase : GameScreen.getSuitcaseList()){
             if (collision(suitcase.getHitBox(), hitBox)){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean collisionWithTicketInspector(HitBox hitBox) {
+        for (TicketInspector ticketInspector : GameScreen.getTicketInspectorList()){
+            if (collision(ticketInspector.getHitBox(), hitBox)){
                 return true;
             }
         }

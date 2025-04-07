@@ -225,4 +225,11 @@ public class GameScreen implements Screen {
      */
     public static List<Coin> getCoinList(){return coinList;}
 
+    /**
+     * @return a list of all TicketInspector in the game
+     */
+    public static List<TicketInspector> getTicketInspectorList(){return ticketInspectorList;}
+
+
+
 }

@@ -3,6 +3,8 @@ package model.obstacle;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import model.CommonLogic;
+import model.HitBox;
 import model.Position;
 import view.GameScreen;
 
@@ -16,20 +18,41 @@ public class TicketInspectorFactory implements Factory<TicketInspector> {
     @Override
     public List<TicketInspector> generateItemsList(int count) {
         List<TicketInspector> generateTicketInspector = new ArrayList<>();
+        CommonLogic commonLogic = new CommonLogic();
 
-        int lastX = 800;
-        int minDistance = 300;
+        int lastX = 300;
+        int minDistance = 200;
         Random random = new Random();
 
-        for (int i = 0; i < count; i ++) {
+        for (int i = 0; i < count; i++) {
             int x = lastX + minDistance + random.nextInt(1000);
             int y = (int) GameScreen.getGroundHight();
-            generateTicketInspector.add(new TicketInspector(new Position(x, y)));
-            lastX = x;
+            Position position = new Position(x, y);
+            TicketInspector ticketInspector = new TicketInspector(position);
+            HitBox ticketInspectorHitBox = new HitBox(position, ticketInspector.getWidth(), ticketInspector.getHeight());
+
+            boolean isOverlapping = false;
+
+            for (Suitcase suitcase : GameScreen.getSuitcaseList()) {
+                if (commonLogic.collision(ticketInspectorHitBox, suitcase.getHitBox())) {
+                    isOverlapping = true;
+                    break;
+                }
+                if (commonLogic.collisionWithCoin(ticketInspectorHitBox)){
+                    isOverlapping = true;
+                    break;
+                }
+            }
+            if (!isOverlapping) {
+                generateTicketInspector.add(ticketInspector);
+                lastX = x;
+            }
+            else {
+                i--;
+            }
         }
 
         ticketInspectorList = generateTicketInspector;
-
         return generateTicketInspector;
 
     }
