@@ -14,11 +14,6 @@ public class TicketInspectorFactory implements Factory<TicketInspector> {
     private List<TicketInspector> ticketInspectorList;
 
     @Override
-    public List<TicketInspector> getItemsList() {
-        return ticketInspectorList;
-    }
-
-    @Override
     public List<TicketInspector> generateItemsList(int count) {
         List<TicketInspector> generateTicketInspector = new ArrayList<>();
 
