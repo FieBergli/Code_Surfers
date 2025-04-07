@@ -46,7 +46,7 @@ public class GameScreen implements Screen {
     private static float SCREENWIDTH = 800;
     private static float SCREENHEIGHT = 600;
     private static int GROUNDHEIGHT = (int) SCREENHEIGHT/100;
-    public static final int WORLD_WIDTH = 8000; // full game world width
+    public static final int WORLD_WIDTH = 16000; // full game world width
     public final int WORLD_HEIGHT = 800; // keep same height as camera
     private final int GROUND_HEIGHT = 50;
     private BitmapFont coinFont;

@@ -88,7 +88,7 @@ public class Coin implements PowerUpsModel {
      * @return the coinCounter
      */
     public static int getCoinCounter() {
-        return coinCounter;
+        return (coinCounter*10);
     }
 
 }

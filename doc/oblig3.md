@@ -70,7 +70,6 @@ Til ettertanke har gruppen reflektert over målene vi satt som MVP. Noen av punk
 ## Hva har vi klart og hva kan forbedres
 
 
-
 ## Committer
 
 
