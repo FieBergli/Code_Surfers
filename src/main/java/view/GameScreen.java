@@ -10,7 +10,6 @@ import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import controller.GameController;
-import model.GameState;
 import model.Player;
 import model.obstacle.OldLady;
 import model.obstacle.OldLadyFactory;
@@ -20,6 +19,7 @@ import model.powerUps.CoinFactory;
 import org.lwjgl.opengl.GL20;
 import app.MyGame;
 import model.powerUps.Coin;
+import model.GameState;
 
 import java.util.List;
 
@@ -51,7 +51,7 @@ public class GameScreen implements Screen {
     private static final float SCREEN_WIDTH = 800;
     private static final float SCREEN_HEIGHT = 600;
     private static final int GROUND_HEIGHT = (int) SCREEN_HEIGHT /100;
-    public static final int WORLD_WIDTH = 8000; // full game world width
+    public static final int WORLD_WIDTH = 16000; // full game world width
     public final int WORLD_HEIGHT = 800; // keep same height as camera
     private final BitmapFont coinFont;
     private final GlyphLayout coinLayout;
