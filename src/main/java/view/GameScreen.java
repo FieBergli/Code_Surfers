@@ -119,6 +119,8 @@ public class GameScreen implements Screen {
 
     private void renderWelcomeScreen() {
         //camera.position.set(SCREENWIDTH / 2f, GROUNDHEIGHT / 2f, 0);
+        //updateCamera();
+        camera.position.set(camera.viewportWidth/2f, camera.viewportHeight/2f, 0);
         updateCamera();
 
         gamePort.apply();
@@ -141,9 +143,9 @@ public class GameScreen implements Screen {
     }
 
     private void renderGameOverScreen() {
-        updateCamera();
 
         game.batch.setProjectionMatrix(camera.combined);
+
         game.batch.begin();
         game.batch.draw(background, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         game.batch.draw(playAgainButton, buttonX, buttonY, buttonWidth, buttonHeight);
