@@ -68,6 +68,7 @@ public class PlayerTest {
     void setUp() {
         player = new Player(100, 200);
         GameScreen.setSuitcaseList(new ArrayList<>());
+        GameScreen.setCoinList(new ArrayList<>());
     }
 
     @Test
@@ -96,14 +97,14 @@ public class PlayerTest {
 
     @Test
     void testIsJumping() {
-        assertFalse(player.isJumping, "Player should not jump initially");
+        assertFalse(Player.isJumping, "Player should not jump initially");
         player.jump();
-        assertTrue(player.isJumping, "Player should jump after calling jump()");
+        assertTrue(Player.isJumping, "Player should jump after calling jump()");
     }
 
     @Test
     void testIsNotJumping() {
-        player.isJumping = true;
+        Player.isJumping = true;
         boolean playerJumped = player.jump();
         assertFalse(playerJumped, "Player should not jump after calling jump()");
     }

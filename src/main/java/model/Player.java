@@ -13,7 +13,7 @@ import view.ViewablePlayerModel;
  * This class holds the players position and has the methods to move() and jump()
  */
 public class Player implements ViewablePlayerModel, ControllablePlayerModel {
-    private static final int speed = 7; // pixels
+    private static final int SPEED = 7; // pixels
 
     private final Sprite playerSprite;
     private final Texture playerTextureLeft;
@@ -27,9 +27,9 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
     // variables for jumping:
     private float velocityY = 0;
-    public boolean isJumping = false;
+    public static boolean isJumping = false;
     private final int jumpStrength = (int) GameScreen.getScreenHeight()/40;
-    private static final float gravityForce = 0.5f;
+    private static final float GRAVITY_FORCE = 0.5f;
 
     private final CommonLogic commonLogic = new CommonLogic();
     private HitBox hitBox;
@@ -105,7 +105,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
     private void gravity() {
         if (!commonLogic.isOnGround(hitBox) || velocityY > 0) {
-            velocityY -= gravityForce;
+            velocityY -= GRAVITY_FORCE;
             int newY = (int) (position.y() + velocityY);
 
             Position newPos = new Position(position.x(), newY);
@@ -165,7 +165,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
             deltaX = 0;
         }
 
-        int newX = position.x() + deltaX * speed;
+        int newX = position.x() + deltaX * SPEED;
         Position newPos = new Position(newX, position.y());
         HitBox newHitBox =  hitBox.moveHitBox(newPos);
 

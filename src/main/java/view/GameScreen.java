@@ -291,4 +291,10 @@ public class GameScreen implements Screen {
      */
     public static List<Coin> getCoinList(){return coinList;}
 
+    /**
+     * Sets the list of coins in the game.
+     * @param list the new list of coins
+     */
+    public static void setCoinList(List<Coin> list) {coinList = list;}
+
 }
