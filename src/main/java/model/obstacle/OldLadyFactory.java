@@ -33,7 +33,7 @@ public class OldLadyFactory implements Factory<OldLady> {
             while (!addedOldLady && attempts < 100) {
                 attempts++;
                 int newX = lastX + minDistance + random.nextInt(1500);
-                int y = (int) GameScreen.getGroundHight();
+                int y = (int) GameScreen.getGroundHeight();
                 int distance = random.nextInt(300, 1000);
                 Position position = new Position(newX, y);
                 OldLady oldLady = new OldLady(position, distance, random.nextInt(1, 3));

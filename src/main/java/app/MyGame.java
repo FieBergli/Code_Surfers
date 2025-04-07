@@ -1,7 +1,7 @@
 package app;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import view.WelcomeScreen;
+import view.GameScreen;
 
 public class MyGame extends Game {
 
@@ -10,7 +10,7 @@ public class MyGame extends Game {
     @Override
     public void create() {
         batch = new SpriteBatch();
-        setScreen(new WelcomeScreen(this));
+        setScreen(new GameScreen(this));
 
     }
     @Override

@@ -36,11 +36,6 @@ public interface PowerUpsModel {
     boolean move();
 
     /**
-     * Object can not be used more after method gets called
-     */
-    void dispose();
-
-    /**
      * Gets the HitBox of the coin
      * @return the HitBox of the coin
      */

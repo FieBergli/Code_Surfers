@@ -37,7 +37,7 @@ public class CoinFactory implements Factory<Coin> {
 
         for (int i = 0; i < count; i++) {
             int x = lastX + minDistance + random.nextInt(1000);
-            int y = (int) GameScreen.getGroundHight() + 50;
+            int y = (int) GameScreen.getGroundHeight() + 50;
             Position position = new Position(x, y);
             Coin coin = new Coin(position);
 

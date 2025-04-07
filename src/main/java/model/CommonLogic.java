@@ -54,7 +54,7 @@ public class CommonLogic implements ICommonLogic{
     @Override
     public boolean isInScreen(HitBox hitBox) {
         int screenHeight = (int) GameScreen.getScreenHeight();
-        int screenWidth = (int) GameScreen.getWolrdWidth();
+        int screenWidth = (int) GameScreen.getWorldWidth();
 
         int leftX = hitBox.leftBoundary();
         int topY = hitBox.topBoundary();
@@ -66,7 +66,7 @@ public class CommonLogic implements ICommonLogic{
 
     @Override
     public boolean isOnGround(HitBox hitBox) {
-        int groundHeight = (int) GameScreen.getGroundHight();
+        int groundHeight = (int) GameScreen.getGroundHeight();
         int bottomY = hitBox.bottomBoundary();
 
         return groundHeight == bottomY;

@@ -27,7 +27,7 @@ public class SuitcaseFactory implements Factory<Suitcase> {
 
         for (int i = 0; i < count; i ++) {
             int x = lastX + minDistance + random.nextInt(1000);
-            int y = (int) GameScreen.getGroundHight();
+            int y = (int) GameScreen.getGroundHeight();
             generateSuitcaseList.add(new Suitcase(new Position(x, y)));
             lastX = x;
         }

@@ -62,7 +62,7 @@ public class CommonLogicTest {
     void testInScreen(){
         assertTrue(commonLogic.isInScreen(hitBox));
 
-        HitBox xOver = new HitBox(new Position((int)GameScreen.getWolrdWidth() + 1,0), width,height);
+        HitBox xOver = new HitBox(new Position((int)GameScreen.getWorldWidth() + 1,0), width,height);
         assertFalse(commonLogic.isInScreen(xOver));
 
         HitBox yOver = new HitBox(new Position(0,(int) GameScreen.getScreenHeight() + 1), width,height);

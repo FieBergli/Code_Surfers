@@ -46,17 +46,17 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         int playerHeight = (int) playerSprite.getHeight();
 
         // Load walking animations
-        walkAnimationLeft = createAnimation("playerWalk", 4);
-        walkAnimationRight = createAnimation("playerWalkR", 4);
+        walkAnimationLeft = createAnimation("playerWalk");
+        walkAnimationRight = createAnimation("playerWalkR");
 
         position = new Position(startX, startY);
 
         this.hitBox = new HitBox(position, (int)(playerWidth * 0.8), playerHeight);
     }
 
-    private Animation<TextureRegion> createAnimation(String baseFileName, int frameCount) {
-        TextureRegion[] frames = new TextureRegion[frameCount];
-        for (int i = 0; i < frameCount; i++) {
+    private Animation<TextureRegion> createAnimation(String baseFileName) {
+        TextureRegion[] frames = new TextureRegion[4];
+        for (int i = 0; i < 4; i++) {
             frames[i] = new TextureRegion(new Texture(baseFileName + (i + 1) + ".png"));
         }
         // Adjust for desired speed
@@ -198,8 +198,6 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     @Override
     public int getLives() {return 0;}
 
-    @Override
-    public boolean isOnPlatformGround() { return commonLogic.isOnGround(hitBox);}
 
     @Override
     public boolean isLegalMove(Position pos) {
