@@ -175,8 +175,8 @@ public class GameScreen implements Screen {
         game.batch.begin();
         drawRollingBackground();
         player.render(game.batch);
-        oldLadyFactory.render(game.batch);
         suitcaseFactory.render(game.batch);
+        oldLadyFactory.render(game.batch);
         coinFactory.render(game.batch);
 
         float textX = camera.position.x - camera.viewportWidth / 2 + 20;

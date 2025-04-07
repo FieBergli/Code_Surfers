@@ -24,6 +24,15 @@ public interface ICommonLogic {
     boolean collision(HitBox hitBox1, HitBox hitBox2);
 
     /**
+     * If object crashes into on of the old ladies on screen
+     *
+     * @param hitBox the hitbox of current object
+     * @return true if collides, false else
+     */
+    boolean collisionWithOldLadies(HitBox hitBox);
+
+
+    /**
      * Check if object is in the screen
      * @param hitBox the hitBox of current object
      * @return true, if in screen, else false
