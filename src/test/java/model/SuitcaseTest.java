@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 
-public class SuitcaseTest {
+class SuitcaseTest {
 
     private Suitcase suitcase;
     private Position position;

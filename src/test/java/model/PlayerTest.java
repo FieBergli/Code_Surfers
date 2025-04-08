@@ -16,7 +16,7 @@ import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class PlayerTest {
+class PlayerTest {
 
     private Player player;
 
@@ -26,41 +26,36 @@ public class PlayerTest {
         ApplicationListener listener = new ApplicationListener() {
             @Override
             public void create() {
-                // TODO Auto-generated method stub
             }
 
             @Override
             public void resize(int width, int height) {
-                // TODO Auto-generated method stub
             }
 
             @Override
             public void render() {
-                // TODO Auto-generated method stub
             }
 
             @Override
             public void pause() {
-                // TODO Auto-generated method stub
             }
 
             @Override
             public void resume() {
-                // TODO Auto-generated method stub
             }
 
             @Override
             public void dispose() {
-                // TODO Auto-generated method stub
             }};
+
         new HeadlessApplication(listener, config);
 
         Gdx.gl = Mockito.mock(GL20.class);
         Gdx.gl20 = Gdx.gl;
 
-        GameScreen.camera = new OrthographicCamera();
-        GameScreen.camera.setToOrtho(false, GameScreen.getScreenWidth(), GameScreen.getScreenHeight());
-        GameScreen.camera.position.set(400,GameScreen.getScreenWidth() / 2,0);
+        OrthographicCamera camera = new OrthographicCamera();
+        camera.setToOrtho(false, GameScreen.getScreenWidth(), GameScreen.getScreenHeight());
+        camera.position.set(400,GameScreen.getScreenWidth() / 2,0);
 
     }
 

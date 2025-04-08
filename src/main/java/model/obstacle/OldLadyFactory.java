@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Random;
 
 public class OldLadyFactory implements Factory<OldLady> {
+    private final Random random = new Random();
 
     public OldLadyFactory() {
 
@@ -23,7 +24,6 @@ public class OldLadyFactory implements Factory<OldLady> {
         int lastX = (int) GameScreen.getScreenWidth();
         int minDistance = 700;
         int minDistanceToSuitCase = 300;
-        Random random = new Random();
 
         int attempts = 0;
 

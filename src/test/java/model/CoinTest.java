@@ -8,7 +8,7 @@ import com.badlogic.gdx.backends.headless.HeadlessApplication;
 import com.badlogic.gdx.backends.headless.HeadlessApplicationConfiguration;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import model.powerUps.Coin;
+import model.power_ups.Coin;
 import org.junit.jupiter.api.*;
 import org.mockito.Mockito;
 import view.GameScreen;
@@ -18,7 +18,7 @@ import java.util.ArrayList;
 /**
  * Test class for implementation of coins og coin counter
  */
-public class CoinTest {
+class CoinTest {
 
     private Coin coin;
 
@@ -60,9 +60,9 @@ public class CoinTest {
         Gdx.gl = Mockito.mock(GL20.class);
         Gdx.gl20 = Gdx.gl;
 
-        GameScreen.camera = new OrthographicCamera();
-        GameScreen.camera.setToOrtho(false, GameScreen.getScreenWidth(), GameScreen.getScreenHeight());
-        GameScreen.camera.position.set(400,GameScreen.getScreenWidth() / 2,0);
+        OrthographicCamera camera = new OrthographicCamera();
+        camera.setToOrtho(false, GameScreen.getScreenWidth(), GameScreen.getScreenHeight());
+        camera.position.set(400,GameScreen.getScreenWidth() / 2,0);
     }
 
     @BeforeEach
