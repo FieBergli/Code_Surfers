@@ -1,4 +1,4 @@
-package model.power_ups;
+package model.powerUps;
 
 import model.HitBox;
 import model.Position;

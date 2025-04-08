@@ -3,7 +3,7 @@ package model;
 import model.obstacle.OldLady;
 import model.obstacle.Suitcase;
 import model.obstacle.TicketInspector;
-import model.power_ups.Coin;
+import model.powerUps.Coin;
 import view.GameScreen;
 
 public class CommonLogic implements ICommonLogic{
