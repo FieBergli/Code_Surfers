@@ -26,8 +26,8 @@ import java.util.List;
 
 public class GameScreen implements Screen {
     public static OrthographicCamera camera; // used to make 2D 'camera' controls what is shown on screen
-    private final Player player;
-    private final GameController controller;
+    private Player player;
+    private GameController controller;
 
     private final Texture gameBackground = new Texture(Gdx.files.internal("bybanePink.png"));
     private final Texture sky = new Texture(Gdx.files.internal("sky.png"));
@@ -90,6 +90,21 @@ public class GameScreen implements Screen {
     @Override
     public void show() {
     }
+    private void startNewGame() {
+        this.player.dispose(); // clean up textures
+
+        // Re-create game objects fresh
+        this.player = new Player(1, GROUND_HEIGHT);
+        this.controller = new GameController(player);
+
+        suitcaseList = suitcaseFactory.generateItemsList(10);
+        oldLadyList = oldLadyFactory.generateItemsList(10);
+        coinList = coinFactory.generateItemsList(20);
+
+        // Reset any static counters if needed
+        Coin.resetCoinCounter();
+    }
+
 
     @Override
     public void render(float deltaTime) {
@@ -124,6 +139,7 @@ public class GameScreen implements Screen {
 
             if (touchX >= buttonX && touchX <= buttonX + buttonWidth &&
                     touchY >= buttonY && touchY <= buttonY + buttonHeight) {
+                startNewGame();
                 currentGameState = GameState.ACTIVE_GAME;
             }
         }

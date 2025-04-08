@@ -38,8 +38,8 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     private Position position;
 
     private int playerHeight, playerWidth;
-    private int lives = 3;
-    private boolean isAlive = true;
+    private int lives;
+    private boolean isAlive;
     private LocalDateTime invincibleUntil = LocalDateTime.now();
 
     public Player(int startX, int startY) {
@@ -59,6 +59,9 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         position = new Position(startX, startY);
 
         this.hitBox = new HitBox(position, (int)(playerWidth * 0.8), playerHeight);
+
+        this.lives = 3;
+        this.isAlive = true;
     }
 
     private Animation<TextureRegion> createAnimation(String baseFileName) {
