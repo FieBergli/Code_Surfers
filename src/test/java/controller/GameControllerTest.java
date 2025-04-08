@@ -63,7 +63,7 @@ public class GameControllerTest {
     }
 
     @Test
-    public void testUpdate_CallsPlayerUpdate() {
+    public void testUpdate() {
         float deltaTime = 0.1f;
 
         controller.update(deltaTime);
