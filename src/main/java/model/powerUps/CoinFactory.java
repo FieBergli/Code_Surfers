@@ -1,4 +1,4 @@
-package model.power_ups;
+package model.powerUps;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;

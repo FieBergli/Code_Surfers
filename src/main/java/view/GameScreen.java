@@ -11,18 +11,16 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import controller.GameController;
 import model.Player;
-import model.Position;
 import model.obstacle.OldLady;
 import model.obstacle.OldLadyFactory;
 import model.obstacle.Suitcase;
 import model.obstacle.SuitcaseFactory;
 import model.powerUps.CoinFactory;
 import model.powerUps.JumpingShoes;
-import model.power_ups.CoinFactory;
 import model.obstacle.*;
 import org.lwjgl.opengl.GL20;
 import app.MyGame;
-import model.power_ups.Coin;
+import model.powerUps.Coin;
 import model.GameState;
 
 import java.util.List;
@@ -107,7 +105,7 @@ public class GameScreen implements Screen {
         this.player.dispose(); // clean up textures
 
         // Re-create game objects fresh
-        this.player = new Player(1, GROUND_HEIGHT);
+        this.player = new Player(1, groundHeight);
         this.controller = new GameController(player);
 
         suitcaseList = suitcaseFactory.generateItemsList(10);
