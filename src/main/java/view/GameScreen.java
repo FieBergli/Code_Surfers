@@ -104,10 +104,11 @@ public class GameScreen implements Screen {
         oldLadyList = oldLadyFactory.generateItemsList(10);
         coinList = coinFactory.generateItemsList(20);
 
+        jumpingShoes = new JumpingShoes(800, player);
+
         // Reset any static counters if needed
         Coin.resetCoinCounter();
     }
-
 
     @Override
     public void render(float deltaTime) {
@@ -165,6 +166,7 @@ public class GameScreen implements Screen {
 
             if (touchX >= buttonX && touchX <= buttonX + buttonWidth &&
                     touchY >= buttonY && touchY <= buttonY + buttonHeight) {
+                startNewGame();
                 currentGameState = GameState.WELCOME_SCREEN;
             }
         }
