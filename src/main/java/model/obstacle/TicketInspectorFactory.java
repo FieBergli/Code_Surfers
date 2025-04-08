@@ -13,7 +13,6 @@ import java.util.List;
 import java.util.Random;
 
 public class TicketInspectorFactory implements Factory<TicketInspector> {
-    private List<TicketInspector> ticketInspectorList;
 
     @Override
     public List<TicketInspector> generateItemsList(int count) {
@@ -21,7 +20,7 @@ public class TicketInspectorFactory implements Factory<TicketInspector> {
         CommonLogic commonLogic = new CommonLogic();
 
         int lastX = 300;
-        int minDistance = 200;
+        int minDistance = 700;
         Random random = new Random();
 
         for (int i = 0; i < count; i++) {
@@ -31,19 +30,24 @@ public class TicketInspectorFactory implements Factory<TicketInspector> {
             TicketInspector ticketInspector = new TicketInspector(position);
             HitBox ticketInspectorHitBox = new HitBox(position, ticketInspector.getWidth(), ticketInspector.getHeight());
 
-            boolean isOverlapping = false;
+            boolean validPosition = true;
 
             for (Suitcase suitcase : GameScreen.getSuitcaseList()) {
                 if (commonLogic.collision(ticketInspectorHitBox, suitcase.getHitBox())) {
-                    isOverlapping = true;
-                    break;
-                }
-                if (commonLogic.collisionWithCoin(ticketInspectorHitBox)){
-                    isOverlapping = true;
+                    validPosition = false;
                     break;
                 }
             }
-            if (!isOverlapping) {
+
+            if (commonLogic.collisionWithCoin(ticketInspectorHitBox)){
+                validPosition = false;
+            }
+
+//            if (!commonLogic.isInScreen(ticketInspectorHitBox)) {
+//                validPosition = false;
+//            }
+
+            if (validPosition) {
                 generateTicketInspector.add(ticketInspector);
                 lastX = x;
             }
@@ -51,8 +55,6 @@ public class TicketInspectorFactory implements Factory<TicketInspector> {
                 i--;
             }
         }
-
-        ticketInspectorList = generateTicketInspector;
         return generateTicketInspector;
 
     }
@@ -60,7 +62,7 @@ public class TicketInspectorFactory implements Factory<TicketInspector> {
     @Override
     public void render(SpriteBatch batch) {
         Texture ticketInspectorPicture = new Texture(Gdx.files.internal("obligator.png"));
-        for (TicketInspector ticketInspector : ticketInspectorList) {
+        for (TicketInspector ticketInspector : GameScreen.getTicketInspectorList()) {
             batch.draw(ticketInspectorPicture, ticketInspector.getPosition().x(), ticketInspector.getPosition().y(), ticketInspector.getWidth(), ticketInspector.getHeight());
             ticketInspector.move();
         }

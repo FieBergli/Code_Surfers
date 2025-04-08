@@ -63,9 +63,9 @@ public class GameScreen implements Screen {
         this.controller = new GameController(player);
 
         suitcaseList = suitcaseFactory.generateItemsList(10);
-        oldLadyList = oldLadyFactory.generateItemsList(10);
         coinList = coinFactory.generateItemsList(20);
         ticketInspectorList = ticketInspectorFactory.generateItemsList(10);
+        oldLadyList = oldLadyFactory.generateItemsList(10);
 
         coinFont = new BitmapFont();
         coinFont.getData().setScale(2);

@@ -9,7 +9,6 @@ public class CommonLogic implements ICommonLogic{
 
     @Override
     public boolean collisionWithSuitcases(HitBox hitBox) {
-
         for (Suitcase suitcase : GameScreen.getSuitcaseList()){
             if (collision(suitcase.getHitBox(), hitBox)){
                 return true;

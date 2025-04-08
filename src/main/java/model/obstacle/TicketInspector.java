@@ -14,7 +14,7 @@ public class TicketInspector implements Obstacle{
 
     public TicketInspector(Position position) {
         this.position = position;
-        this.hitBox = new HitBox(position, width, height);
+        this.hitBox = new HitBox(position, (int) (width * 0.8), height);
     }
 
     @Override

@@ -3,6 +3,8 @@ package model.obstacle;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import model.CommonLogic;
+import model.HitBox;
 import model.Position;
 import view.GameScreen;
 
@@ -11,10 +13,7 @@ import java.util.List;
 import java.util.Random;
 
 public class OldLadyFactory implements Factory<OldLady> {
-
-    public OldLadyFactory() {
-
-    }
+    private CommonLogic commonLogic = new CommonLogic();
 
     @Override
     public List<OldLady> generateItemsList(int count) {
@@ -34,21 +33,37 @@ public class OldLadyFactory implements Factory<OldLady> {
                 attempts++;
                 int newX = lastX + minDistance + random.nextInt(1500);
                 int y = (int) GameScreen.getGroundHight();
-                int distance = random.nextInt(300, 1000);
+                int distance = random.nextInt(500, 1500);
                 Position position = new Position(newX, y);
                 OldLady oldLady = new OldLady(position, distance, random.nextInt(1, 3));
 
                 boolean validPosition = true;
+                HitBox oldLadyHitBox = oldLady.getHitBox();
 
+// Sjekk kollisjon og avstand til koffertene
                 for (Suitcase suitcase : GameScreen.getSuitcaseList()) {
                     int distanceToSuitcase = Math.abs(newX - suitcase.getPosition().x());
-                    int oldLadyLeftMostPoint = newX - distance;
 
-                    if (distanceToSuitcase < minDistanceToSuitCase && oldLadyLeftMostPoint < suitcase.getPosition().x()) {
+                    if (distanceToSuitcase < minDistanceToSuitCase ||
+                            commonLogic.collision(oldLadyHitBox, suitcase.getHitBox())) {
                         validPosition = false;
                         break;
                     }
                 }
+                List<TicketInspector> ticketInspectorList = GameScreen.getTicketInspectorList();
+
+                if (ticketInspectorList != null && validPosition) {
+                    for (TicketInspector inspector : ticketInspectorList) {
+                        int distanceToInspector = Math.abs(newX - inspector.getPosition().x());
+
+                        if (distanceToInspector < minDistanceToSuitCase ||
+                                commonLogic.collision(oldLadyHitBox, inspector.getHitBox())) {
+                            validPosition = false;
+                            break;
+                        }
+                    }
+                }
+
 
                 if (validPosition) {
                     generateOldLadyList.add(oldLady);
