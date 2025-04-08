@@ -40,6 +40,13 @@ public class Coin implements PowerUpsModel {
         }
     }
 
+    /**
+     * resets coin counter for a new game
+     */
+    public static void resetCoinCounter() {
+        coinCounter = 0;
+    }
+
 
     @Override
     public Position getPosition() {

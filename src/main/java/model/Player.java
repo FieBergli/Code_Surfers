@@ -9,6 +9,8 @@ import controller.ControllablePlayerModel;
 import view.GameScreen;
 import view.ViewablePlayerModel;
 
+import java.time.LocalDateTime;
+
 /**
  * This class holds the players position and has the methods to move() and jump()
  */
@@ -35,6 +37,11 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     private HitBox hitBox;
     private Position position;
 
+    private int playerHeight, playerWidth;
+    private int lives;
+    private boolean isAlive;
+    private LocalDateTime invincibleUntil = LocalDateTime.now();
+
     public Player(int startX, int startY) {
         this.playerTextureLeft = new Texture("touristLeft.png");
         this.playerTextureRight = new Texture("touristRight.png");
@@ -52,6 +59,9 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         position = new Position(startX, startY);
 
         this.hitBox = new HitBox(position, (int)(playerWidth * 0.8), playerHeight);
+
+        this.lives = 3;
+        this.isAlive = true;
     }
 
     private Animation<TextureRegion> createAnimation(String baseFileName) {
@@ -76,6 +86,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     public void update(float delta) {
         elapsedTime += delta;
         gravity();
+        checkPlayerCollisionObsticles();
     }
 
     /**
@@ -193,10 +204,37 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     }
 
     @Override
-    public boolean isAlive() {return false;}
+    public boolean isAlive() {return isAlive;}
+
+
+    public boolean isInvincible() {
+        return invincibleUntil.compareTo(LocalDateTime.now()) == -1;
+    }
 
     @Override
-    public int getLives() {return 0;}
+    public int getLives() {return lives;}
+
+
+    public void loseLife() {
+        lives --;
+        System.out.println("one life lost");
+        if (lives <= 0){
+            isAlive = false;
+            setGameState(GameState.GAME_OVER);
+        }
+    }
+
+    /**
+     * Checks if player collides with an Obsticle of type OldLady and/or ticket condctor.
+     * If collision detected, one life is lost. If all three lives are lost, its GAMEOVER.
+     */
+    public void checkPlayerCollisionObsticles(){
+        if (commonLogic.collisionWithOldLadies(hitBox) && isInvincible() ){
+            loseLife();
+            invincibleUntil = LocalDateTime.now().plusSeconds(1);
+        }
+    }
+
 
 
     @Override
