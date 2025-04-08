@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 
-public class HitBoxTest {
+class HitBoxTest {
     private HitBox hitBox;
     private Position position;
     private int width;

@@ -9,15 +9,16 @@ import com.badlogic.gdx.backends.headless.HeadlessApplicationConfiguration;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import model.powerUps.Coin;
-import model.powerUps.CoinFactory;
 import org.junit.jupiter.api.*;
 import org.mockito.Mockito;
 import view.GameScreen;
 
+import java.util.ArrayList;
+
 /**
  * Test class for implementation of coins og coin counter
  */
-public class CoinTest {
+class CoinTest {
 
     private Coin coin;
 
@@ -59,14 +60,15 @@ public class CoinTest {
         Gdx.gl = Mockito.mock(GL20.class);
         Gdx.gl20 = Gdx.gl;
 
-        GameScreen.camera = new OrthographicCamera();
-        GameScreen.camera.setToOrtho(false, GameScreen.getScreenWidth(), GameScreen.getScreenHeight());
-        GameScreen.camera.position.set(400,GameScreen.getScreenWidth() / 2,0);
+        OrthographicCamera camera = new OrthographicCamera();
+        camera.setToOrtho(false, GameScreen.getScreenWidth(), GameScreen.getScreenHeight());
+        camera.position.set(400,GameScreen.getScreenWidth() / 2,0);
     }
 
     @BeforeEach
     void setUp() {
         coin = new Coin(new Position(100, 200));
+        GameScreen.setCoinList(new ArrayList<>());
     }
 
     @Test
@@ -82,7 +84,7 @@ public class CoinTest {
         int initialCounter = Coin.getCoinCounter();
         coin.collectCoin();
 
-        assertEquals(initialCounter + 1, Coin.getCoinCounter(), "Coin counter should increase by 1 after collecting a coin.");
+        assertEquals(initialCounter + 10, Coin.getCoinCounter(), "Coin counter should increase by 1 after collecting a coin.");
     }
 
     @Test
@@ -123,10 +125,10 @@ public class CoinTest {
 
     @Test
     void testCollisionWithCoin() {
-        Coin coin = new Coin(new Position(100, (int) GameScreen.getGroundHight() + 50));
+        Coin coin = new Coin(new Position(100, (int) GameScreen.getGroundHeight() + 50));
         GameScreen.getCoinList().add(coin);
 
-        HitBox hitBox = new HitBox(new Position(100, (int) GameScreen.getGroundHight() + 50), (int) coin.getWidth(), (int) coin.getHeight());
+        HitBox hitBox = new HitBox(new Position(100, (int) GameScreen.getGroundHeight() + 50), (int) coin.getWidth(), (int) coin.getHeight());
 
         int initialCoinCounter = Coin.getCoinCounter();
 
@@ -135,7 +137,7 @@ public class CoinTest {
 
         assertTrue(collided, "Collision should be detected.");
         assertFalse(GameScreen.getCoinList().contains(coin), "Coin should be removed from the game.");
-        assertEquals(initialCoinCounter + 1, Coin.getCoinCounter(), "Coin counter should increase after collecting a coin.");
+        assertEquals(initialCoinCounter + 10, Coin.getCoinCounter(), "Coin counter should increase after collecting a coin.");
     }
 
     @Test

@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.Random;
 
 public class CoinFactory implements Factory<Coin> {
+    private final Random random = new Random();
 
     public CoinFactory(){
         Texture coinTexture = new Texture(Gdx.files.internal("coin.png"));
@@ -33,7 +34,6 @@ public class CoinFactory implements Factory<Coin> {
 
         int lastX = 300;
         int minDistance = 200;
-        Random random = new Random();
 
         for (int i = 0; i < count; i++) {
             int x = lastX + minDistance + random.nextInt(1000);

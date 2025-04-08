@@ -1,6 +1,6 @@
 package model;
 
-public class SuitcaseFactoryTest {
+class SuitcaseFactoryTest {
 
     private SuitcaseFactoryTest suitcaseFactory;
 

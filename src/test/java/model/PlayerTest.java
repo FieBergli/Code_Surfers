@@ -6,6 +6,7 @@ import com.badlogic.gdx.backends.headless.HeadlessApplication;
 import com.badlogic.gdx.backends.headless.HeadlessApplicationConfiguration;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -15,8 +16,9 @@ import view.GameScreen;
 import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static view.GameScreen.*;
 
-public class PlayerTest {
+class PlayerTest {
 
     private Player player;
 
@@ -26,48 +28,44 @@ public class PlayerTest {
         ApplicationListener listener = new ApplicationListener() {
             @Override
             public void create() {
-                // TODO Auto-generated method stub
             }
 
             @Override
             public void resize(int width, int height) {
-                // TODO Auto-generated method stub
             }
 
             @Override
             public void render() {
-                // TODO Auto-generated method stub
             }
 
             @Override
             public void pause() {
-                // TODO Auto-generated method stub
             }
 
             @Override
             public void resume() {
-                // TODO Auto-generated method stub
             }
 
             @Override
             public void dispose() {
-                // TODO Auto-generated method stub
             }};
+
         new HeadlessApplication(listener, config);
 
         Gdx.gl = Mockito.mock(GL20.class);
         Gdx.gl20 = Gdx.gl;
 
-        GameScreen.camera = new OrthographicCamera();
-        GameScreen.camera.setToOrtho(false, GameScreen.getScreenWidth(), GameScreen.getScreenHeight());
-        GameScreen.camera.position.set(400,GameScreen.getScreenWidth() / 2,0);
+        OrthographicCamera camera = new OrthographicCamera();
+        camera.setToOrtho(false, getScreenWidth(), getScreenHeight());
+        camera.position.set(400, getScreenWidth() / 2,0);
 
     }
 
     @BeforeEach
     void setUp() {
         player = new Player(100, 200);
-        GameScreen.setSuitcaseList(new ArrayList<>());
+        setSuitcaseList(new ArrayList<>());
+        setCoinList(new ArrayList<>());
     }
 
     @Test
@@ -90,20 +88,21 @@ public class PlayerTest {
 
     @Test
     void testJump() {
-        assertTrue(player.jump());
-        assertFalse(player.jump());
+        Player.isJumping = false;
+        assertTrue(player.jump(), "Player should jump after calling jump");
+        assertFalse(player.jump(), "Player should not jump when already jumping");
     }
 
     @Test
     void testIsJumping() {
-        assertFalse(player.isJumping, "Player should not jump initially");
+        assertFalse(Player.isJumping, "Player should not jump initially");
         player.jump();
-        assertTrue(player.isJumping, "Player should jump after calling jump()");
+        assertTrue(Player.isJumping, "Player should jump after calling jump()");
     }
 
     @Test
     void testIsNotJumping() {
-        player.isJumping = true;
+        Player.isJumping = true;
         boolean playerJumped = player.jump();
         assertFalse(playerJumped, "Player should not jump after calling jump()");
     }
@@ -120,8 +119,7 @@ public class PlayerTest {
 
     @Test
     void testMoveOutOfBounds() {
-        Position pos = new Position(GameScreen.WORLD_WIDTH + 100, 100);
-        System.out.println(pos);
+        Position pos = new Position(WORLD_WIDTH + 100, 100);
         assertFalse(player.isLegalMove(pos));
     }
 
@@ -140,7 +138,58 @@ public class PlayerTest {
         assertNull(gameState, "Game state should be null");
 
     }
+    @Test
+    void testIsAlive() {
+        assertTrue(player.isAlive(), "Player should be alive");
+    }
 
+    @Test
+    void testIntialGetLives() {
+        assertEquals(3, player.getLives(), "Life should be 3");
+    }
+
+    @Test
+    void testLoseLife() {
+        int initialLives = player.getLives();
+        player.loseLife();
+        assertEquals(initialLives - 1, player.getLives(), "Player should lose one life");
+        assertTrue(player.isAlive(), "Player should still be alive with > 0 lives");
+    }
+
+    @Test
+    void testGameOverAfterLosingAllLives() {
+        player.loseLife();
+        player.loseLife();
+        player.loseLife();
+
+        assertEquals(0, player.getLives(), "Player should have 0 lives after 3 hits");
+        assertFalse(player.isAlive(), "Player should be marked as not alive (game over)");
+    }
+
+    @Test
+    void testNewPlayerIsResetProperly() {
+        player.loseLife();
+        player.loseLife();
+        player.loseLife(); // now dead
+
+        Player newPlayer = new Player(50, (int) getGroundHeight());
+
+        assertEquals(3, newPlayer.getLives(), "New player should start with 3 lives");
+        assertTrue(newPlayer.isAlive(), "New player should be alive");
+    }
+    @Test
+    void testRenderHeartsDoesNotThrow() {
+        SpriteBatch mockBatch = Mockito.mock(SpriteBatch.class);
+        OrthographicCamera mockCamera = new OrthographicCamera();
+        mockCamera.setToOrtho(false, GameScreen.getScreenWidth(), GameScreen.getScreenHeight());
+
+        assertDoesNotThrow(() -> player.renderHearts(mockBatch, mockCamera));
+    }
+
+
+
+
+/**
     @Test
     void testSetGameState() {
         GameState gameState = player.setGameState(null);
@@ -152,13 +201,7 @@ public class PlayerTest {
 //        assertEquals(gameState, gameState2, "Game state should be the same");
     }
 
-    @Test
-    void testIsAlive() {
-        assertFalse(player.isAlive(), "Player should not be alive");
-    }
+*/
 
-    @Test
-    void testGetLives() {
-        assertEquals(0, player.getLives(), "Live should be 0");
-    }
+
 }

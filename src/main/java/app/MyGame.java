@@ -13,16 +13,5 @@ public class MyGame extends Game {
         setScreen(new GameScreen(this));
 
     }
-    @Override
-    public void render(){
-        super.render();
-    }
-
-
-    @Override
-    public void dispose(){
-        batch.dispose();
-
-    }
 }
 

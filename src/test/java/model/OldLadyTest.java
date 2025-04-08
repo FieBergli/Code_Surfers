@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-public class OldLadyTest {
+class OldLadyTest {
     private OldLady oldLady;
     private CommonLogic mockLogic;
     private Position startPosition;
@@ -18,7 +18,7 @@ public class OldLadyTest {
         startPosition = new Position(100, 200);
         oldLady = new OldLady(startPosition, 200, 10);
 
-        oldLady.commonLogic = mockLogic;
+        OldLady.commonLogic = mockLogic;
     }
 
     @Test
@@ -33,7 +33,6 @@ public class OldLadyTest {
 
     @Test
     void getHeightTest(){
-        OldLady oldLady = new OldLady(new Position(50, 50), 100, 1);
         assertEquals(150, oldLady.getHeight());
     }
 
@@ -52,8 +51,6 @@ public class OldLadyTest {
 
         assertEquals(yPosition, oldLady.getPosition().y());
     }
-
-
 
     @Test
     void testMove_NormalMovement() {
@@ -115,6 +112,20 @@ public class OldLadyTest {
         int newX = oldLady.getPosition().x();
 
         assertEquals(initialX - 10, newX, "OldLady should reverse direction after colliding with suitcase");
+    }
+
+    @Test
+    void testMove_CollisionWithTicketInstructor() {
+        when(mockLogic.collisionWithTicketInspector(any(HitBox.class))).thenReturn(true, false);
+
+        int initialX = oldLady.getPosition().x();
+
+        oldLady.move();
+        oldLady.move();
+
+        int newX = oldLady.getPosition().x();
+
+        assertEquals(initialX - 10, newX);
     }
 
     @Test
