@@ -1,5 +1,6 @@
 package model;
 
+import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.Sprite;
@@ -23,6 +24,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
     private final Animation<TextureRegion> walkAnimationLeft;
     private final Animation<TextureRegion> walkAnimationRight;
+    private final Texture heart;
     private float elapsedTime = 0;
 
     private int lastDirection = 1;// 1 for right, -1 for left
@@ -30,16 +32,17 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     // variables for jumping:
     private float velocityY = 0;
     public static boolean isJumping = false;
-    private final int jumpStrength = (int) GameScreen.getScreenHeight()/40;
+    private int jumpStrength = resetJumpStrength();
     private static final float GRAVITY_FORCE = 0.5f;
 
     private final CommonLogic commonLogic = new CommonLogic();
     private HitBox hitBox;
     private Position position;
 
-    private int playerHeight, playerWidth;
     private int lives;
     private boolean isAlive;
+    private final float heartSize = 40f;
+    private final float padding = 10f;
     private LocalDateTime invincibleUntil = LocalDateTime.now();
 
     public Player(int startX, int startY) {
@@ -62,6 +65,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
         this.lives = 3;
         this.isAlive = true;
+        this.heart = new Texture("hjerte.png");
     }
 
     private Animation<TextureRegion> createAnimation(String baseFileName) {
@@ -87,6 +91,16 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         elapsedTime += delta;
         gravity();
         checkPlayerCollisionObsticles();
+    }
+
+    public void renderHearts(SpriteBatch batch, OrthographicCamera camera){
+        int playerLives = getLives();
+
+        for (int i = 0; i<playerLives; i++){
+            float x = camera.position.x + camera.viewportWidth / 2 - (heartSize + padding) * (i + 1);
+            float y = camera.position.y + camera.viewportHeight / 2 - heartSize - padding;
+            batch.draw(heart, x, y, heartSize, heartSize);
+        }
     }
 
     /**
@@ -214,7 +228,6 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     @Override
     public int getLives() {return lives;}
 
-
     public void loseLife() {
         lives --;
         System.out.println("one life lost");
@@ -235,6 +248,11 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         }
     }
 
+    /**
+     * gets the hitbox of the player
+     * @return HitBox of the player
+     */
+    public HitBox getHitBox() {return hitBox;}
 
 
     @Override
@@ -248,5 +266,20 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     @Override
     public String toString() {
         return "HitBox [pos=" + getPosition() + ", hitBox=" + hitBox + " leftBoundary=" + hitBox.leftBoundary() + " rightBoundary=" + hitBox.rightBoundary() + " TopBoundary=" + hitBox.topBoundary() + " BottomBoundary=" + hitBox.bottomBoundary() + "]";
+    }
+
+    /**
+     * A method to set the jumpstrength used with the jumping-shoes powerup
+     * @param jumpStrength
+     */
+    public void setJumpStrength(int jumpStrength) {this.jumpStrength = jumpStrength;}
+
+    /**
+     * A method to set the jumpStrength back to normal
+     * @return int the original jumpStrength
+     */
+    public int resetJumpStrength(){
+        jumpStrength = (int) GameScreen.getScreenHeight()/40;
+        return jumpStrength;
     }
 }

@@ -11,15 +11,10 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import controller.GameController;
 import model.Player;
-import model.obstacle.OldLady;
-import model.obstacle.OldLadyFactory;
-import model.obstacle.Suitcase;
-import model.obstacle.SuitcaseFactory;
-import model.power_ups.CoinFactory;
 import model.obstacle.*;
 import org.lwjgl.opengl.GL20;
 import app.MyGame;
-import model.power_ups.Coin;
+import model.powerUps.*;
 import model.GameState;
 
 import java.util.List;
@@ -46,6 +41,9 @@ public class GameScreen implements Screen {
     private static List<Coin> coinList;
     private final CoinFactory coinFactory = new CoinFactory();
 
+    private static JumpingShoes jumpingShoes;
+
+
     private static List<TicketInspector> ticketInspectorList;
     private TicketInspectorFactory ticketInspectorFactory = new TicketInspectorFactory();
 
@@ -54,9 +52,9 @@ public class GameScreen implements Screen {
 
     private static final float SCREEN_WIDTH = 800;
     private static final float SCREEN_HEIGHT = 600;
-    private static final int GROUND_HEIGHT = (int) SCREEN_HEIGHT /100;
+    private static int groundHeight = resetGroundHeight();
     public static final int WORLD_WIDTH = 16000; // full game world width
-    public static final int WORLD_HEIGHT = 800; // keep same height as camera
+    public final int WORLD_HEIGHT = 800; // keep same height as camera
     private final BitmapFont coinFont;
     private final GlyphLayout coinLayout;
 
@@ -74,8 +72,10 @@ public class GameScreen implements Screen {
         CAMERA.position.set(400, (float) WORLD_HEIGHT / 2, 0); // start cam on left side
         gamePort = new FitViewport(1000, WORLD_HEIGHT, CAMERA);
 
-        this.player = new Player(1, GROUND_HEIGHT);
+        this.player = new Player(1, groundHeight);
         this.controller = new GameController(player);
+
+        jumpingShoes = new JumpingShoes(800, player);
 
         suitcaseList = suitcaseFactory.generateItemsList(20);
         coinList = coinFactory.generateItemsList(20);
@@ -97,17 +97,19 @@ public class GameScreen implements Screen {
         this.player.dispose(); // clean up textures
 
         // Re-create game objects fresh
-        this.player = new Player(1, GROUND_HEIGHT);
+        this.player = new Player(1, groundHeight);
         this.controller = new GameController(player);
 
-        suitcaseList = suitcaseFactory.generateItemsList(10);
-        oldLadyList = oldLadyFactory.generateItemsList(10);
+        suitcaseList = suitcaseFactory.generateItemsList(20);
         coinList = coinFactory.generateItemsList(20);
+        ticketInspectorList = ticketInspectorFactory.generateItemsList(10);
+        oldLadyList = oldLadyFactory.generateItemsList(10);
+
+        jumpingShoes = new JumpingShoes(800, player);
 
         // Reset any static counters if needed
         Coin.resetCoinCounter();
     }
-
 
     @Override
     public void render(float deltaTime) {
@@ -127,7 +129,6 @@ public class GameScreen implements Screen {
                 renderGameOverScreen();
                 break;
         }
-
     }
 
     private void renderWelcomeScreen() {
@@ -142,7 +143,6 @@ public class GameScreen implements Screen {
 
             if (touchX >= buttonX && touchX <= buttonX + buttonWidth &&
                     touchY >= buttonY && touchY <= buttonY + buttonHeight) {
-                startNewGame();
                 currentGameState = GameState.ACTIVE_GAME;
             }
         }
@@ -167,6 +167,7 @@ public class GameScreen implements Screen {
 
             if (touchX >= buttonX && touchX <= buttonX + buttonWidth &&
                     touchY >= buttonY && touchY <= buttonY + buttonHeight) {
+                startNewGame();
                 currentGameState = GameState.WELCOME_SCREEN;
             }
         }
@@ -182,10 +183,12 @@ public class GameScreen implements Screen {
         MyGame.batch.begin();
         drawRollingBackground();
         player.render(MyGame.batch);
+        player.renderHearts(MyGame.batch, CAMERA);
         oldLadyFactory.render(MyGame.batch);
         suitcaseFactory.render(MyGame.batch);
         coinFactory.render(MyGame.batch);
         ticketInspectorFactory.render(MyGame.batch);
+        jumpingShoes.render(MyGame.batch);
 
         float textX = CAMERA.position.x - CAMERA.viewportWidth / 2 + 20;
         float textY = CAMERA.position.y + CAMERA.viewportHeight / 2 - 20;
@@ -292,8 +295,24 @@ public class GameScreen implements Screen {
     /**
      * @return the height of the ground in the game world.
      */
-    public static float getGroundHeight() {return GROUND_HEIGHT; }
+    public static float getGroundHeight() {return groundHeight; }
 
+    /**
+     * A method for the jumping-shoes power-up
+     * when the "ground" needs to be the top of "bybanen"
+     * @param groundHeight
+     */
+    public static void setGroundHeight(int groundHeight) {
+        GameScreen.groundHeight = groundHeight;}
+
+    /**
+     * A method to reset the Ground height
+     * @return the original ground height
+     */
+    public static int resetGroundHeight() {
+        GameScreen.groundHeight = (int) SCREEN_HEIGHT /100;;
+        return groundHeight;
+    }
     /**
      * @return a list of all OldLady obstacles currently in the game.
      */
