@@ -1,19 +1,5 @@
 package model;
 
-import com.badlogic.gdx.graphics.Texture;
-import model.power_ups.Coin;
-import model.power_ups.CoinFactory;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.mockito.Mock;
-import view.GameScreen;
-
-import java.util.ArrayList;
-import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
-
 class CoinFactoryTest {
 //    private CoinFactory coinFactory;
 //

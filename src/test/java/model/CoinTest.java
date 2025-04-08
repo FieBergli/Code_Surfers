@@ -8,7 +8,7 @@ import com.badlogic.gdx.backends.headless.HeadlessApplication;
 import com.badlogic.gdx.backends.headless.HeadlessApplicationConfiguration;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import model.power_ups.Coin;
+import model.powerUps.Coin;
 import org.junit.jupiter.api.*;
 import org.mockito.Mockito;
 import view.GameScreen;

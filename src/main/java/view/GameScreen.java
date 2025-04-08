@@ -15,11 +15,11 @@ import model.obstacle.OldLady;
 import model.obstacle.OldLadyFactory;
 import model.obstacle.Suitcase;
 import model.obstacle.SuitcaseFactory;
-import model.power_ups.CoinFactory;
+import model.powerUps.CoinFactory;
 import model.obstacle.*;
 import org.lwjgl.opengl.GL20;
 import app.MyGame;
-import model.power_ups.Coin;
+import model.powerUps.Coin;
 import model.GameState;
 
 import java.util.List;
