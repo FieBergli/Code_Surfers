@@ -2,8 +2,9 @@ package model;
 
 public class HitBox {
 
-    private Position pos;
-    private int width, height;
+    private final Position pos;
+    private final int width;
+    private final int height;
 
     public HitBox(Position pos, int width, int height) {
         this.pos = pos;
@@ -12,32 +13,32 @@ public class HitBox {
     }
 
     /**
-     * calculates the left boundry given width and the current position
-     * @return the left boundry of the object
+     * calculates the left boundary given width and the current position
+     * @return the left boundary of the object
      */
     public int leftBoundary() {
         return pos.x();
     }
 
     /**
-     * calculates the right boundry given width and the current position
-     * @return the right boundry of the object
+     * calculates the right boundary given width and the current position
+     * @return the right boundary of the object
      */
     public int rightBoundary() {
         return pos.x() + (width);
     }
 
     /**
-     * calculates the top boundry given height and the current position
-     * @return the top boundry of the object
+     * calculates the top boundary given height and the current position
+     * @return the top boundary of the object
      */
     public int topBoundary() {
         return pos.y() + height;
     }
 
     /**
-     * calculates the bottom boundry given height and the current position
-     * @return the bottom boundry of the object
+     * calculates the bottom boundary given height and the current position
+     * @return the bottom boundary of the object
      */
     public int bottomBoundary() {
         return pos.y();
@@ -63,5 +64,13 @@ public class HitBox {
         if (obj == null || getClass() != obj.getClass()) return false;
         HitBox other = (HitBox) obj;
         return pos.equals(other.pos) && width == other.width && height == other.height;
+    }
+
+    @Override
+    public int hashCode() {
+        int result = pos != null ? pos.hashCode() : 0;
+        result = 31 * result + width;
+        result = 31 * result + height;
+        return result;
     }
 }

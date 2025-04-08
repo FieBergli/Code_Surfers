@@ -16,9 +16,9 @@ public interface ControllablePlayerModel {
     void move(int deltaX);
 
     /**
-     * Get the gamestate of the game
+     * Get the gameState of the game
      * 
-     * @return the gamestate
+     * @return the gameState
      */
 
     GameState getGameState();
@@ -29,13 +29,6 @@ public interface ControllablePlayerModel {
      * @return the new gameState
      */
     GameState setGameState(GameState newState);
-
-    /**
-     * Checks if the player is on solid ground and therefor can jump
-     *
-     * @return true if the player is on solid ground
-     */
-    boolean isOnPlatformGround();
 
     /**
      * Checks if the move is legal

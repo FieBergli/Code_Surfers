@@ -13,6 +13,7 @@ import java.util.Random;
 public class SuitcaseFactory implements Factory<Suitcase> {
     private List<Suitcase> suitcaseList;
     private final Texture suitcasePicture;
+    private final Random random = new Random();
 
     public SuitcaseFactory() {
         this.suitcasePicture = new Texture(Gdx.files.internal("suitcase.png"));
@@ -23,11 +24,10 @@ public class SuitcaseFactory implements Factory<Suitcase> {
         List<Suitcase> generateSuitcaseList = new ArrayList<>();
         int lastX = 800;
         int minDistance = 300;
-        Random random = new Random();
 
         for (int i = 0; i < count; i ++) {
             int x = lastX + minDistance + random.nextInt(1000);
-            int y = (int) GameScreen.getGroundHight();
+            int y = (int) GameScreen.getGroundHeight();
             generateSuitcaseList.add(new Suitcase(new Position(x, y)));
             lastX = x;
         }

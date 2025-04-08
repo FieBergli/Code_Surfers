@@ -1,7 +1,6 @@
 package model;
 
 import model.obstacle.Suitcase;
-import model.obstacle.TicketInspector;
 import model.powerUps.Coin;
 import view.GameScreen;
 
@@ -9,6 +8,7 @@ public class CommonLogic implements ICommonLogic{
 
     @Override
     public boolean collisionWithSuitcases(HitBox hitBox) {
+
         for (Suitcase suitcase : GameScreen.getSuitcaseList()){
             if (collision(suitcase.getHitBox(), hitBox)){
                 return true;
@@ -29,8 +29,7 @@ public class CommonLogic implements ICommonLogic{
     /**
      * Checks if a hitBox collides with the coins
      * Coin gets removed when hit
-     * @param hitBox
-     * @return
+     * @return true if hitBox collides with coin
      */
     public boolean collisionWithCoin(HitBox hitBox) {
         for (Coin coin : GameScreen.getCoinList()) {
@@ -58,12 +57,13 @@ public class CommonLogic implements ICommonLogic{
 
         if (r1 < l2 || r2 < l1) {return false;}
         return b1 <= t2 && b2 <= t1;
+
     }
 
     @Override
     public boolean isInScreen(HitBox hitBox) {
         int screenHeight = (int) GameScreen.getScreenHeight();
-        int screenWidth = (int) GameScreen.getWolrdWidth();
+        int screenWidth = (int) GameScreen.getWorldWidth();
 
         int leftX = hitBox.leftBoundary();
         int topY = hitBox.topBoundary();
@@ -75,7 +75,7 @@ public class CommonLogic implements ICommonLogic{
 
     @Override
     public boolean isOnGround(HitBox hitBox) {
-        int groundHeight = (int) GameScreen.getGroundHight();
+        int groundHeight = (int) GameScreen.getGroundHeight();
         int bottomY = hitBox.bottomBoundary();
 
         return groundHeight == bottomY;

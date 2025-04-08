@@ -5,7 +5,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import java.util.List;
 
 /**
- * Factory of items that appears on the gamescreen.
+ * Factory of items that appears on the gameScreen.
  * T is the item
  * @param <T>
  */

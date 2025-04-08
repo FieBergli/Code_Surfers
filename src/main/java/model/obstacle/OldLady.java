@@ -5,17 +5,17 @@ import model.HitBox;
 import model.Position;
 
 public class OldLady implements Obstacle {
-    private Position startPosition;
+    private final Position startPosition;
     private Position position;
-    private int speed;
+    private final int speed;
     private int direction = 1;
 
-    private int distance;
-    private int width = 150;
-    private int height = 150;
+    private final int distance;
+    private final int width = 150;
+    private final int height = 150;
 
     private HitBox hitBox;
-    public CommonLogic commonLogic = new CommonLogic();
+    public static CommonLogic commonLogic = new CommonLogic();
 
     public OldLady(Position position, int distance, int speed) {
         this.startPosition = position;
@@ -77,6 +77,14 @@ public class OldLady implements Obstacle {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
         OldLady oldLady = (OldLady) obj;
-        return position.equals(oldLady.position) && width == oldLady.width && height == oldLady.height && oldLady.speed == speed;
+        return position.equals(oldLady.position) && oldLady.speed == speed && oldLady.distance == distance;
+    }
+
+    @Override
+    public int hashCode() {
+        int result = position != null ? position.hashCode() : 0;
+        result = 31 * result + speed;
+        result = 31 * result + distance;
+        return result;
     }
 }

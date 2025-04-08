@@ -14,6 +14,11 @@ import java.util.Random;
 
 public class OldLadyFactory implements Factory<OldLady> {
     private CommonLogic commonLogic = new CommonLogic();
+    private final Random random = new Random();
+
+    public OldLadyFactory() {
+
+    }
 
     @Override
     public List<OldLady> generateItemsList(int count) {
@@ -32,7 +37,7 @@ public class OldLadyFactory implements Factory<OldLady> {
             while (!addedOldLady && attempts < 100) {
                 attempts++;
                 int newX = lastX + minDistance + random.nextInt(1500);
-                int y = (int) GameScreen.getGroundHight();
+                int y = (int) GameScreen.getGroundHeight();
                 int distance = random.nextInt(500, 1500);
                 Position position = new Position(newX, y);
                 OldLady oldLady = new OldLady(position, distance, random.nextInt(1, 3));
@@ -40,7 +45,6 @@ public class OldLadyFactory implements Factory<OldLady> {
                 boolean validPosition = true;
                 HitBox oldLadyHitBox = oldLady.getHitBox();
 
-// Sjekk kollisjon og avstand til koffertene
                 for (Suitcase suitcase : GameScreen.getSuitcaseList()) {
                     int distanceToSuitcase = Math.abs(newX - suitcase.getPosition().x());
 
@@ -63,7 +67,6 @@ public class OldLadyFactory implements Factory<OldLady> {
                         }
                     }
                 }
-
 
                 if (validPosition) {
                     generateOldLadyList.add(oldLady);

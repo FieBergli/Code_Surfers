@@ -1,28 +1,16 @@
 package app;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import view.GameoverScreen;
-import view.WelcomeScreen;
+import view.GameScreen;
 
 public class MyGame extends Game {
 
-    public SpriteBatch batch;
+    public static SpriteBatch batch;
 
     @Override
     public void create() {
         batch = new SpriteBatch();
-        setScreen(new WelcomeScreen(this));
-
-    }
-    @Override
-    public void render(){
-        super.render();
-    }
-
-
-    @Override
-    public void dispose(){
-        batch.dispose();
+        setScreen(new GameScreen(this));
 
     }
 }
