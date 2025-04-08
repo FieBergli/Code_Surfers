@@ -15,7 +15,7 @@ public class OldLady implements Obstacle {
     private final int height = 150;
 
     private HitBox hitBox;
-    public CommonLogic commonLogic = new CommonLogic();
+    public static CommonLogic commonLogic = new CommonLogic();
 
     public OldLady(Position position, int distance, int speed) {
         this.startPosition = position;
@@ -40,12 +40,14 @@ public class OldLady implements Obstacle {
         return height;
     }
 
-    @Override
+    /**
+     * Moves the OldLady in a given distance and changes direction if oldLady hits other obstacles
+     */
     public void move() {
         Position newPos = new Position(position.x() + (speed * direction), position.y());
         HitBox newHitBox = hitBox.moveHitBox(newPos);
 
-        if (commonLogic.collisionWithSuitcases(newHitBox)){
+        if (commonLogic.collisionWithSuitcases(newHitBox) || commonLogic.collisionWithTicketInspector(newHitBox)){
             direction *= -1;
             position = new Position(position.x() + (speed * direction), position.y());
             hitBox = hitBox.moveHitBox(position);
@@ -78,5 +80,13 @@ public class OldLady implements Obstacle {
         if (obj == null || getClass() != obj.getClass()) return false;
         OldLady oldLady = (OldLady) obj;
         return position.equals(oldLady.position) && oldLady.speed == speed && oldLady.distance == distance;
+    }
+
+    @Override
+    public int hashCode() {
+        int result = position != null ? position.hashCode() : 0;
+        result = 31 * result + speed;
+        result = 31 * result + distance;
+        return result;
     }
 }

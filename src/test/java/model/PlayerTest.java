@@ -16,7 +16,7 @@ import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class PlayerTest {
+class PlayerTest {
 
     private Player player;
 
@@ -26,41 +26,36 @@ public class PlayerTest {
         ApplicationListener listener = new ApplicationListener() {
             @Override
             public void create() {
-                // TODO Auto-generated method stub
             }
 
             @Override
             public void resize(int width, int height) {
-                // TODO Auto-generated method stub
             }
 
             @Override
             public void render() {
-                // TODO Auto-generated method stub
             }
 
             @Override
             public void pause() {
-                // TODO Auto-generated method stub
             }
 
             @Override
             public void resume() {
-                // TODO Auto-generated method stub
             }
 
             @Override
             public void dispose() {
-                // TODO Auto-generated method stub
             }};
+
         new HeadlessApplication(listener, config);
 
         Gdx.gl = Mockito.mock(GL20.class);
         Gdx.gl20 = Gdx.gl;
 
-        GameScreen.camera = new OrthographicCamera();
-        GameScreen.camera.setToOrtho(false, GameScreen.getScreenWidth(), GameScreen.getScreenHeight());
-        GameScreen.camera.position.set(400,GameScreen.getScreenWidth() / 2,0);
+        OrthographicCamera camera = new OrthographicCamera();
+        camera.setToOrtho(false, GameScreen.getScreenWidth(), GameScreen.getScreenHeight());
+        camera.position.set(400,GameScreen.getScreenWidth() / 2,0);
 
     }
 
@@ -68,6 +63,7 @@ public class PlayerTest {
     void setUp() {
         player = new Player(100, 200);
         GameScreen.setSuitcaseList(new ArrayList<>());
+        GameScreen.setCoinList(new ArrayList<>());
     }
 
     @Test
@@ -90,20 +86,21 @@ public class PlayerTest {
 
     @Test
     void testJump() {
-        assertTrue(player.jump());
-        assertFalse(player.jump());
+        Player.isJumping = false;
+        assertTrue(player.jump(), "Player should jump after calling jump");
+        assertFalse(player.jump(), "Player should not jump when already jumping");
     }
 
     @Test
     void testIsJumping() {
-        assertFalse(player.isJumping, "Player should not jump initially");
+        assertFalse(Player.isJumping, "Player should not jump initially");
         player.jump();
-        assertTrue(player.isJumping, "Player should jump after calling jump()");
+        assertTrue(Player.isJumping, "Player should jump after calling jump()");
     }
 
     @Test
     void testIsNotJumping() {
-        player.isJumping = true;
+        Player.isJumping = true;
         boolean playerJumped = player.jump();
         assertFalse(playerJumped, "Player should not jump after calling jump()");
     }
@@ -121,7 +118,6 @@ public class PlayerTest {
     @Test
     void testMoveOutOfBounds() {
         Position pos = new Position(GameScreen.WORLD_WIDTH + 100, 100);
-        System.out.println(pos);
         assertFalse(player.isLegalMove(pos));
     }
 

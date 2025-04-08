@@ -3,6 +3,8 @@ package model.obstacle;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import model.CommonLogic;
+import model.HitBox;
 import model.Position;
 import view.GameScreen;
 
@@ -11,6 +13,8 @@ import java.util.List;
 import java.util.Random;
 
 public class OldLadyFactory implements Factory<OldLady> {
+    private CommonLogic commonLogic = new CommonLogic();
+    private final Random random = new Random();
 
     public OldLadyFactory() {
 
@@ -39,14 +43,25 @@ public class OldLadyFactory implements Factory<OldLady> {
                 OldLady oldLady = new OldLady(position, distance, random.nextInt(1, 3));
 
                 boolean validPosition = true;
+                HitBox oldLadyHitBox = oldLady.getHitBox();
 
                 for (Suitcase suitcase : GameScreen.getSuitcaseList()) {
                     int distanceToSuitcase = Math.abs(newX - suitcase.getPosition().x());
-                    int oldLadyLeftMostPoint = newX - distance;
 
-                    if (distanceToSuitcase < minDistanceToSuitCase && oldLadyLeftMostPoint < suitcase.getPosition().x()) {
+                    if (distanceToSuitcase < minDistanceToSuitCase ||
+                            commonLogic.collision(oldLadyHitBox, suitcase.getHitBox())) {
                         validPosition = false;
                         break;
+                    }
+                }
+
+                for (TicketInspector inspector : GameScreen.getTicketInspectorList()) {
+                    int distanceToInspector = Math.abs(newX - inspector.getPosition().x());
+
+                    if (distanceToInspector < minDistanceToSuitCase || commonLogic.collision(oldLadyHitBox, inspector.getHitBox())) {
+                        validPosition = false;
+                        break;
+
                     }
                 }
 

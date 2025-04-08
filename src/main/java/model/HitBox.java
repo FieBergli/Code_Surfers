@@ -68,6 +68,9 @@ public class HitBox {
 
     @Override
     public int hashCode() {
-        return 0;
+        int result = pos != null ? pos.hashCode() : 0;
+        result = 31 * result + width;
+        result = 31 * result + height;
+        return result;
     }
 }

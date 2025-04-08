@@ -1,4 +1,4 @@
-package model.powerUps;
+package model.power_ups;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
@@ -8,14 +8,17 @@ import view.GameScreen;
 
 public class Coin implements PowerUpsModel {
     private final Sprite sprite;
-    private final Texture coinTexture;
+    private static Texture coinTexture;
     public static int coinCounter = 0;
     private final HitBox hitBox;
     private final float coinWidth;
     private final float coinHeight;
 
     public Coin(Position pos) {
-        this.coinTexture = new Texture("coin.png");
+        coinTexture = new Texture("coin.png");
+        if (coinTexture == null) {
+            throw new IllegalStateException("Coin texture is not initialized.");
+        }
         this.sprite = new Sprite(coinTexture);
         this.coinWidth = GameScreen.getScreenWidth()/12;  // Set desired size
         this.coinHeight = GameScreen.getScreenHeight()/12;
@@ -24,6 +27,26 @@ public class Coin implements PowerUpsModel {
         sprite.setPosition(pos.x(), coinGround);
         this.hitBox = new HitBox(getPosition(), (int) coinWidth, (int) coinHeight);
     }
+
+    /**
+     * Sets a shared coin texture used in coinFactory
+     * @param texture of the coin
+     */
+    public static void setCoinTexture(Texture texture) {
+        if (coinTexture == null) {
+            coinTexture = texture;
+        } else {
+            throw new IllegalStateException("Coin texture is already initialized.");
+        }
+    }
+
+    /**
+     * resets coin counter for a new game
+     */
+    public static void resetCoinCounter() {
+        coinCounter = 0;
+    }
+
 
     @Override
     public Position getPosition() {
@@ -66,7 +89,7 @@ public class Coin implements PowerUpsModel {
      * @return the coinCounter
      */
     public static int getCoinCounter() {
-        return coinCounter;
+        return (coinCounter*10);
     }
 
 }

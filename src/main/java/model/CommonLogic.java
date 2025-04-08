@@ -1,7 +1,9 @@
 package model;
 
+import model.obstacle.OldLady;
 import model.obstacle.Suitcase;
-import model.powerUps.Coin;
+import model.obstacle.TicketInspector;
+import model.power_ups.Coin;
 import view.GameScreen;
 
 public class CommonLogic implements ICommonLogic{
@@ -11,6 +13,15 @@ public class CommonLogic implements ICommonLogic{
 
         for (Suitcase suitcase : GameScreen.getSuitcaseList()){
             if (collision(suitcase.getHitBox(), hitBox)){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean collisionWithTicketInspector(HitBox hitBox) {
+        for (TicketInspector ticketInspector : GameScreen.getTicketInspectorList()){
+            if (collision(ticketInspector.getHitBox(), hitBox)){
                 return true;
             }
         }
@@ -49,6 +60,16 @@ public class CommonLogic implements ICommonLogic{
         if (r1 < l2 || r2 < l1) {return false;}
         return b1 <= t2 && b2 <= t1;
 
+    }
+
+    @Override
+    public boolean collisionWithOldLadies(HitBox hitBox) {
+        for (OldLady oldLady : GameScreen.getOldLadyList()){
+            if (collision(oldLady.getHitBox(), hitBox)){
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
