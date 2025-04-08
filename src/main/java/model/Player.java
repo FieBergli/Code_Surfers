@@ -1,5 +1,6 @@
 package model;
 
+import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.Sprite;
@@ -23,6 +24,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
     private final Animation<TextureRegion> walkAnimationLeft;
     private final Animation<TextureRegion> walkAnimationRight;
+    private final Texture heart;
     private float elapsedTime = 0;
 
     private int lastDirection = 1;// 1 for right, -1 for left
@@ -37,9 +39,10 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     private HitBox hitBox;
     private Position position;
 
-    private int playerHeight, playerWidth;
     private int lives;
     private boolean isAlive;
+    private final float heartSize = 40f;
+    private final float padding = 10f;
     private LocalDateTime invincibleUntil = LocalDateTime.now();
 
     public Player(int startX, int startY) {
@@ -62,6 +65,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
         this.lives = 3;
         this.isAlive = true;
+        this.heart = new Texture("hjerte.png");
     }
 
     private Animation<TextureRegion> createAnimation(String baseFileName) {
@@ -87,6 +91,16 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         elapsedTime += delta;
         gravity();
         checkPlayerCollisionObsticles();
+    }
+
+    public void renderHearts(SpriteBatch batch, OrthographicCamera camera){
+        int playerLives = getLives();
+
+        for (int i = 0; i<playerLives; i++){
+            float x = camera.position.x + camera.viewportWidth / 2 - (heartSize + padding) * (i + 1);
+            float y = camera.position.y + camera.viewportHeight / 2 - heartSize - padding;
+            batch.draw(heart, x, y, heartSize, heartSize);
+        }
     }
 
     /**
