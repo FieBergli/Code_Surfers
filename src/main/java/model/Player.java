@@ -203,16 +203,15 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     @Override
     public boolean isAlive() {return isAlive;}
 
-    @Override
+
     public boolean isInvincible() {
-        return invincibleUntil.compareTo(LocalDateTime.now()) ==
-                -1;
+        return invincibleUntil.compareTo(LocalDateTime.now()) == -1;
     }
 
     @Override
     public int getLives() {return lives;}
 
-    @Override
+
     public void loseLife() {
         lives --;
         System.out.println("one life lost");

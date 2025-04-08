@@ -131,7 +131,15 @@ public class GameScreen implements Screen {
 
     private void renderGameOverScreen() {
 
+        camera.setToOrtho(false, SCREEN_WIDTH, SCREEN_HEIGHT); // Reset camera settings
+        camera.position.set(SCREEN_WIDTH / 2f, SCREEN_HEIGHT / 2f, 0); // Center the camera
+        camera.update();
+        gamePort.update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true); // Re-apply the full viewport
+        gamePort.apply();
         MyGame.batch.setProjectionMatrix(camera.combined);
+
+
+
         MyGame.batch.begin();
         MyGame.batch.draw(background, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         MyGame.batch.draw(playAgainButton, buttonX, buttonY, buttonWidth, buttonHeight);
@@ -171,9 +179,8 @@ public class GameScreen implements Screen {
         player.render(MyGame.batch);
         MyGame.batch.end();
 
-//        if (!player.isAlive()) {
-//            currentGameState = GameState.GAME_OVER;
-//        }
+       if (!player.isAlive()) {
+           currentGameState = GameState.GAME_OVER;}
     }
 
     private void drawRollingBackground(){
