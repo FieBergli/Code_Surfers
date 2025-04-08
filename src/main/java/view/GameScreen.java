@@ -52,7 +52,7 @@ public class GameScreen implements Screen {
 
     private static final float SCREEN_WIDTH = 800;
     private static final float SCREEN_HEIGHT = 600;
-    private static int groundHeight = (int) SCREEN_HEIGHT /100;
+    private static int groundHeight = resetGroundHeight();
     public static final int WORLD_WIDTH = 16000; // full game world width
     public final int WORLD_HEIGHT = 800; // keep same height as camera
     private final BitmapFont coinFont;
@@ -127,7 +127,6 @@ public class GameScreen implements Screen {
                 renderGameOverScreen();
                 break;
         }
-
     }
 
     private void renderWelcomeScreen() {
@@ -301,8 +300,14 @@ public class GameScreen implements Screen {
      */
     public static void setGroundHeight(int groundHeight) {
         GameScreen.groundHeight = groundHeight;}
-    public static void resetGroundHeight() {
+
+    /**
+     * A method to reset the Ground height
+     * @return the original ground height
+     */
+    public static int resetGroundHeight() {
         GameScreen.groundHeight = (int) SCREEN_HEIGHT /100;;
+        return groundHeight;
     }
     /**
      * @return a list of all OldLady obstacles currently in the game.

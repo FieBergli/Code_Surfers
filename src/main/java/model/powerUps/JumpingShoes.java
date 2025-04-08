@@ -20,7 +20,7 @@ public class JumpingShoes implements PowerUpsModel {
     private HitBox hitBox;
     private Position pos;
     private long startTime;
-    private long duration = 8000; // 5 seconds
+    private long duration = 6000; // 6 seconds
     private int width = 50;
     private int height = 50;
 

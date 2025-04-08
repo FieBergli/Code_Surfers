@@ -234,7 +234,10 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         }
     }
 
-
+    /**
+     * gets the hitbox of the player
+     * @return HitBox of the player
+     */
     public HitBox getHitBox() {return hitBox;}
 
 
@@ -256,6 +259,11 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
      * @param jumpStrength
      */
     public void setJumpStrength(int jumpStrength) {this.jumpStrength = jumpStrength;}
+
+    /**
+     * A method to set the jumpStrength back to normal
+     * @return int the original jumpStrength
+     */
     public int resetJumpStrength(){
         jumpStrength = (int) GameScreen.getScreenHeight()/40;
         return jumpStrength;
