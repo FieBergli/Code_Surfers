@@ -12,11 +12,13 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 import controller.GameController;
 import model.GameState;
 import model.Player;
+import model.Position;
 import model.obstacle.OldLady;
 import model.obstacle.OldLadyFactory;
 import model.obstacle.Suitcase;
 import model.obstacle.SuitcaseFactory;
 import model.powerUps.CoinFactory;
+import model.powerUps.JumpingShoes;
 import org.lwjgl.opengl.GL20;
 import app.MyGame;
 import model.powerUps.Coin;
@@ -45,12 +47,15 @@ public class GameScreen implements Screen {
     private static List<Coin> coinList;
     private final CoinFactory coinFactory = new CoinFactory();
 
+    private static JumpingShoes jumpingShoes;
+
+
     private final Viewport gamePort;
     private GameState currentGameState = GameState.WELCOME_SCREEN;
 
     private static final float SCREEN_WIDTH = 800;
     private static final float SCREEN_HEIGHT = 600;
-    private static final int GROUND_HEIGHT = (int) SCREEN_HEIGHT /100;
+    private static int groundHeight = (int) SCREEN_HEIGHT /100;
     public static final int WORLD_WIDTH = 8000; // full game world width
     public final int WORLD_HEIGHT = 800; // keep same height as camera
     private final BitmapFont coinFont;
@@ -72,8 +77,10 @@ public class GameScreen implements Screen {
         camera.position.set(400, (float) WORLD_HEIGHT / 2, 0); // start cam on left side
         gamePort = new FitViewport(1000, WORLD_HEIGHT, camera);
 
-        this.player = new Player(1, GROUND_HEIGHT);
+        this.player = new Player(1, groundHeight);
         this.controller = new GameController(player);
+
+        jumpingShoes = new JumpingShoes(800, player);
 
         suitcaseList = suitcaseFactory.generateItemsList(10);
         oldLadyList = oldLadyFactory.generateItemsList(10);
@@ -161,6 +168,7 @@ public class GameScreen implements Screen {
         oldLadyFactory.render(MyGame.batch);
         suitcaseFactory.render(MyGame.batch);
         coinFactory.render(MyGame.batch);
+        jumpingShoes.render(MyGame.batch);
 
         float textX = camera.position.x - camera.viewportWidth / 2 + 20;
         float textY = camera.position.y + camera.viewportHeight / 2 - 20;
@@ -268,8 +276,18 @@ public class GameScreen implements Screen {
     /**
      * @return the height of the ground in the game world.
      */
-    public static float getGroundHeight() {return GROUND_HEIGHT; }
+    public static float getGroundHeight() {return groundHeight; }
 
+    /**
+     * A method for the jumping-shoes power-up
+     * when the "ground" needs to be the top of "bybanen"
+     * @param groundHeight
+     */
+    public static void setGroundHeight(int groundHeight) {
+        GameScreen.groundHeight = groundHeight;}
+    public static void resetGroundHeight() {
+        GameScreen.groundHeight = (int) SCREEN_HEIGHT /100;;
+    }
     /**
      * @return a list of all OldLady obstacles currently in the game.
      */

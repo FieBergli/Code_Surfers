@@ -28,7 +28,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     // variables for jumping:
     private float velocityY = 0;
     public boolean isJumping = false;
-    private final int jumpStrength = (int) GameScreen.getScreenHeight()/40;
+    private int jumpStrength = resetJumpStrength();
     private static final float gravityForce = 0.5f;
 
     private final CommonLogic commonLogic = new CommonLogic();
@@ -198,6 +198,8 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     @Override
     public int getLives() {return 0;}
 
+    public HitBox getHitBox() {return hitBox;}
+
 
     @Override
     public boolean isLegalMove(Position pos) {
@@ -210,5 +212,15 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     @Override
     public String toString() {
         return "HitBox [pos=" + getPosition() + ", hitBox=" + hitBox + " leftBoundary=" + hitBox.leftBoundary() + " rightBoundary=" + hitBox.rightBoundary() + " TopBoundary=" + hitBox.topBoundary() + " BottomBoundary=" + hitBox.bottomBoundary() + "]";
+    }
+
+    /**
+     * A method to set the jumpstrength used with the jumping-shoes powerup
+     * @param jumpStrength
+     */
+    public void setJumpStrength(int jumpStrength) {this.jumpStrength = jumpStrength;}
+    public int resetJumpStrength(){
+        jumpStrength = (int) GameScreen.getScreenHeight()/40;
+        return jumpStrength;
     }
 }
