@@ -38,7 +38,7 @@ public class OldLadyFactory implements Factory<OldLady> {
                 attempts++;
                 int newX = lastX + minDistance + random.nextInt(1500);
                 int y = (int) GameScreen.getGroundHeight();
-                int distance = random.nextInt(500, 1500);
+                int distance = random.nextInt(300, 1000);
                 Position position = new Position(newX, y);
                 OldLady oldLady = new OldLady(position, distance, random.nextInt(1, 3));
 
@@ -54,14 +54,13 @@ public class OldLadyFactory implements Factory<OldLady> {
                         break;
                     }
                 }
-                List<TicketInspector> ticketInspectorList = GameScreen.getTicketInspectorList();
 
+                List<TicketInspector> ticketInspectorList = GameScreen.getTicketInspectorList();
                 if (ticketInspectorList != null && validPosition) {
                     for (TicketInspector inspector : ticketInspectorList) {
                         int distanceToInspector = Math.abs(newX - inspector.getPosition().x());
 
-                        if (distanceToInspector < minDistanceToSuitCase ||
-                                commonLogic.collision(oldLadyHitBox, inspector.getHitBox())) {
+                        if (distanceToInspector < minDistanceToSuitCase || commonLogic.collision(oldLadyHitBox, inspector.getHitBox())) {
                             validPosition = false;
                             break;
                         }

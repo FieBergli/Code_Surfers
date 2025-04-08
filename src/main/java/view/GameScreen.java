@@ -46,13 +46,11 @@ public class GameScreen implements Screen {
     private static List<Coin> coinList;
     private final CoinFactory coinFactory = new CoinFactory();
 
-    private final Viewport gamePort;
-    private GameState currentGameState = GameState.WELCOME_SCREEN;
     private static List<TicketInspector> ticketInspectorList;
     private TicketInspectorFactory ticketInspectorFactory = new TicketInspectorFactory();
 
-    private MyGame game;
-    private Viewport gamePort;
+    private final Viewport gamePort;
+    private GameState currentGameState = GameState.WELCOME_SCREEN;
 
     private static final float SCREEN_WIDTH = 800;
     private static final float SCREEN_HEIGHT = 600;
@@ -79,9 +77,9 @@ public class GameScreen implements Screen {
         this.player = new Player(1, GROUND_HEIGHT);
         this.controller = new GameController(player);
 
-        suitcaseList = suitcaseFactory.generateItemsList(10);
+        suitcaseList = suitcaseFactory.generateItemsList(20);
         coinList = coinFactory.generateItemsList(20);
-        ticketInspectorList = ticketInspectorFactory.generateItemsList(10);
+        ticketInspectorList = ticketInspectorFactory.generateItemsList(15);
         oldLadyList = oldLadyFactory.generateItemsList(10);
 
         coinFont = new BitmapFont();
@@ -166,6 +164,7 @@ public class GameScreen implements Screen {
         oldLadyFactory.render(MyGame.batch);
         suitcaseFactory.render(MyGame.batch);
         coinFactory.render(MyGame.batch);
+        ticketInspectorFactory.render(MyGame.batch);
 
         float textX = CAMERA.position.x - CAMERA.viewportWidth / 2 + 20;
         float textY = CAMERA.position.y + CAMERA.viewportHeight / 2 - 20;

@@ -25,7 +25,7 @@ public class TicketInspectorFactory implements Factory<TicketInspector> {
 
         for (int i = 0; i < count; i++) {
             int x = lastX + minDistance + random.nextInt(1000);
-            int y = (int) GameScreen.getGroundHight();
+            int y = (int) GameScreen.getGroundHeight();
             Position position = new Position(x, y);
             TicketInspector ticketInspector = new TicketInspector(position);
             HitBox ticketInspectorHitBox = new HitBox(position, ticketInspector.getWidth(), ticketInspector.getHeight());
@@ -43,9 +43,9 @@ public class TicketInspectorFactory implements Factory<TicketInspector> {
                 validPosition = false;
             }
 
-//            if (!commonLogic.isInScreen(ticketInspectorHitBox)) {
-//                validPosition = false;
-//            }
+            if (!commonLogic.isInScreen(ticketInspectorHitBox)) {
+                validPosition = false;
+            }
 
             if (validPosition) {
                 generateTicketInspector.add(ticketInspector);
@@ -64,7 +64,6 @@ public class TicketInspectorFactory implements Factory<TicketInspector> {
         Texture ticketInspectorPicture = new Texture(Gdx.files.internal("obligator.png"));
         for (TicketInspector ticketInspector : GameScreen.getTicketInspectorList()) {
             batch.draw(ticketInspectorPicture, ticketInspector.getPosition().x(), ticketInspector.getPosition().y(), ticketInspector.getWidth(), ticketInspector.getHeight());
-            ticketInspector.move();
         }
     }
 }
