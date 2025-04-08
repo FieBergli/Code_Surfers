@@ -100,9 +100,10 @@ public class GameScreen implements Screen {
         this.player = new Player(1, GROUND_HEIGHT);
         this.controller = new GameController(player);
 
-        suitcaseList = suitcaseFactory.generateItemsList(10);
-        oldLadyList = oldLadyFactory.generateItemsList(10);
+        suitcaseList = suitcaseFactory.generateItemsList(20);
         coinList = coinFactory.generateItemsList(20);
+        ticketInspectorList = ticketInspectorFactory.generateItemsList(10);
+        oldLadyList = oldLadyFactory.generateItemsList(10);
 
         // Reset any static counters if needed
         Coin.resetCoinCounter();
