@@ -1,7 +1,8 @@
 package model;
 
 import model.obstacle.Suitcase;
-import model.powerUps.Coin;
+import model.obstacle.TicketInspector;
+import model.power_ups.Coin;
 import view.GameScreen;
 
 public class CommonLogic implements ICommonLogic{
