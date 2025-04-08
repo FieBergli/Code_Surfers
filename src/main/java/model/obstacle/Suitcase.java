@@ -31,11 +31,6 @@ public class Suitcase implements Obstacle {
     }
 
     @Override
-    public void move() {
-
-    }
-
-    @Override
     public HitBox getHitBox() {
         return hitBox;
     }

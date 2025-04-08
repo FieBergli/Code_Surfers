@@ -55,15 +55,13 @@ public class OldLadyFactory implements Factory<OldLady> {
                     }
                 }
 
-                List<TicketInspector> ticketInspectorList = GameScreen.getTicketInspectorList();
-                if (ticketInspectorList != null && validPosition) {
-                    for (TicketInspector inspector : ticketInspectorList) {
-                        int distanceToInspector = Math.abs(newX - inspector.getPosition().x());
+                for (TicketInspector inspector : GameScreen.getTicketInspectorList()) {
+                    int distanceToInspector = Math.abs(newX - inspector.getPosition().x());
 
-                        if (distanceToInspector < minDistanceToSuitCase || commonLogic.collision(oldLadyHitBox, inspector.getHitBox())) {
-                            validPosition = false;
-                            break;
-                        }
+                    if (distanceToInspector < minDistanceToSuitCase || commonLogic.collision(oldLadyHitBox, inspector.getHitBox())) {
+                        validPosition = false;
+                        break;
+
                     }
                 }
 

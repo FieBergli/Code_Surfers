@@ -5,16 +5,14 @@ import model.HitBox;
 import model.Position;
 
 public class TicketInspector implements Obstacle{
-    private Position position;
-    private int width = 150;
-    private int height = 150;
-
-    private HitBox hitBox;
-
+    private final Position position;
+    private final int width = 150;
+    private final int height = 150;
+    private final HitBox hitBox;
 
     public TicketInspector(Position position) {
         this.position = position;
-        this.hitBox = new HitBox(position, (int) (width * 0.8), height);
+        this.hitBox = new HitBox(position, width, height);
     }
 
     @Override
@@ -31,9 +29,6 @@ public class TicketInspector implements Obstacle{
     public int getHeight() {
         return height;
     }
-
-    @Override
-    public void move() {}
 
     @Override
     public HitBox getHitBox() {

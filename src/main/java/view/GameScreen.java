@@ -79,7 +79,7 @@ public class GameScreen implements Screen {
 
         suitcaseList = suitcaseFactory.generateItemsList(20);
         coinList = coinFactory.generateItemsList(20);
-        ticketInspectorList = ticketInspectorFactory.generateItemsList(15);
+        ticketInspectorList = ticketInspectorFactory.generateItemsList(10);
         oldLadyList = oldLadyFactory.generateItemsList(10);
 
         coinFont = new BitmapFont();

@@ -27,11 +27,6 @@ public interface Obstacle {
     int getHeight();
 
     /**
-     * Moves the obstacle
-     */
-    void move();
-
-    /**
      * Gets the HitBox of the obstacle
      * @return the HitBox of the obstacle
      */

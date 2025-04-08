@@ -33,7 +33,6 @@ class OldLadyTest {
 
     @Test
     void getHeightTest(){
-        OldLady oldLady = new OldLady(new Position(50, 50), 100, 1);
         assertEquals(150, oldLady.getHeight());
     }
 
@@ -52,8 +51,6 @@ class OldLadyTest {
 
         assertEquals(yPosition, oldLady.getPosition().y());
     }
-
-
 
     @Test
     void testMove_NormalMovement() {
