@@ -61,7 +61,7 @@ public class TicketInspectorFactory implements Factory<TicketInspector> {
 
     @Override
     public void render(SpriteBatch batch) {
-        Texture ticketInspectorPicture = new Texture(Gdx.files.internal("obligator.png"));
+        Texture ticketInspectorPicture = new Texture(Gdx.files.internal("ticket_inspector.png"));
         for (TicketInspector ticketInspector : GameScreen.getTicketInspectorList()) {
             batch.draw(ticketInspectorPicture, ticketInspector.getPosition().x(), ticketInspector.getPosition().y(), ticketInspector.getWidth(), ticketInspector.getHeight());
         }

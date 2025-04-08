@@ -1,6 +1,7 @@
 package model;
 
 import model.obstacle.Suitcase;
+import model.obstacle.TicketInspector;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import view.GameScreen;
@@ -106,6 +107,31 @@ class CommonLogicTest {
 
         assertTrue(commonLogic.collisionWithSuitcases(hitBox));
     }
+
+    @Test
+    void collisionWithTicketInspector(){
+        TicketInspector ticketInspector1 = mock(TicketInspector.class);
+        TicketInspector ticketInspector2 = mock(TicketInspector.class);
+
+        HitBox ticketInspectorHitBox1 = new HitBox(new Position(0,0), width,height);
+        HitBox ticketInspectorHitBox2 = new HitBox(new Position(10,20), width,height);
+
+        when(ticketInspector1.getHitBox()).thenReturn(ticketInspectorHitBox1);
+        when(ticketInspector2.getHitBox()).thenReturn(ticketInspectorHitBox2);
+
+        List<TicketInspector> ticketInspectorList = new ArrayList<>();
+        ticketInspectorList.add(ticketInspector1);
+        GameScreen.setTicketInspectorList(ticketInspectorList);
+
+        assertFalse(commonLogic.collisionWithTicketInspector(hitBox));
+        ticketInspectorList.add(ticketInspector2);
+        GameScreen.setTicketInspectorList(ticketInspectorList);
+
+        assertTrue(commonLogic.collisionWithTicketInspector(hitBox));
+
+    }
+
+
 
 
 }

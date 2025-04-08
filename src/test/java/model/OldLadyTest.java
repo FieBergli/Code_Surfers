@@ -115,6 +115,20 @@ class OldLadyTest {
     }
 
     @Test
+    void testMove_CollisionWithTicketInstructor() {
+        when(mockLogic.collisionWithTicketInspector(any(HitBox.class))).thenReturn(true, false);
+
+        int initialX = oldLady.getPosition().x();
+
+        oldLady.move();
+        oldLady.move();
+
+        int newX = oldLady.getPosition().x();
+
+        assertEquals(initialX - 10, newX);
+    }
+
+    @Test
     void testEqualsOldLady(){
         OldLady identicOldLady = new OldLady(startPosition, 200, 10);
         assertEquals(oldLady, identicOldLady);

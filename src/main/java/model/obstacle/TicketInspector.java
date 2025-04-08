@@ -5,7 +5,7 @@ import model.Position;
 public class TicketInspector implements Obstacle{
     private final Position position;
     private final int width = 150;
-    private final int height = 150;
+    private final int height = 250;
     private final HitBox hitBox;
 
     public TicketInspector(Position position) {

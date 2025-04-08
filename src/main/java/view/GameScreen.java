@@ -306,6 +306,8 @@ public class GameScreen implements Screen {
      */
     public static List<TicketInspector> getTicketInspectorList(){return ticketInspectorList;}
 
+    public static void setTicketInspectorList(List<TicketInspector> list) {ticketInspectorList = list;}
+
 
 
 }

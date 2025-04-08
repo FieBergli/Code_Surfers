@@ -19,6 +19,8 @@ public class TicketInspectorTest {
     @Test
     void getPosition() {
         assertEquals(position, ticketInspector.getPosition());
+        assertEquals(20, ticketInspector.getPosition().y());
+        assertEquals(20, ticketInspector.getPosition().x());
     }
 
     @Test
@@ -28,7 +30,7 @@ public class TicketInspectorTest {
 
     @Test
     void getHeight() {
-        assertEquals(150, ticketInspector.getHeight());
+        assertEquals(250, ticketInspector.getHeight());
     }
 
     @Test

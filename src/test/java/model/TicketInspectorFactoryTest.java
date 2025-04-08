@@ -37,18 +37,18 @@ public class TicketInspectorFactoryTest {
         ticketInspectorList = ticketInspectorFactory.generateItemsList(10);
     }
 
-//    @Test
-//    void ticketInspectorListSize() {
-//        assertEquals(10, ticketInspectorList.size());
-//    }
-//
-//    @Test
-//    void ticketInspectorY(){
-//        int y = (int) GameScreen.getGroundHeight();
-//        for (TicketInspector ticketInspector : ticketInspectorList) {
-//            assertEquals(y, ticketInspector.getPosition().y());
-//        }
-//    }
+    @Test
+    void ticketInspectorListSize() {
+        assertEquals(10, ticketInspectorList.size());
+    }
+
+    @Test
+    void ticketInspectorY(){
+        int y = (int) GameScreen.getGroundHeight();
+        for (TicketInspector ticketInspector : ticketInspectorList) {
+            assertEquals(y, ticketInspector.getPosition().y());
+        }
+    }
 
 
 }
