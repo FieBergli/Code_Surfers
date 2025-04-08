@@ -27,8 +27,8 @@ import java.util.List;
 
 public class GameScreen implements Screen {
     public static final OrthographicCamera CAMERA = new OrthographicCamera(); // used to make 2D 'camera' controls what is shown on screen
-    private final Player player;
-    private final GameController controller;
+    private Player player;
+    private GameController controller;
 
     private final Texture gameBackground = new Texture(Gdx.files.internal("bybanePink.png"));
     private final Texture sky = new Texture(Gdx.files.internal("sky.png"));
