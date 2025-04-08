@@ -1,6 +1,4 @@
 package model.obstacle;
-
-import model.CommonLogic;
 import model.HitBox;
 import model.Position;
 

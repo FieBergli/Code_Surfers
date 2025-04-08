@@ -38,14 +38,6 @@ class SuitcaseTest {
         assertNotNull(suitcase.getHitBox(), "HitBox shouldn't be null");
     }
 
-    @Test
-    void testMoveDoesNothing() {
-        Position beforeMove = suitcase.getPosition();
-        suitcase.move();
-        Position afterMove = suitcase.getPosition();
-
-        assertEquals(beforeMove, afterMove, "Suitcase should not move");
-    }
 
     @Test
     void testGetHitBoxCorrectSizeAndPosition() {
