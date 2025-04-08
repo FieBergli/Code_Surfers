@@ -77,6 +77,7 @@ Til ettertanke har gruppen reflektert over målene vi satt som MVP. Noen av punk
 
 
 ## Krav og spesifikasjon
+Siden forrige oblig har vi prioritert tester, hindere/coin collector, liv og javadoc. På de fleste MVP punktene har vi kommet forbi.
 
 
 # Kode
