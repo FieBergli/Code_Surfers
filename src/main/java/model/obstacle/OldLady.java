@@ -40,12 +40,14 @@ public class OldLady implements Obstacle {
         return height;
     }
 
-    @Override
+    /**
+     * Moves the OldLady in a given distance and changes direction if oldLady hits other obstacles
+     */
     public void move() {
         Position newPos = new Position(position.x() + (speed * direction), position.y());
         HitBox newHitBox = hitBox.moveHitBox(newPos);
 
-        if (commonLogic.collisionWithSuitcases(newHitBox)){
+        if (commonLogic.collisionWithSuitcases(newHitBox) || commonLogic.collisionWithTicketInspector(newHitBox)){
             direction *= -1;
             position = new Position(position.x() + (speed * direction), position.y());
             hitBox = hitBox.moveHitBox(position);

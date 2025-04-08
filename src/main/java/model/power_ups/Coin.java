@@ -1,4 +1,4 @@
-package model.powerUps;
+package model.power_ups;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
@@ -7,7 +7,7 @@ import model.Position;
 import view.GameScreen;
 
 public class Coin implements PowerUpsModel {
-    private Sprite sprite;
+    private final Sprite sprite;
     private static Texture coinTexture;
     public static int coinCounter = 0;
     private final HitBox hitBox;
@@ -15,7 +15,7 @@ public class Coin implements PowerUpsModel {
     private final float coinHeight;
 
     public Coin(Position pos) {
-//        this.coinTexture = new Texture("coin.png");
+        coinTexture = new Texture("coin.png");
         if (coinTexture == null) {
             throw new IllegalStateException("Coin texture is not initialized.");
         }
@@ -30,7 +30,7 @@ public class Coin implements PowerUpsModel {
 
     /**
      * Sets a shared coin texture used in coinFactory
-     * @param texture
+     * @param texture of the coin
      */
     public static void setCoinTexture(Texture texture) {
         if (coinTexture == null) {

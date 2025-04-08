@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-public class CommonLogicTest {
+class CommonLogicTest {
     private HitBox hitBox;
     private CommonLogic commonLogic;
     private int width;

@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-public class OldLadyTest {
+class OldLadyTest {
     private OldLady oldLady;
     private CommonLogic mockLogic;
     private Position startPosition;
@@ -33,7 +33,6 @@ public class OldLadyTest {
 
     @Test
     void getHeightTest(){
-        OldLady oldLady = new OldLady(new Position(50, 50), 100, 1);
         assertEquals(150, oldLady.getHeight());
     }
 
@@ -52,8 +51,6 @@ public class OldLadyTest {
 
         assertEquals(yPosition, oldLady.getPosition().y());
     }
-
-
 
     @Test
     void testMove_NormalMovement() {
