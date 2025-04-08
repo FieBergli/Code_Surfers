@@ -11,16 +11,10 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import controller.GameController;
 import model.Player;
-import model.obstacle.OldLady;
-import model.obstacle.OldLadyFactory;
-import model.obstacle.Suitcase;
-import model.obstacle.SuitcaseFactory;
-import model.powerUps.CoinFactory;
-import model.powerUps.JumpingShoes;
 import model.obstacle.*;
 import org.lwjgl.opengl.GL20;
 import app.MyGame;
-import model.powerUps.Coin;
+import model.powerUps.*;
 import model.GameState;
 
 import java.util.List;
@@ -83,8 +77,6 @@ public class GameScreen implements Screen {
 
         jumpingShoes = new JumpingShoes(800, player);
 
-        suitcaseList = suitcaseFactory.generateItemsList(10);
-        oldLadyList = oldLadyFactory.generateItemsList(10);
         suitcaseList = suitcaseFactory.generateItemsList(20);
         coinList = coinFactory.generateItemsList(20);
         ticketInspectorList = ticketInspectorFactory.generateItemsList(10);
