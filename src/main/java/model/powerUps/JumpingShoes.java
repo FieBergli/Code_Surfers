@@ -1,10 +1,7 @@
 package model.powerUps;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import model.CommonLogic;
 import model.HitBox;
@@ -31,77 +28,59 @@ public class JumpingShoes implements PowerUpsModel {
 
     private ShapeRenderer shapeRenderer = new ShapeRenderer();
 
-    public JumpingShoes(int x, Player player) {
+    public JumpingShoes(int x) {
         this.pos = new Position(x, (int) GameScreen.getGroundHeight());
         this.hitBox = new HitBox(pos, width, height);
-        this.shoesTexture = new Texture("shoes.png");
-        this.player = player;
-        this.sprite = new Sprite(shoesTexture);
-        this.sprite.setSize(width, height);
-        sprite.setPosition(pos.x(), pos.y());
+
+        //this.player = player;
+
+
+
     }
 
     private void startTime() {
         if (!shoesUsed) {
             this.startTime = System.currentTimeMillis();
             shoesUsed = true;
-            activatePowerUp();
         }
     }
 
-    private void activatePowerUp() {
-        player.setJumpStrength((int) GameScreen.getScreenHeight()/30);
-        GameScreen.setGroundHeight((int) ((int) GameScreen.getScreenHeight()/1.55));
-        player.jump();
+    public boolean activatePowerUps(Player player) {
+
+        if (!areShoesActive()) {
+            activatePowerUp(player);
+            return true;
+        }
+        else {deactivatePowerUp(player);}
+        startTime();
+        return false;
     }
-    private void deactivatePowerUp() {
+
+    private void activatePowerUp(Player player) {
+        if (player.getPosition().y() > GameScreen.getScreenHeight()/2){
+            GameScreen.setGroundHeight(GameScreen.getRoofHeight());
+            player.resetJumpStrength();
+        }
+        else{
+            player.setJumpStrength((int) GameScreen.getScreenHeight()/25);
+        }
+
+    }
+    private void deactivatePowerUp(Player player) {
         GameScreen.resetGroundHeight();
         player.resetJumpStrength();
     }
 
-    private boolean isTimerDone() {
-        return System.currentTimeMillis() - startTime >= duration;
+    /**
+     * if the shoes are used
+     * @return returns true if they are still active
+     */
+    public boolean areShoesActive() {
+        boolean timerDone = System.currentTimeMillis() - startTime >= duration;
+        return !timerDone && shoesUsed;
     }
 
-    public void render(SpriteBatch batch) {
-        if (!logic.collision(player.getHitBox(), hitBox) && !shoesUsed) {
-            batch.draw(shoesTexture, pos.x(), pos.y(), width, height);
-        } else {
-            startTime();
 
-            batch.end();
-            drawTimerBar();
-            batch.begin();
-            if (isTimerDone()) {
-                deactivatePowerUp();
-            }
-        }
-    }
-
-    private void drawTimerBar() {
-        float elapsed = System.currentTimeMillis() - startTime;
-        float progress = Math.max(0, 1f - (elapsed / (float) duration)); // from 1.0 -> 0.0
-
-        float totalWidth = 200;
-        float barHeight = 20;
-        float x = 20;
-        float y = Gdx.graphics.getHeight() - 80;
-
-        // Choose a color based on the remaining time
-        Color color;
-        if (progress > 0.7f) {
-            color = Color.GREEN;
-        } else if (progress > 0.2f) {
-            color = Color.YELLOW;
-        } else {
-            color = Color.RED;
-        }
-
-        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
-        shapeRenderer.setColor(color);
-        shapeRenderer.rect(x, y, totalWidth * progress, barHeight);
-        shapeRenderer.end();
-    }
 
     @Override
     public Position getPosition() {
@@ -127,4 +106,55 @@ public class JumpingShoes implements PowerUpsModel {
     public HitBox getHitBox() {
         return hitBox;
     }
+
+    /**
+     * to be able to draw the timer for the shoes
+     * @return progrss of the timer
+     */
+    public float getProgressForTimer(){
+        float elapsed = System.currentTimeMillis() - startTime;
+        float progress = Math.max(0, 1f - (elapsed / (float) duration)); // from 1.0 -> 0.0
+        return progress;
+    }
+
+
+
+//    public void renderJumpingShoes(SpriteBatch batch) {
+//        for (JumpingShoes shoes : GameScreen.getJumpingShoesList()) {
+//            if (!logic.collision(player.getHitBox(), hitBox) && !shoesUsed) {
+//                batch.draw(shoesTexture, pos.x(), pos.y(), width, height);
+//            } else {
+//                if (activatePowerUps()) {
+//                    drawTimerBar(batch, getProgressForTimer());
+//                }
+//            }
+//        }
+//
+//    }
+//
+//    private void drawTimerBar(SpriteBatch batch, float progress) {
+//        batch.end();
+//
+//
+//        float totalWidth = 200;
+//        float barHeight = 20;
+//        float x = 20;
+//        float y = Gdx.graphics.getHeight() - 80;
+//
+//        // Choose a color based on the remaining time
+//        Color color;
+//        if (progress > 0.7f) {
+//            color = Color.GREEN;
+//        } else if (progress > 0.2f) {
+//            color = Color.YELLOW;
+//        } else {
+//            color = Color.RED;
+//        }
+//
+//        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+//        shapeRenderer.setColor(color);
+//        shapeRenderer.rect(x, y, totalWidth * progress, barHeight);
+//        shapeRenderer.end();
+//        batch.begin();
+//    }
 }
