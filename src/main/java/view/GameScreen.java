@@ -24,7 +24,7 @@ import java.util.List;
 public class GameScreen implements Screen {
     public static final OrthographicCamera CAMERA = new OrthographicCamera();
 
-    private Player player;
+    private static Player player;
     private GameController controller;
 
     private final Texture gameBackground = new Texture(Gdx.files.internal("bybanePink.png"));
@@ -36,15 +36,16 @@ public class GameScreen implements Screen {
     private final SuitcaseFactory suitcaseFactory = new SuitcaseFactory();
     private final CoinFactory coinFactory = new CoinFactory();
     private final TicketInspectorFactory ticketInspectorFactory = new TicketInspectorFactory();
+    private final JumpingShoesFactory jumpingShoesFactory = new JumpingShoesFactory();
 
     private static List<OldLady> oldLadyList;
     private static List<Suitcase> suitcaseList;
     private static List<Coin> coinList;
+    private static List<JumpingShoes> jumpingShoesList;
+
     private final Render render = new Render();
 
-
     private static List<TicketInspector> ticketInspectorList;
-    private static JumpingShoes jumpingShoes;
 
     private final Viewport gamePort;
     private GameState currentGameState = GameState.WELCOME_SCREEN;
@@ -76,8 +77,6 @@ public class GameScreen implements Screen {
         this.player = new Player(1, groundHeight);
         this.controller = new GameController(player);
 
-        jumpingShoes = new JumpingShoes(800, player);
-
         initiateGameObjects();
 
         coinFont = new BitmapFont();
@@ -93,7 +92,6 @@ public class GameScreen implements Screen {
         this.player.dispose();
         this.player = new Player(1, groundHeight);
         this.controller = new GameController(player);
-        jumpingShoes = new JumpingShoes(800, player);
         initiateGameObjects();
         Coin.resetCoinCounter();
     }
@@ -160,7 +158,7 @@ public class GameScreen implements Screen {
         render.renderSuitcase(MyGame.batch);
         render.renderCoin(MyGame.batch);
         render.renderTicketInspector(MyGame.batch);
-        jumpingShoes.render(MyGame.batch);
+        render.renderJumpingShoes(MyGame.batch);
         player.render(MyGame.batch);
 
         float textX = CAMERA.position.x - CAMERA.viewportWidth / 2 + 20;
@@ -225,6 +223,14 @@ public class GameScreen implements Screen {
     private void initiateGameObjects() {
         suitcaseList = suitcaseFactory.generateItemsList(20);
         coinList = coinFactory.generateItemsList(20);
+
+        groundHeight = getRoofHeight();
+        coinList.addAll(coinFactory.generateItemsList(20));
+        groundHeight = resetGroundHeight();
+
+
+        jumpingShoesList = jumpingShoesFactory.generateItemsList(2);
+
         ticketInspectorList = ticketInspectorFactory.generateItemsList(10);
         oldLadyList = oldLadyFactory.generateItemsList(10);
     }
@@ -295,6 +301,13 @@ public class GameScreen implements Screen {
     }
 
     /**
+     * A method to get where the y-coordinate roof of "bybanen" is
+     */
+    public static int getRoofHeight() {
+        return (int) ((int) GameScreen.getScreenHeight()/1.55);
+    }
+
+    /**
      * A method to reset the Ground height
      *
      * @return the original ground height
@@ -339,6 +352,7 @@ public class GameScreen implements Screen {
         return coinList;
     }
 
+
     /**
      * Sets the list of coins in the game.
      *
@@ -346,6 +360,13 @@ public class GameScreen implements Screen {
      */
     public static void setCoinList(List<Coin> list) {
         coinList = list;
+    }
+
+    /**
+     * @return a list of all jumpingShoes currently in the game.
+     */
+    public static List<JumpingShoes> getJumpingShoesList() {
+        return jumpingShoesList;
     }
 
     /**
@@ -357,6 +378,10 @@ public class GameScreen implements Screen {
 
     public static void setTicketInspectorList(List<TicketInspector> list) {
         ticketInspectorList = list;
+    }
+
+    public static Player getPlayer() {
+        return player;
     }
 
 }
