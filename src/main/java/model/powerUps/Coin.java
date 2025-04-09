@@ -9,6 +9,7 @@ import model.Position;
 import view.GameScreen;
 
 public class Coin implements PowerUpsModel {
+    private final Position position;
     private final Sprite sprite;
     private static Texture coinTexture;
     public static int coinCounter = 0;
@@ -17,7 +18,8 @@ public class Coin implements PowerUpsModel {
     private final float coinHeight;
     private final Sound coinSound = Gdx.audio.newSound(Gdx.files.internal("coin-257878.mp3"));
 
-    public Coin(Position pos) {
+    public Coin(Position position) {
+        this.position = position;
         coinTexture = new Texture("coin.png");
         if (coinTexture == null) {
             throw new IllegalStateException("Coin texture is not initialized.");
@@ -27,7 +29,7 @@ public class Coin implements PowerUpsModel {
         this.coinHeight = GameScreen.getScreenHeight()/12;
         float coinGround = GameScreen.getGroundHeight() + 50;
         this.sprite.setSize(coinWidth, coinHeight);
-        sprite.setPosition(pos.x(), coinGround);
+        sprite.setPosition(position.x(), coinGround);
         this.hitBox = new HitBox(getPosition(), (int) coinWidth, (int) coinHeight);
     }
 
@@ -53,7 +55,7 @@ public class Coin implements PowerUpsModel {
 
     @Override
     public Position getPosition() {
-        return new Position((int) sprite.getX(), (int) sprite.getY());
+        return position;
     }
 
     @Override
