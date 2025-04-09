@@ -66,7 +66,7 @@ public class Render {
 
     public void renderJumpingShoes(SpriteBatch batch) {
         for (JumpingShoes shoes : GameScreen.getJumpingShoesList()) {
-            if (!shoes.areShoesActive()) {
+            if (!shoes.areShoesUsed()) {
                 batch.draw(jumpingShoesPicture, shoes.getPosition().x(), shoes.getPosition().y(), shoes.getWidth(), shoes.getHeight());
             } else {
                 if (shoes.activatePowerUps(GameScreen.getPlayer())) {
@@ -79,8 +79,6 @@ public class Render {
 
     private void drawTimerBar(SpriteBatch batch, float progress) {
         batch.end();
-
-
         float totalWidth = 200;
         float barHeight = 20;
         float x = 20;

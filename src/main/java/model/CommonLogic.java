@@ -56,7 +56,6 @@ public class CommonLogic implements ICommonLogic{
         for (JumpingShoes shoes : GameScreen.getJumpingShoesList()) {
             if(shoes.getHitBox() != null && collision(hitBox, shoes.getHitBox())) {
                 shoes.activatePowerUps(player);
-                GameScreen.getJumpingShoesList().remove(shoes);
                 return true;
             }
         }

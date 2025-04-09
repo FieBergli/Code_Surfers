@@ -26,7 +26,7 @@ public class JumpingShoesFactory implements Factory<JumpingShoes> {
         List<JumpingShoes> generateCoinList = new ArrayList<>();
 
         int lastX = 300;
-        int minDistance = 5000;
+        int minDistance = 4000;
 
         for (int i = 0; i < count; i++) {
             int x = lastX + minDistance + random.nextInt(1000);
