@@ -1,5 +1,6 @@
 package model;
 
+import model.obstacle.OldLady;
 import model.obstacle.Suitcase;
 import model.obstacle.TicketInspector;
 import model.powerUps.Coin;
@@ -157,6 +158,29 @@ class CommonLogicTest {
         assertFalse(GameScreen.getCoinList().contains(coin2));
 
         assertTrue(GameScreen.getCoinList().contains(coin1));
+    }
+
+    @Test
+    void collisionWithOldLadies(){
+        OldLady oldLady1 = mock(OldLady.class);
+        OldLady oldLady2 = mock(OldLady.class);
+
+        HitBox oldLadyHitBox1 = new HitBox(new Position(0,0), width, height);
+        HitBox oldLadyHitBox2 = new HitBox(new Position(10,20), width, height);
+
+        when(oldLady1.getHitBox()).thenReturn(oldLadyHitBox1);
+        when(oldLady2.getHitBox()).thenReturn(oldLadyHitBox2);
+
+        List<OldLady> oldLadyList = new ArrayList<>();
+        oldLadyList.add(oldLady1);
+
+        GameScreen.setOldLadyList(oldLadyList);
+
+        assertFalse(commonLogic.collisionWithOldLadies(hitBox));
+        oldLadyList.add(oldLady2);
+        GameScreen.setOldLadyList(oldLadyList);
+
+        assertTrue(commonLogic.collisionWithOldLadies(hitBox));
     }
 
 
