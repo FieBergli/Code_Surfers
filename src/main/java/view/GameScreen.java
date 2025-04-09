@@ -21,40 +21,36 @@ import java.util.List;
 
 
 public class GameScreen implements Screen {
-    public static final OrthographicCamera CAMERA = new OrthographicCamera(); // used to make 2D 'camera' controls what is shown on screen
+    public static final OrthographicCamera CAMERA = new OrthographicCamera();
+
     private Player player;
     private GameController controller;
 
     private final Texture gameBackground = new Texture(Gdx.files.internal("bybanePink.png"));
     private final Texture sky = new Texture(Gdx.files.internal("sky.png"));
-
-    private final Texture background = new Texture("sky.png");
     private final Texture playAgainButton = new Texture("play-again.png");
     private final Texture startButton = new Texture("start.png");
 
-    private static List<OldLady> oldLadyList;
     private final OldLadyFactory oldLadyFactory = new OldLadyFactory();
-
-    private static List<Suitcase> suitcaseList;
     private final SuitcaseFactory suitcaseFactory = new SuitcaseFactory();
-
-    private static List<Coin> coinList;
     private final CoinFactory coinFactory = new CoinFactory();
+    private final TicketInspectorFactory ticketInspectorFactory = new TicketInspectorFactory();
 
-    private static JumpingShoes jumpingShoes;
-
-
+    private static List<OldLady> oldLadyList;
+    private static List<Suitcase> suitcaseList;
+    private static List<Coin> coinList;
     private static List<TicketInspector> ticketInspectorList;
-    private TicketInspectorFactory ticketInspectorFactory = new TicketInspectorFactory();
+    private static JumpingShoes jumpingShoes;
 
     private final Viewport gamePort;
     private GameState currentGameState = GameState.WELCOME_SCREEN;
 
     private static final float SCREEN_WIDTH = 800;
     private static final float SCREEN_HEIGHT = 600;
+    public static final int WORLD_WIDTH = 16000;
+    public final int WORLD_HEIGHT = 800;
     private static int groundHeight = resetGroundHeight();
-    public static final int WORLD_WIDTH = 16000; // full game world width
-    public final int WORLD_HEIGHT = 800; // keep same height as camera
+
     private final BitmapFont coinFont;
     private final GlyphLayout coinLayout;
 
@@ -77,10 +73,7 @@ public class GameScreen implements Screen {
 
         jumpingShoes = new JumpingShoes(800, player);
 
-        suitcaseList = suitcaseFactory.generateItemsList(20);
-        coinList = coinFactory.generateItemsList(20);
-        ticketInspectorList = ticketInspectorFactory.generateItemsList(10);
-        oldLadyList = oldLadyFactory.generateItemsList(10);
+        initiateGameObjects();
 
         coinFont = new BitmapFont();
         coinFont.getData().setScale(2);
@@ -90,24 +83,14 @@ public class GameScreen implements Screen {
         buttonY = (Gdx.graphics.getHeight() - buttonHeight) / 3;
     }
 
-    @Override
-    public void show() {
-    }
-    private void startNewGame() {
-        this.player.dispose(); // clean up textures
 
-        // Re-create game objects fresh
+    private void startNewGame() {
+        this.player.dispose();
         this.player = new Player(1, groundHeight);
         this.controller = new GameController(player);
-
-        suitcaseList = suitcaseFactory.generateItemsList(20);
-        coinList = coinFactory.generateItemsList(20);
-        ticketInspectorList = ticketInspectorFactory.generateItemsList(10);
-        oldLadyList = oldLadyFactory.generateItemsList(10);
-
         jumpingShoes = new JumpingShoes(800, player);
 
-        // Reset any static counters if needed
+        initiateGameObjects();
         Coin.resetCoinCounter();
     }
 
@@ -133,44 +116,27 @@ public class GameScreen implements Screen {
 
     private void renderWelcomeScreen() {
         MyGame.batch.begin();
-        MyGame.batch.draw(background, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        MyGame.batch.draw(sky, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         MyGame.batch.draw(startButton, buttonX, buttonY, buttonWidth, buttonHeight);
         MyGame.batch.end();
 
-        if (Gdx.input.justTouched()) {
-            int touchX = Gdx.input.getX();
-            int touchY = Gdx.graphics.getHeight() - Gdx.input.getY();
-
-            if (touchX >= buttonX && touchX <= buttonX + buttonWidth &&
-                    touchY >= buttonY && touchY <= buttonY + buttonHeight) {
-                currentGameState = GameState.ACTIVE_GAME;
-            }
-        }
+        checkButtonClicked(() -> { Coin.resetCoinCounter(); currentGameState = GameState.ACTIVE_GAME; });
     }
 
     private void renderGameOverScreen() {
-        CAMERA.setToOrtho(false, SCREEN_WIDTH, SCREEN_HEIGHT); // Reset camera settings
-        CAMERA.position.set(SCREEN_WIDTH / 2f, SCREEN_HEIGHT / 2f, 0); // Center the camera
+        CAMERA.setToOrtho(false, SCREEN_WIDTH, SCREEN_HEIGHT);
+        CAMERA.position.set(SCREEN_WIDTH / 2f, SCREEN_HEIGHT / 2f, 0);
         CAMERA.update();
-        gamePort.update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true); // Re-apply the full viewport
+        gamePort.update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
         gamePort.apply();
         MyGame.batch.setProjectionMatrix(CAMERA.combined);
 
         MyGame.batch.begin();
-        MyGame.batch.draw(background, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        MyGame.batch.draw(sky, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         MyGame.batch.draw(playAgainButton, buttonX, buttonY, buttonWidth, buttonHeight);
         MyGame.batch.end();
 
-        if (Gdx.input.justTouched()) {
-            int touchX = Gdx.input.getX();
-            int touchY = Gdx.graphics.getHeight() - Gdx.input.getY();
-
-            if (touchX >= buttonX && touchX <= buttonX + buttonWidth &&
-                    touchY >= buttonY && touchY <= buttonY + buttonHeight) {
-                startNewGame();
-                currentGameState = GameState.WELCOME_SCREEN;
-            }
-        }
+        checkButtonClicked(() -> { startNewGame(); currentGameState = GameState.ACTIVE_GAME; });
     }
 
     private void renderGameScreen(float deltaTime) {
@@ -182,8 +148,10 @@ public class GameScreen implements Screen {
 
         MyGame.batch.begin();
         drawRollingBackground();
+
         player.render(MyGame.batch);
         player.renderHearts(MyGame.batch, CAMERA);
+
         oldLadyFactory.render(MyGame.batch);
         suitcaseFactory.render(MyGame.batch);
         coinFactory.render(MyGame.batch);
@@ -196,7 +164,6 @@ public class GameScreen implements Screen {
         coinFont.setColor(Color.GOLD);
         coinFont.draw(MyGame.batch, coinLayout, textX, textY);
 
-        player.render(MyGame.batch);
         MyGame.batch.end();
 
        if (!player.isAlive()) {
@@ -211,15 +178,15 @@ public class GameScreen implements Screen {
         int numBackgrounds = (int) Math.ceil(WORLD_WIDTH/backgroundWidth);
 
         for (int i = 0; i < numBackgrounds; i ++) {
-
             float currentWidth = i * backgroundWidth;
-            MyGame.batch.draw(sky, currentWidth, WORLD_HEIGHT - (float) sky.getHeight(), (float) sky.getWidth(), (float) sky.getHeight());
-            //check if end of game
-            if ((currentWidth + backgroundWidth)> WORLD_WIDTH){
+            MyGame.batch.draw(sky, currentWidth, WORLD_HEIGHT - (float) sky.getHeight(), sky.getWidth(), sky.getHeight());
+
+            if ((currentWidth + backgroundWidth) > WORLD_WIDTH){
                 float remainingWidth = WORLD_WIDTH - currentWidth;
                 MyGame.batch.draw(gameBackground, currentWidth, 0, remainingWidth, backgroundHeight);
+            } else {
+                MyGame.batch.draw(gameBackground, currentWidth, 0, backgroundWidth, backgroundHeight);
             }
-            MyGame.batch.draw(gameBackground, currentWidth,0, backgroundWidth, backgroundHeight);
         }
     }
 
@@ -231,21 +198,36 @@ public class GameScreen implements Screen {
         CAMERA.update();
     }
 
+    private void clampCamera(){
+        float halfViewportWidth = CAMERA.viewportWidth / 2;
+        float maxCameraX = WORLD_WIDTH - halfViewportWidth;
+        CAMERA.position.x = Math.max(halfViewportWidth, Math.min(CAMERA.position.x, maxCameraX));
+    }
+
+    private void checkButtonClicked(Runnable action) {
+        if (Gdx.input.justTouched()) {
+            int touchX = Gdx.input.getX();
+            int touchY = Gdx.graphics.getHeight() - Gdx.input.getY();
+
+            if (touchX >= buttonX && touchX <= buttonX + buttonWidth &&
+                    touchY >= buttonY && touchY <= buttonY + buttonHeight) {
+                action.run();
+            }
+        }
+    }
+
+    private void initiateGameObjects() {
+        suitcaseList = suitcaseFactory.generateItemsList(20);
+        coinList = coinFactory.generateItemsList(20);
+        ticketInspectorList = ticketInspectorFactory.generateItemsList(10);
+        oldLadyList = oldLadyFactory.generateItemsList(10);
+    }
+
     /**
      * @return the cameras position
      */
     public static float getCameraX() {
         return CAMERA.position.x;
-    }
-
-    private void clampCamera(){
-        float halfViewportWidth = CAMERA.viewportWidth / 2;
-
-        // Define camera limits based on background size
-        float maxCameraX = WORLD_WIDTH - halfViewportWidth;
-
-        // Clamp the camera position within world boundaries
-        CAMERA.position.x = Math.max(halfViewportWidth, Math.min(CAMERA.position.x, maxCameraX));
     }
 
     @Override
@@ -254,25 +236,17 @@ public class GameScreen implements Screen {
         CAMERA.position.set(CAMERA.viewportWidth / 2, CAMERA.viewportHeight / 2, 0);
     }
 
-    @Override
-    public void pause() {
-    }
-
-    @Override
-    public void resume() {
-    }
-
-    @Override
-    public void hide() {
-    }
+    @Override public void show() {}
+    @Override public void pause() {}
+    @Override public void resume() {}
+    @Override public void hide() {}
 
     @Override
     public void dispose() {
-        gameBackground.dispose(); // dispose of the background texture so it doesn't take up memory
+        gameBackground.dispose();
         sky.dispose();
         player.dispose();
         coinFont.dispose();
-        background.dispose();
         playAgainButton.dispose();
         startButton.dispose();
     }
@@ -300,7 +274,7 @@ public class GameScreen implements Screen {
     /**
      * A method for the jumping-shoes power-up
      * when the "ground" needs to be the top of "bybanen"
-     * @param groundHeight
+     * @param groundHeight the new ground height
      */
     public static void setGroundHeight(int groundHeight) {
         GameScreen.groundHeight = groundHeight;}
@@ -346,7 +320,5 @@ public class GameScreen implements Screen {
     public static List<TicketInspector> getTicketInspectorList(){return ticketInspectorList;}
 
     public static void setTicketInspectorList(List<TicketInspector> list) {ticketInspectorList = list;}
-
-
 
 }
