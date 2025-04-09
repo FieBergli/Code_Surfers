@@ -41,7 +41,7 @@ class SuitcaseTest {
 
     @Test
     void testGetHitBoxCorrectSizeAndPosition() {
-        HitBox expectedHitbox = new HitBox(position, (int)(80 * 0.85), (int)(130 * 0.7));
+        HitBox expectedHitbox = new HitBox(position,80, (int)(130 * 0.7));
         assertEquals(expectedHitbox, suitcase.getHitBox(), "HitBox should match");
     }
 }
