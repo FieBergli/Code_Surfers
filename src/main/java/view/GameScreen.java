@@ -153,7 +153,7 @@ public class GameScreen implements Screen {
         MyGame.batch.begin();
         drawRollingBackground();
 
-        player.render(MyGame.batch);
+
         player.renderHearts(MyGame.batch, CAMERA);
 
         render.renderOldLady(MyGame.batch);
@@ -161,6 +161,7 @@ public class GameScreen implements Screen {
         render.renderCoin(MyGame.batch);
         render.renderTicketInspector(MyGame.batch);
         jumpingShoes.render(MyGame.batch);
+        player.render(MyGame.batch);
 
         float textX = CAMERA.position.x - CAMERA.viewportWidth / 2 + 20;
         float textY = CAMERA.position.y + CAMERA.viewportHeight / 2 - 20;

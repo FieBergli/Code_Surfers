@@ -66,7 +66,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
 
         position = new Position(startX, startY);
 
-        this.hitBox = new HitBox(position, playerWidth, playerHeight);
+        this.hitBox = new HitBox(position, (int) (playerWidth * 0.9) , playerHeight);
 
         this.lives = 3;
         this.isAlive = true;
