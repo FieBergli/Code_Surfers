@@ -15,11 +15,15 @@ import java.util.List;
 import java.util.Random;
 
 public class CoinFactory implements Factory<Coin> {
-    private final Random random = new Random();
+    private final Random random;
+    private final CommonLogic commonLogic;
 
     public CoinFactory(){
-        Texture coinTexture = new Texture(Gdx.files.internal("coin.png"));
-        Coin.setCoinTexture(coinTexture);
+        random = new Random();
+        commonLogic = new CommonLogic();
+
+//        Texture coinTexture = new Texture(Gdx.files.internal("coin.png"));
+//        Coin.setCoinTexture(coinTexture);
     }
 
     /**
@@ -30,7 +34,6 @@ public class CoinFactory implements Factory<Coin> {
     @Override
     public List<Coin> generateItemsList(int count) {
         List<Coin> generateCoinList = new ArrayList<>();
-        CommonLogic commonLogic = new CommonLogic();
 
         int lastX = 300;
         int minDistance = 200;
