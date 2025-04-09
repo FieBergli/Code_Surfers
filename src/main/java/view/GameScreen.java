@@ -162,6 +162,7 @@ public class GameScreen implements Screen {
         MyGame.batch.end();
 
         if (pressedButton()) {
+            startNewGame();
             currentGameState = GameState.WELCOME_SCREEN;
         }
     }
@@ -383,10 +384,8 @@ public class GameScreen implements Screen {
             Vector3 touch = new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0);
             CAMERA.unproject(touch);
 
-            if (touch.x >= buttonX && touch.x <= buttonX + buttonWidth &&
-                    touch.y >= buttonY && touch.y <= buttonY + buttonHeight) {
-                return true;
-            }
+            return touch.x >= buttonX && touch.x <= buttonX + buttonWidth &&
+                    touch.y >= buttonY && touch.y <= buttonY + buttonHeight;
 
         }
         return false;
