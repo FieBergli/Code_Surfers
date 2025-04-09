@@ -60,12 +60,4 @@ public class CoinFactory implements Factory<Coin> {
         }
         return generateCoinList;
     }
-
-    @Override
-    public void render(SpriteBatch batch) {
-        List<Coin> coinList = GameScreen.getCoinList();
-        for (Coin coin : coinList) {
-            batch.draw(coin.getTexture(), coin.getPosition().x(), coin.getPosition().y(), coin.getWidth(), coin.getHeight());
-        }
-    }
 }

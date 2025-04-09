@@ -2,6 +2,7 @@ package model;
 
 import model.obstacle.Suitcase;
 import model.obstacle.TicketInspector;
+import model.powerUps.Coin;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import view.GameScreen;
@@ -129,6 +130,33 @@ class CommonLogicTest {
 
         assertTrue(commonLogic.collisionWithTicketInspector(hitBox));
 
+    }
+
+    @Test
+    void collisionWithCoin() {
+        Coin coin1 = mock(Coin.class);
+        Coin coin2 = mock(Coin.class);
+
+        HitBox coin1HitBox = new HitBox(new Position(0,0), width, height);
+        HitBox coin2HitBox = new HitBox(new Position(10, 20), width, height);
+
+        when(coin1.getHitBox()).thenReturn(coin1HitBox);
+        when(coin2.getHitBox()).thenReturn(coin2HitBox);
+
+        List<Coin> coinList = new ArrayList<>();
+        coinList.add(coin1);
+        GameScreen.setCoinList(coinList);
+
+        assertFalse(commonLogic.collisionWithCoin(hitBox));
+
+        coinList.add(coin2);
+        GameScreen.setCoinList(coinList);
+
+        assertTrue(commonLogic.collisionWithCoin(hitBox));
+
+        assertFalse(GameScreen.getCoinList().contains(coin2));
+
+        assertTrue(GameScreen.getCoinList().contains(coin1));
     }
 
 

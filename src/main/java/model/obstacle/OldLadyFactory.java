@@ -13,11 +13,12 @@ import java.util.List;
 import java.util.Random;
 
 public class OldLadyFactory implements Factory<OldLady> {
-    private CommonLogic commonLogic = new CommonLogic();
-    private final Random random = new Random();
+    private final CommonLogic commonLogic;
+    private final Texture oldLadyPicture;
 
     public OldLadyFactory() {
-
+        commonLogic = new CommonLogic();
+        oldLadyPicture = new Texture(Gdx.files.internal("oldlady.png"));
     }
 
     @Override
@@ -83,14 +84,5 @@ public class OldLadyFactory implements Factory<OldLady> {
         return generateOldLadyList;
     }
 
-    @Override
-    public void render(SpriteBatch batch) {
-        Texture oldLadyPicture = new Texture(Gdx.files.internal("oldlady.png"));
-        List<OldLady> oldLadyList = GameScreen.getOldLadyList();
-        for (OldLady oldLady : oldLadyList) {
-            batch.draw(oldLadyPicture, oldLady.getPosition().x(), oldLady.getPosition().y(), oldLady.getWidth(), oldLady.getHeight());
-            oldLady.move();
-        }
-    }
 
 }
