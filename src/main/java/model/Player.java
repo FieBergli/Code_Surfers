@@ -1,5 +1,8 @@
 package model;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.audio.Sound;
+import com.badlogic.gdx.backends.lwjgl3.audio.Mp3;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
@@ -48,7 +51,9 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
     private LocalDateTime ticketCooldownUntil = LocalDateTime.now();
     private boolean hasRecentlyPaid = false;
 
+    private final Sound looseLifeSound = Gdx.audio.newSound(Gdx.files.internal("falled-sound-effect-278635.mp3"));
 
+    private final Sound gameOverSound = Gdx.audio.newSound(Gdx.files.internal("violin-lose-5-185126.mp3"));
 
     public Player(int startX, int startY) {
         this.playerTextureLeft = new Texture("touristLeft.png");
@@ -236,9 +241,11 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
 
     public void loseLife() {
         lives --;
+        looseLifeSound.play();
         System.out.println("one life lost");
         if (lives <= 0){
             isAlive = false;
+            gameOverSound.play();
         }
     }
 

@@ -1,5 +1,7 @@
 package model.powerUps;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import model.HitBox;
@@ -13,6 +15,7 @@ public class Coin implements PowerUpsModel {
     private final HitBox hitBox;
     private final float coinWidth;
     private final float coinHeight;
+    private final Sound coinSound = Gdx.audio.newSound(Gdx.files.internal("coin-257878.mp3"));
 
     public Coin(Position pos) {
         coinTexture = new Texture("coin.png");
@@ -83,7 +86,9 @@ public class Coin implements PowerUpsModel {
     /**
      * Updates the coinCounter
      */
-    public void collectCoin() {coinCounter++;}
+    public void collectCoin() {coinCounter++;
+        coinSound.play();
+    }
 
     /**
      * @return the coinCounter
