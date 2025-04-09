@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
 /**
  * This class holds the players position and has the methods to move() and jump()
  */
-public class Player implements ViewablePlayerModel, ControllablePlayerModel {
+public class Player implements ViewablePlayerModel, ControllablePlayerModel, LifeHandler {
     private static final int SPEED = 7; // pixels
 
     private final Sprite playerSprite;
@@ -233,6 +233,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     @Override
     public int getLives() {return lives;}
 
+
     public void loseLife() {
         lives --;
         System.out.println("one life lost");
@@ -240,17 +241,6 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
             isAlive = false;
         }
     }
-
-    private boolean isTicketPayed(){
-        if (!hasRecentlyPaid && Coin.payTicket()){
-            hasRecentlyPaid = true;
-        }
-        return hasRecentlyPaid;
-    }
-    public boolean isTicketCooldownOver() {
-        return LocalDateTime.now().isAfter(ticketCooldownUntil);
-    }
-
 
     /**
      * Checks if player collides with an Obsticle of type OldLady and/or ticket inspector.
