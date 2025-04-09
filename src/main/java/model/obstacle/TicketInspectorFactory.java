@@ -1,8 +1,5 @@
 package model.obstacle;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import model.CommonLogic;
 import model.HitBox;
 import model.Position;
@@ -14,11 +11,9 @@ import java.util.Random;
 
 public class TicketInspectorFactory implements Factory<TicketInspector> {
     private final CommonLogic commonLogic;
-    private final Texture ticketInspectorPicture;
 
     public TicketInspectorFactory() {
-        commonLogic = new CommonLogic();
-        ticketInspectorPicture = new Texture(Gdx.files.internal("ticket_inspector.png"));
+        this.commonLogic = new CommonLogic();
     }
 
     @Override
@@ -62,6 +57,5 @@ public class TicketInspectorFactory implements Factory<TicketInspector> {
             }
         }
         return generateTicketInspector;
-
     }
 }
