@@ -311,6 +311,10 @@ public class GameScreen implements Screen {
         return oldLadyList;
     }
 
+    public static void setOldLadyList(List<OldLady> list) {
+        oldLadyList = list;
+    }
+
     /**
      * @return a list of all Suitcase obstacles currently in the game.
      */
