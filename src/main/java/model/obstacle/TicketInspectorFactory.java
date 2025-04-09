@@ -3,6 +3,7 @@ package model.obstacle;
 import model.CommonLogic;
 import model.HitBox;
 import model.Position;
+import model.powerUps.Coin;
 import view.GameScreen;
 
 import java.util.ArrayList;
@@ -39,9 +40,10 @@ public class TicketInspectorFactory implements Factory<TicketInspector> {
                     break;
                 }
             }
-
-            if (commonLogic.collisionWithCoin(ticketInspectorHitBox)){
-                validPosition = false;
+            for (Coin coin : GameScreen.getCoinList()){
+                if (commonLogic.collision(ticketInspectorHitBox, coin.getHitBox()))
+                    validPosition = false;
+                    break;
             }
 
             if (!commonLogic.isInScreen(ticketInspectorHitBox)) {

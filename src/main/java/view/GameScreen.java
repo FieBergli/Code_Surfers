@@ -17,6 +17,7 @@ import app.MyGame;
 import model.powerUps.*;
 import model.GameState;
 
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -93,7 +94,6 @@ public class GameScreen implements Screen {
         this.player = new Player(1, groundHeight);
         this.controller = new GameController(player);
         jumpingShoes = new JumpingShoes(800, player);
-
         initiateGameObjects();
         Coin.resetCoinCounter();
     }

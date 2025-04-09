@@ -16,7 +16,7 @@ public class Coin implements PowerUpsModel {
     private final float coinWidth;
     private final float coinHeight;
     private final Sound coinSound = Gdx.audio.newSound(Gdx.files.internal("coin-257878.mp3"));
-
+    
     public Coin(Position pos) {
         coinTexture = new Texture("coin.png");
         if (coinTexture == null) {
@@ -86,8 +86,10 @@ public class Coin implements PowerUpsModel {
     /**
      * Updates the coinCounter
      */
-    public void collectCoin() {coinCounter++;
-        coinSound.play();
+    public void collectCoin() {
+        System.out.println(coinCounter);
+        coinSound.play(10);
+        coinCounter++;        
     }
 
     /**
