@@ -9,8 +9,7 @@ import model.Position;
 import view.GameScreen;
 
 public class Coin implements PowerUpsModel {
-    private final Sprite sprite;
-    private static Texture coinTexture;
+    private final Position position;
     public static int coinCounter = 0;
     private final HitBox hitBox;
     private final float coinWidth;
@@ -32,18 +31,6 @@ public class Coin implements PowerUpsModel {
     }
 
     /**
-     * Sets a shared coin texture used in coinFactory
-     * @param texture of the coin
-     */
-    public static void setCoinTexture(Texture texture) {
-        if (coinTexture == null) {
-            coinTexture = texture;
-        } else {
-            throw new IllegalStateException("Coin texture is already initialized.");
-        }
-    }
-
-    /**
      * resets coin counter for a new game
      */
     public static void resetCoinCounter() {
@@ -53,7 +40,7 @@ public class Coin implements PowerUpsModel {
 
     @Override
     public Position getPosition() {
-        return new Position((int) sprite.getX(), (int) sprite.getY());
+        return position;
     }
 
     @Override
@@ -69,13 +56,6 @@ public class Coin implements PowerUpsModel {
     @Override
     public boolean move() {
         return false;
-    }
-
-    /**
-     * @return the texture of the coin
-     */
-    public Texture getTexture() {
-        return coinTexture;
     }
 
     @Override
