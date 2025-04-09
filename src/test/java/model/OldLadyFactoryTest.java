@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.*;
 
-class OldLadyFactoryTest {
+public class OldLadyFactoryTest {
     private OldLadyFactory oldLadyFactory;
     private MockedStatic<GameScreen> mockedGameScreen;
     private final float GROUND_HEIGHT = 6.0f;
@@ -39,13 +39,14 @@ class OldLadyFactoryTest {
     }
 
     @Test
-    void oldLadyPlacedOnGroundHeight() {
+    void oldLadyPlacedOnGroundHeight(){
         List<OldLady> oldLadyList = oldLadyFactory.generateItemsList(10);
         int oldLadyY = (int) GROUND_HEIGHT;
         for (OldLady oldLady : oldLadyList) {
             assertEquals(oldLadyY, oldLady.getPosition().y());
         }
     }
+
 
     @Test
     void oldLadyNotPlacedOnSuitcases(){

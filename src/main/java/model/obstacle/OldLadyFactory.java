@@ -14,11 +14,9 @@ import java.util.Random;
 
 public class OldLadyFactory implements Factory<OldLady> {
     private final CommonLogic commonLogic;
-    private final Texture oldLadyPicture;
 
     public OldLadyFactory() {
         commonLogic = new CommonLogic();
-        oldLadyPicture = new Texture(Gdx.files.internal("oldlady.png"));
     }
 
     @Override
