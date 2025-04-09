@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
+import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
@@ -60,13 +61,14 @@ public class GameScreen implements Screen {
     private final BitmapFont coinFont;
     private final GlyphLayout coinLayout;
 
-    private final int buttonX;
-    private final int buttonY;
+    private int buttonX;
+    private int buttonY;
     private static final int buttonWidth = 250;
     private static final int buttonHeight = 120;
 
     /**
      * GameScreen constructor that initiates a game
+     *
      * @param game the game
      */
     public GameScreen(MyGame game) {
@@ -95,10 +97,10 @@ public class GameScreen implements Screen {
     @Override
     public void show() {
     }
-    private void startNewGame() {
-        this.player.dispose(); // clean up textures
 
-        // Re-create game objects fresh
+    private void startNewGame() {
+        this.player.dispose();
+
         this.player = new Player(1, groundHeight);
         this.controller = new GameController(player);
 
@@ -108,8 +110,6 @@ public class GameScreen implements Screen {
         oldLadyList = oldLadyFactory.generateItemsList(10);
 
         jumpingShoes = new JumpingShoes(800, player);
-
-        // Reset any static counters if needed
         Coin.resetCoinCounter();
     }
 
@@ -133,26 +133,23 @@ public class GameScreen implements Screen {
         }
     }
 
-    private void renderWelcomeScreen() {
+    private void renderWelcomeScreen() {// Center the camera
+        CAMERA.update();
+        gamePort.update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true); // Re-apply the full viewport
+        gamePort.apply();
+        MyGame.batch.setProjectionMatrix(CAMERA.combined);
+
         MyGame.batch.begin();
         MyGame.batch.draw(background, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         MyGame.batch.draw(startButton, buttonX, buttonY, buttonWidth, buttonHeight);
         MyGame.batch.end();
 
-        if (Gdx.input.justTouched()) {
-            int touchX = Gdx.input.getX();
-            int touchY = Gdx.graphics.getHeight() - Gdx.input.getY();
-
-            if (touchX >= buttonX && touchX <= buttonX + buttonWidth &&
-                    touchY >= buttonY && touchY <= buttonY + buttonHeight) {
-                currentGameState = GameState.ACTIVE_GAME;
-            }
+        if (pressedButton()) {
+            currentGameState = GameState.ACTIVE_GAME;
         }
     }
 
     private void renderGameOverScreen() {
-        CAMERA.setToOrtho(false, SCREEN_WIDTH, SCREEN_HEIGHT); // Reset camera settings
-        CAMERA.position.set(SCREEN_WIDTH / 2f, SCREEN_HEIGHT / 2f, 0); // Center the camera
         CAMERA.update();
         gamePort.update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true); // Re-apply the full viewport
         gamePort.apply();
@@ -163,15 +160,9 @@ public class GameScreen implements Screen {
         MyGame.batch.draw(playAgainButton, buttonX, buttonY, buttonWidth, buttonHeight);
         MyGame.batch.end();
 
-        if (Gdx.input.justTouched()) {
-            int touchX = Gdx.input.getX();
-            int touchY = Gdx.graphics.getHeight() - Gdx.input.getY();
-
-            if (touchX >= buttonX && touchX <= buttonX + buttonWidth &&
-                    touchY >= buttonY && touchY <= buttonY + buttonHeight) {
-                startNewGame();
-                currentGameState = GameState.WELCOME_SCREEN;
-            }
+        if (pressedButton()) {
+            startNewGame();
+            currentGameState = GameState.WELCOME_SCREEN;
         }
     }
 
@@ -201,31 +192,32 @@ public class GameScreen implements Screen {
         player.render(MyGame.batch);
         MyGame.batch.end();
 
-       if (!player.isAlive()) {
-           currentGameState = GameState.GAME_OVER;}
+        if (!player.isAlive()) {
+            currentGameState = GameState.GAME_OVER;
+        }
     }
 
-    private void drawRollingBackground(){
+    private void drawRollingBackground() {
         float backgroundRatio = gameBackground.getWidth() / (float) gameBackground.getHeight();
         float backgroundHeight = gamePort.getWorldHeight() / 2;
         float backgroundWidth = backgroundHeight * backgroundRatio;
 
-        int numBackgrounds = (int) Math.ceil(WORLD_WIDTH/backgroundWidth);
+        int numBackgrounds = (int) Math.ceil(WORLD_WIDTH / backgroundWidth);
 
-        for (int i = 0; i < numBackgrounds; i ++) {
+        for (int i = 0; i < numBackgrounds; i++) {
 
             float currentWidth = i * backgroundWidth;
             MyGame.batch.draw(sky, currentWidth, WORLD_HEIGHT - (float) sky.getHeight(), (float) sky.getWidth(), (float) sky.getHeight());
             //check if end of game
-            if ((currentWidth + backgroundWidth)> WORLD_WIDTH){
+            if ((currentWidth + backgroundWidth) > WORLD_WIDTH) {
                 float remainingWidth = WORLD_WIDTH - currentWidth;
                 MyGame.batch.draw(gameBackground, currentWidth, 0, remainingWidth, backgroundHeight);
             }
-            MyGame.batch.draw(gameBackground, currentWidth,0, backgroundWidth, backgroundHeight);
+            MyGame.batch.draw(gameBackground, currentWidth, 0, backgroundWidth, backgroundHeight);
         }
     }
 
-    private void updateCamera(){
+    private void updateCamera() {
         if (player.getPosition().x() > CAMERA.position.x) {
             CAMERA.position.x = player.getPosition().x();
         }
@@ -240,7 +232,7 @@ public class GameScreen implements Screen {
         return CAMERA.position.x;
     }
 
-    private void clampCamera(){
+    private void clampCamera() {
         float halfViewportWidth = CAMERA.viewportWidth / 2;
 
         // Define camera limits based on background size
@@ -254,6 +246,9 @@ public class GameScreen implements Screen {
     public void resize(int width, int height) {
         gamePort.update(width, height, true);
         CAMERA.position.set(CAMERA.viewportWidth / 2, CAMERA.viewportHeight / 2, 0);
+
+        buttonX = (int) (CAMERA.viewportWidth - buttonWidth) / 2;
+        buttonY = (int) (CAMERA.viewportHeight - buttonHeight) / 3;
     }
 
     @Override
@@ -282,73 +277,118 @@ public class GameScreen implements Screen {
     /**
      * @return the screen height
      */
-    public static float getScreenHeight() {return SCREEN_HEIGHT;}
+    public static float getScreenHeight() {
+        return SCREEN_HEIGHT;
+    }
 
     /**
      * @return the screen width
      */
-    public static float getScreenWidth() {return SCREEN_WIDTH;}
+    public static float getScreenWidth() {
+        return SCREEN_WIDTH;
+    }
 
     /**
      * @return the total width of the game world.
      */
-    public static float getWorldWidth() {return WORLD_WIDTH;}
+    public static float getWorldWidth() {
+        return WORLD_WIDTH;
+    }
 
     /**
      * @return the height of the ground in the game world.
      */
-    public static float getGroundHeight() {return groundHeight; }
+    public static float getGroundHeight() {
+        return groundHeight;
+    }
 
     /**
      * A method for the jumping-shoes power-up
      * when the "ground" needs to be the top of "bybanen"
+     *
      * @param groundHeight
      */
     public static void setGroundHeight(int groundHeight) {
-        GameScreen.groundHeight = groundHeight;}
+        GameScreen.groundHeight = groundHeight;
+    }
 
     /**
      * A method to reset the Ground height
+     *
      * @return the original ground height
      */
     public static int resetGroundHeight() {
-        GameScreen.groundHeight = (int) SCREEN_HEIGHT /100;;
+        GameScreen.groundHeight = (int) SCREEN_HEIGHT / 100;
+        ;
         return groundHeight;
     }
+
     /**
      * @return a list of all OldLady obstacles currently in the game.
      */
-    public static List<OldLady> getOldLadyList() {return oldLadyList;}
+    public static List<OldLady> getOldLadyList() {
+        return oldLadyList;
+    }
 
     /**
      * @return a list of all Suitcase obstacles currently in the game.
      */
-    public static List<Suitcase> getSuitcaseList(){return suitcaseList;}
+    public static List<Suitcase> getSuitcaseList() {
+        return suitcaseList;
+    }
 
     /**
      * Sets the list of Suitcase obstacles in the game.
+     *
      * @param list the new list of Suitcase objects.
      */
-    public static void setSuitcaseList(List<Suitcase> list) {suitcaseList = list;}
+    public static void setSuitcaseList(List<Suitcase> list) {
+        suitcaseList = list;
+    }
 
     /**
      * @return a list of all Coins currently in the game.
      */
-    public static List<Coin> getCoinList(){return coinList;}
+    public static List<Coin> getCoinList() {
+        return coinList;
+    }
 
     /**
      * Sets the list of coins in the game.
+     *
      * @param list the new list of coins
      */
-    public static void setCoinList(List<Coin> list) {coinList = list;}
+    public static void setCoinList(List<Coin> list) {
+        coinList = list;
+    }
 
     /**
      * @return a list of all TicketInspector in the game
      */
-    public static List<TicketInspector> getTicketInspectorList(){return ticketInspectorList;}
+    public static List<TicketInspector> getTicketInspectorList() {
+        return ticketInspectorList;
+    }
 
-    public static void setTicketInspectorList(List<TicketInspector> list) {ticketInspectorList = list;}
+    public static void setTicketInspectorList(List<TicketInspector> list) {
+        ticketInspectorList = list;
+    }
 
+    /**
+     * To check if player has pressed Start og play again button
+     *
+     * @return true if button pressed
+     */
+    public Boolean pressedButton() {
+        if (Gdx.input.justTouched()) {
+            Vector3 touch = new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0);
+            CAMERA.unproject(touch);
 
+            return touch.x >= buttonX && touch.x <= buttonX + buttonWidth &&
+                    touch.y >= buttonY && touch.y <= buttonY + buttonHeight;
 
+        }
+        return false;
+    }
 }
+
+
