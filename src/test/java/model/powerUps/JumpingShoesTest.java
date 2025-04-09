@@ -2,10 +2,9 @@ package model.powerUps;
 
 import model.Player;
 import model.Position;
-import model.HitBox;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import view.GameScreen;
 
 import static org.mockito.Mockito.*;
 import static org.junit.jupiter.api.Assertions.*;
@@ -17,19 +16,16 @@ public class JumpingShoesTest {
 
     @BeforeEach
     void setup() {
-        // Opprett mock Player
+
         mockPlayer = mock(Player.class);
 
-        // Sett opp dummy-metoder på Player
-        when(mockPlayer.getPosition()).thenReturn(new Position(100, 100)); // Dummy posisjon
-        shoes = new JumpingShoes(100); // Initialiser JumpingShoes
+        when(mockPlayer.getPosition()).thenReturn(new Position(100, 100));
+        shoes = new JumpingShoes(100);
     }
 
     @Test
     void testActivatePowerUpStartsTimer() {
-        // Act
         boolean active = shoes.activatePowerUps(mockPlayer);
-
         assertTrue(shoes.areShoesUsed());
     }
 
