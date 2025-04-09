@@ -61,4 +61,16 @@ public class Coin implements PowerUpsModel {
         return (coinCounter*10);
     }
 
+    /**
+     * updates coinCounter when paying for a ticket
+     * @return true if enough money, false if not
+     */
+    public static boolean payTicket() {
+        coinCounter -= 1;
+        if (coinCounter < 0) {
+            resetCoinCounter();
+            return false;
+        }
+        return true;
+    }
 }

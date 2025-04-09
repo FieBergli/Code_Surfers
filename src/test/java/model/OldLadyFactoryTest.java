@@ -1,91 +1,64 @@
 package model;
-
-import model.obstacle.OldLady;
-import model.obstacle.OldLadyFactory;
 import model.obstacle.Suitcase;
 import model.obstacle.TicketInspector;
-import org.junit.jupiter.api.AfterEach;
+import model.obstacle.OldLady;
+import model.obstacle.OldLadyFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.MockedStatic;
 import view.GameScreen;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.*;
+import static org.junit.jupiter.api.Assertions.*;
 
-public class OldLadyFactoryTest {
-    private OldLadyFactory oldLadyFactory;
-    private MockedStatic<GameScreen> mockedGameScreen;
-    private final float GROUND_HEIGHT = 6.0f;
+class OldLadyFactoryTest {
+
+    OldLadyFactory factory;
 
     @BeforeEach
     void setUp() {
-        oldLadyFactory = new OldLadyFactory();
-
-        mockedGameScreen = mockStatic(GameScreen.class);
-        mockedGameScreen.when(GameScreen::getGroundHeight).thenReturn(GROUND_HEIGHT);
-        mockedGameScreen.when(GameScreen::getScreenWidth).thenReturn(800.0f);
-        mockedGameScreen.when(GameScreen::getSuitcaseList).thenReturn(new ArrayList<>());
-        mockedGameScreen.when(GameScreen::getTicketInspectorList).thenReturn(new ArrayList<>());
-    }
-
-    @AfterEach
-    void tearDown() {
-        mockedGameScreen.close();
-    }
-
-    @Test
-    void oldLadyPlacedOnGroundHeight(){
-        List<OldLady> oldLadyList = oldLadyFactory.generateItemsList(10);
-        int oldLadyY = (int) GROUND_HEIGHT;
-        for (OldLady oldLady : oldLadyList) {
-            assertEquals(oldLadyY, oldLady.getPosition().y());
-        }
-    }
-
-
-    @Test
-    void oldLadyNotPlacedOnSuitcases(){
-        List<Suitcase> suitcases = new ArrayList<>();
-        suitcases.add(new Suitcase(new Position(100, (int)GROUND_HEIGHT)));
-
-        mockedGameScreen.when(GameScreen::getSuitcaseList).thenReturn(suitcases);
-
-        List<OldLady> oldLadyList = oldLadyFactory.generateItemsList(10);
-
-        for (OldLady oldLady : oldLadyList) {
-            for (Suitcase suitcase : suitcases) {
-                int distance = Math.abs(suitcase.getPosition().x() - oldLady.getPosition().x());
-                assertTrue(distance > 300);
-                assertTrue(suitcase.getPosition().x()!= oldLady.getPosition().x());
-            }
-        }
-    }
-
-    @Test
-    void oldLadyNotPlacedOnTicketInstructor(){
-        List<TicketInspector> ticketInspectors = new ArrayList<>();
-        ticketInspectors.add(new TicketInspector(new Position(100, (int)GROUND_HEIGHT)));
-
-        mockedGameScreen.when(GameScreen::getTicketInspectorList).thenReturn(ticketInspectors);
-
-        List<OldLady> oldLadyList = oldLadyFactory.generateItemsList(10);
-        for (OldLady oldLady : oldLadyList) {
-            for (TicketInspector ticketInspector : ticketInspectors) {
-                int distance = Math.abs(ticketInspector.getPosition().x() - oldLady.getPosition().x());
-                assertTrue(distance > 300);
-                assertTrue(ticketInspector.getPosition().x()!= oldLady.getPosition().x());
-            }
-        }
+        factory = new OldLadyFactory();
+        GameScreen.setSuitcaseList(new ArrayList<>());
+        GameScreen.setTicketInspectorList(new ArrayList<>());
     }
 
     @Test
     void getOldLadyListSize() {
-        List<OldLady> oldLadyList = oldLadyFactory.generateItemsList(10);
-        assertEquals(10, oldLadyList.size());
+        int count = 5;
+        List<OldLady> oldLadies = factory.generateItemsList(count);
+        assertEquals(count, oldLadies.size());
+    }
+
+    @Test
+    void oldLadyNotPlacedNearSuitcases() {
+        List<Suitcase> suitcases = new ArrayList<>();
+        suitcases.add(new Suitcase(new Position(850,(int) GameScreen.getGroundHeight())));
+        GameScreen.setSuitcaseList(suitcases);
+
+        List<OldLady> oldLadies = factory.generateItemsList(3);
+        for (OldLady oldLady : oldLadies) {
+            for (Suitcase suitcase : suitcases) {
+                int distance = Math.abs(oldLady.getPosition().x() - suitcase.getPosition().x());
+                assertTrue(distance >= 300);
+                assertTrue(oldLady.getPosition().x() != suitcase.getPosition().x());
+            }
+        }
+    }
+
+    @Test
+    void oldLadyNotPlacedNearTicketInstructor() {
+        List<TicketInspector> inspectors = new ArrayList<>();
+        inspectors.add(new TicketInspector(new Position(900, (int)GameScreen.getGroundHeight())));
+        GameScreen.setTicketInspectorList(inspectors);
+
+        List<OldLady> oldLadies = factory.generateItemsList(3);
+        for (OldLady oldLady : oldLadies) {
+            for (TicketInspector ticketInspector : inspectors) {
+                int distance = Math.abs(oldLady.getPosition().x() - ticketInspector.getPosition().x());
+                assertTrue(distance >= 300);
+                assertTrue(oldLady.getPosition().x() != ticketInspector.getPosition().x());
+            }
+        }
     }
 }

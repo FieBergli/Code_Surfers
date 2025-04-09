@@ -20,8 +20,8 @@ public class TicketInspectorFactory implements Factory<TicketInspector> {
     public List<TicketInspector> generateItemsList(int count) {
         List<TicketInspector> generateTicketInspector = new ArrayList<>();
 
-        int lastX = 300;
-        int minDistance = 700;
+        int lastX = 1000;
+        int minDistance = 1000;
         Random random = new Random();
 
         for (int i = 0; i < count; i++) {
