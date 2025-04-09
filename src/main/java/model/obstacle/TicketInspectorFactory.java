@@ -3,6 +3,7 @@ package model.obstacle;
 import model.CommonLogic;
 import model.HitBox;
 import model.Position;
+import model.powerUps.Coin;
 import view.GameScreen;
 
 import java.util.ArrayList;
@@ -29,7 +30,8 @@ public class TicketInspectorFactory implements Factory<TicketInspector> {
             int y = (int) GameScreen.getGroundHeight();
             Position position = new Position(x, y);
             TicketInspector ticketInspector = new TicketInspector(position);
-            HitBox ticketInspectorHitBox = new HitBox(position, ticketInspector.getWidth(), ticketInspector.getHeight());
+            HitBox ticketInspectorHitBox = new HitBox(position, ticketInspector.getWidth(),
+                    ticketInspector.getHeight());
 
             boolean validPosition = true;
 
@@ -39,9 +41,10 @@ public class TicketInspectorFactory implements Factory<TicketInspector> {
                     break;
                 }
             }
-
-            if (commonLogic.collisionWithCoin(ticketInspectorHitBox)){
-                validPosition = false;
+            for (Coin coin : GameScreen.getCoinList()) {
+                if (commonLogic.collision(ticketInspectorHitBox, coin.getHitBox()))
+                    validPosition = false;
+                break;
             }
 
             if (!commonLogic.isInScreen(ticketInspectorHitBox)) {
@@ -51,8 +54,7 @@ public class TicketInspectorFactory implements Factory<TicketInspector> {
             if (validPosition) {
                 generateTicketInspector.add(ticketInspector);
                 lastX = x;
-            }
-            else {
+            } else {
                 i--;
             }
         }

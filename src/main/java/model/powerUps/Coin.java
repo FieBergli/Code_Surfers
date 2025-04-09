@@ -1,5 +1,9 @@
 package model.powerUps;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.audio.Sound;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 import model.HitBox;
 import model.Position;
 import view.GameScreen;
@@ -8,11 +12,21 @@ public class Coin implements PowerUpsModel {
     private final Position position;
     public static int coinCounter = 0;
     private final HitBox hitBox;
-    private final float coinWidth = GameScreen.getScreenWidth()/12;
-    private final float coinHeight = GameScreen.getScreenHeight()/12;
-
-    public Coin(Position position) {
-        this.position = position;
+    private final float coinWidth;
+    private final float coinHeight;
+    private final Sound coinSound = Gdx.audio.newSound(Gdx.files.internal("coin-257878.mp3"));
+    
+    public Coin(Position pos) {
+        coinTexture = new Texture("coin.png");
+        if (coinTexture == null) {
+            throw new IllegalStateException("Coin texture is not initialized.");
+        }
+        this.sprite = new Sprite(coinTexture);
+        this.coinWidth = GameScreen.getScreenWidth()/12;  // Set desired size
+        this.coinHeight = GameScreen.getScreenHeight()/12;
+        float coinGround = GameScreen.getGroundHeight() + 50;
+        this.sprite.setSize(coinWidth, coinHeight);
+        sprite.setPosition(pos.x(), coinGround);
         this.hitBox = new HitBox(getPosition(), (int) coinWidth, (int) coinHeight);
     }
 
@@ -52,7 +66,11 @@ public class Coin implements PowerUpsModel {
     /**
      * Updates the coinCounter
      */
-    public void collectCoin() {coinCounter++;}
+    public void collectCoin() {
+        System.out.println(coinCounter);
+        coinSound.play(10);
+        coinCounter++;        
+    }
 
     /**
      * @return the coinCounter
