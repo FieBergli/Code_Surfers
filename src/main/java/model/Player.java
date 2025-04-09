@@ -213,6 +213,9 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
             if(commonLogic.collisionWithCoin(newHitBox)) {
                 GameScreen.getCoinList().removeIf(coin -> commonLogic.collision(coin.getHitBox(), newHitBox));
             }
+            if(commonLogic.collisionWithJumpingShoes(this)) {
+                GameScreen.getCoinList().removeIf(coin -> commonLogic.collision(coin.getHitBox(), newHitBox));
+            }
         }
     }
 
@@ -304,5 +307,13 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
     public int resetJumpStrength(){
         jumpStrength = (int) GameScreen.getScreenHeight()/40;
         return jumpStrength;
+    }
+
+    /**
+     * A method to now if the player is currently in the air
+     * @return true if player is jumping
+     */
+    public boolean isJumping(){
+        return isJumping;
     }
 }
