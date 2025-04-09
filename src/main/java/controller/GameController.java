@@ -2,7 +2,9 @@ package controller;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
+import model.GameState;
 import model.Player;
+import view.GameScreen;
 
 public class GameController {
 
@@ -30,5 +32,6 @@ public class GameController {
         if (Gdx.input.isKeyPressed(Input.Keys.UP) || Gdx.input.isKeyPressed(Input.Keys.SPACE)) {
             player.jump();
         }
+
     }
 }
