@@ -8,10 +8,7 @@
 - Link til trelloboard, litt usikker om man kan ha en observator på trello uten premium versjonen.
   https://trello.com/invite/b/6799f29f936f47e3402f86df/ATTI49343822b2d0e9111a85b30ba76688a1003B2EF1/inf112
 
-## Hvordan fungerte rollene?
-
-
-
+  
 ## Få oversikt over forventet produkt
 ### MVP
 1. Vise et bilde av en bybane, 2D verden
@@ -22,9 +19,19 @@
 6. Registrere antall liv, spilleren skal starte med tre liv, og skal kunne miste liv dersom spilleren kolliderer med et hinder
 7. Start- og sluttskjerm. Start skjerm har en knapp som sender bruker til starten av spillet. Slutt skjerm viser statistikk over brukerens runde, om det er game over eller fullført spill.
 
-Til ettertanke har gruppen reflektert over målene vi satt som MVP. Noen av punktene har vært litt ambisiøse, ettersom mye grunnleggende funskjonalitet måtte være på plass før vi kunne begynne
-å implementere punkter som spillerens liv. Vi har prioritert å bruke tid på å opprette en gameworld, en spiller med horisontal bevegelse, en spiller som kan hoppe og et kamera som følger spillerens bevegelser gjennom bybanen. Vi har også en aktiv branch for hinder implementasjon, som nærmer seg et ferdig produkt vi kan merge til main.
-
+### Forventet slutt produkt 
+* En spiller kan bevege seg med piltastene og bruker museklikk på hjem og avslutt skjerm.
+* Spillet skal bestå en en figur og en bakgrunn hvor vi ser både himmelen og bybanen.
+* Spilleren har tre liv som det er mulig å miste, men ikke mulig å få flere liv underveis.
+* Hinderne i spillet skal gjøre det vanskeligere for spilleren å komme seg til mål (Flesland)
+* Hindere består av koffert, gammel dame og billettekontrollør
+  * Koffert står i veien, ikke skadelig men må hoppe over.
+  * Gammel dame går frem og tilbake, spiller mister et liv dersom du treffer henne, men det er mulig å hoppe over henne.
+  * Billettekontrollør står i ro og det er ikke mulig å hoppe over. Du må kjøpe en billette når du møter han, det koster 30 kr. Har du ikke nok penger mister du et liv for å komme forbi han.
+* Spilleren kan også plukke opp mynter og jumping shoes på veien
+  * myntene brukes for å kjøpe billette
+  * jumping shoes er en powerup som gjør at spilleren kan gå på taket av bybanen, når tiden går ut vil spiller falle inn i bybanen.
+* Spilleren kommer seg i mål når den når Flesland på enden av bybanen.
 
 ### Brukerhistorier
 * Som spiller ønsker jeg å navigere karakteren min ved å gå til venstre, høyre og å kunne hoppe ved bruk av piltastene,
@@ -32,12 +39,19 @@ Til ettertanke har gruppen reflektert over målene vi satt som MVP. Noen av punk
 * Som spiller trenger jeg også å kunne skille plattformer/hinder fra bakgrunnselementer slik at jeg vet hvordan jeg skal styre spillfiguren.
 * Som spiller ønsker jeg en tydelig visning av mine gjenværende liv og eventuelle aktive powerups (som billett), slik at jeg raskt kan vurdere min situasjon og ta riktige beslutninger underveis.
 * Som spiller ønsker jeg at kameraet skal følge karakteren min mens jeg beveger meg, slik at jeg alltid har god oversikt over hva som kommer foran meg.
-* Som spiller ønsker jeg at karakteren min skal kunne sample power-ups(feks billett) som gir midlertidige fordeler.
+* Som spiller ønsker jeg at karakteren min skal kunne sample power-ups(coins og jumping-shoes) som gir midlertidige fordeler.
+* Som spiller ønsker jeg å kunne bruke myntene jeg samler opp på veien. 
 * Som spiller ønsker jeg at vanskelighetsgraden øker etter hvert som jeg kommer videre i spillet, slik at det forblir utfordrende.
 * Som spiller ønsker jeg at lydeffekter og musikk skal endres dynamisk basert på hva som skjer i spillet, slik at atmosfæren blir mer engasjerende.
 * Som utvikler ønsker jeg å lage en klasse for plattformer og hindringer, slik at jeg enkelt kan legge til forskjellige typer terreng i spillet.
 * Som utvikler ønsker jeg å implementere en robust kollisjonsdeteksjon for bakken og vegger, slik at spilleren ikke kan falle gjennom plattformer eller gå gjennom objekter.
 * Som utvikler ønsker jeg å lage en fysikkmotor for hopp og kollisjonsdeteksjon, slik at spilleren kan bevege seg realistisk over plattformer.
+* Som utvikler ønsker jeg et klart filsystem hvor det er klart adskilte klassen som følger MVC prinsippet.
+
+
+
+## Hvordan fungerte rollene?
+* Vi har gått vekk fra de originale rollene, og fordeler heller oppgaver på hvert møte.
 
 ## Hvordan vi tenker å gjøre det videre.
 - Nå som vi har en god base til spillet blir det lettere å prøve oppsettet med faste roller, hvor vi har ulike hoved ansvarsområder.
@@ -55,6 +69,8 @@ Til ettertanke har gruppen reflektert over målene vi satt som MVP. Noen av punk
 - Git ansvarlig - Maya og Fie
 * Vi prøver på nytt med de rollene vi satte i del A, men vi er fleksible og kan bytte for at gruppen beholder best arbeidsflyt.
 
+
+
 ## Team og prosjektmetodikk
 
 
@@ -70,17 +86,18 @@ Til ettertanke har gruppen reflektert over målene vi satt som MVP. Noen av punk
 ## Hva har vi klart og hva kan forbedres
 
 
-## Committer
+### Committer
 
 
-## 3 forbredringsprunkter
+### 3 forbredringsprunkter
 
 
 ## Krav og spesifikasjon
+Siden forrige oblig har vi prioritert tester, hindere/coin collector, liv og javadoc. På de fleste MVP punktene har vi kommet forbi.
 
 
-# Kode
-## Dette har vi fikset siden sist
+## Kode
+### Dette har vi fikset siden sist
 
 
 * Klassediagram:
