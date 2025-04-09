@@ -9,8 +9,7 @@ import model.Position;
 import view.GameScreen;
 
 public class Coin implements PowerUpsModel {
-    private final Sprite sprite;
-    private static Texture coinTexture;
+    private final Position position;
     public static int coinCounter = 0;
     private final HitBox hitBox;
     private final float coinWidth;
@@ -53,7 +52,7 @@ public class Coin implements PowerUpsModel {
 
     @Override
     public Position getPosition() {
-        return new Position((int) sprite.getX(), (int) sprite.getY());
+        return position;
     }
 
     @Override
