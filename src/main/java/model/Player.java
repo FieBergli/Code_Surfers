@@ -45,6 +45,9 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     private final float heartSize = 40f;
     private final float padding = 10f;
     private LocalDateTime invincibleUntil = LocalDateTime.now();
+    private LocalDateTime ticketCooldownUntil = LocalDateTime.now();
+    private boolean hasRecentlyPaid = false;
+
 
 
     public Player(int startX, int startY) {
@@ -235,9 +238,19 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
         System.out.println("one life lost");
         if (lives <= 0){
             isAlive = false;
-            setGameState(GameState.GAME_OVER);
         }
     }
+
+    private boolean isTicketPayed(){
+        if (!hasRecentlyPaid && Coin.payTicket()){
+            hasRecentlyPaid = true;
+        }
+        return hasRecentlyPaid;
+    }
+    public boolean isTicketCooldownOver() {
+        return LocalDateTime.now().isAfter(ticketCooldownUntil);
+    }
+
 
     /**
      * Checks if player collides with an Obsticle of type OldLady and/or ticket inspector.
@@ -248,10 +261,16 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
             loseLife();
             invincibleUntil = LocalDateTime.now().plusSeconds(1);
         }
-        if (commonLogic.collisionWithTicketInspector(hitBox) && !Coin.payTicket()){
-                Coin.payTicket();
-                loseLife();
-                invincibleUntil = LocalDateTime.now().plusSeconds(1);
+        if (commonLogic.collisionWithTicketInspector(hitBox)) {
+            if (LocalDateTime.now().isAfter(ticketCooldownUntil)){
+                hasRecentlyPaid = false;}
+            if  (!hasRecentlyPaid){
+                    if (!Coin.payTicket())
+                        loseLife();
+                    hasRecentlyPaid = true;
+                    ticketCooldownUntil = LocalDateTime.now().plusSeconds(2);
+
+            }
         }
     }
 

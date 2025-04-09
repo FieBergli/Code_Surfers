@@ -96,10 +96,12 @@ public class Coin implements PowerUpsModel {
      * updates coinCounter when paying for a ticket
      * @return true if enough money, false if not
      */
-    public static boolean payTicket(){
-        coinCounter -= 29;
-        if (coinCounter < 0)
+    public static boolean payTicket() {
+        coinCounter -= 3;
+        if (coinCounter < 0) {
+            resetCoinCounter();
             return false;
+        }
         return true;
     }
 
