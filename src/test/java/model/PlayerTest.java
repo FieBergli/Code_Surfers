@@ -66,6 +66,7 @@ class PlayerTest {
         player = new Player(100, 200);
         setSuitcaseList(new ArrayList<>());
         setCoinList(new ArrayList<>());
+        getOldLadyList();
     }
 
     @Test

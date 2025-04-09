@@ -166,16 +166,17 @@ public class GameScreen implements Screen {
 
         MyGame.batch.end();
 
-       if (!player.isAlive()) {
-           currentGameState = GameState.GAME_OVER;}
+        if (!player.isAlive()) {
+            currentGameState = GameState.GAME_OVER;
+        }
     }
 
-    private void drawRollingBackground(){
+    private void drawRollingBackground() {
         float backgroundRatio = gameBackground.getWidth() / (float) gameBackground.getHeight();
         float backgroundHeight = gamePort.getWorldHeight() / 2;
         float backgroundWidth = backgroundHeight * backgroundRatio;
 
-        int numBackgrounds = (int) Math.ceil(WORLD_WIDTH/backgroundWidth);
+        int numBackgrounds = (int) Math.ceil(WORLD_WIDTH / backgroundWidth);
 
         for (int i = 0; i < numBackgrounds; i ++) {
             float currentWidth = i * backgroundWidth;
@@ -190,7 +191,7 @@ public class GameScreen implements Screen {
         }
     }
 
-    private void updateCamera(){
+    private void updateCamera() {
         if (player.getPosition().x() > CAMERA.position.x) {
             CAMERA.position.x = player.getPosition().x();
         }
@@ -254,22 +255,30 @@ public class GameScreen implements Screen {
     /**
      * @return the screen height
      */
-    public static float getScreenHeight() {return SCREEN_HEIGHT;}
+    public static float getScreenHeight() {
+        return SCREEN_HEIGHT;
+    }
 
     /**
      * @return the screen width
      */
-    public static float getScreenWidth() {return SCREEN_WIDTH;}
+    public static float getScreenWidth() {
+        return SCREEN_WIDTH;
+    }
 
     /**
      * @return the total width of the game world.
      */
-    public static float getWorldWidth() {return WORLD_WIDTH;}
+    public static float getWorldWidth() {
+        return WORLD_WIDTH;
+    }
 
     /**
      * @return the height of the ground in the game world.
      */
-    public static float getGroundHeight() {return groundHeight; }
+    public static float getGroundHeight() {
+        return groundHeight;
+    }
 
     /**
      * A method for the jumping-shoes power-up
@@ -277,48 +286,68 @@ public class GameScreen implements Screen {
      * @param groundHeight the new ground height
      */
     public static void setGroundHeight(int groundHeight) {
-        GameScreen.groundHeight = groundHeight;}
+        GameScreen.groundHeight = groundHeight;
+    }
 
     /**
      * A method to reset the Ground height
+     *
      * @return the original ground height
      */
     public static int resetGroundHeight() {
-        GameScreen.groundHeight = (int) SCREEN_HEIGHT /100;;
+        GameScreen.groundHeight = (int) SCREEN_HEIGHT / 100;
+        ;
         return groundHeight;
     }
+
     /**
      * @return a list of all OldLady obstacles currently in the game.
      */
-    public static List<OldLady> getOldLadyList() {return oldLadyList;}
+    public static List<OldLady> getOldLadyList() {
+        return oldLadyList;
+    }
 
     /**
      * @return a list of all Suitcase obstacles currently in the game.
      */
-    public static List<Suitcase> getSuitcaseList(){return suitcaseList;}
+    public static List<Suitcase> getSuitcaseList() {
+        return suitcaseList;
+    }
 
     /**
      * Sets the list of Suitcase obstacles in the game.
+     *
      * @param list the new list of Suitcase objects.
      */
-    public static void setSuitcaseList(List<Suitcase> list) {suitcaseList = list;}
+    public static void setSuitcaseList(List<Suitcase> list) {
+        suitcaseList = list;
+    }
 
     /**
      * @return a list of all Coins currently in the game.
      */
-    public static List<Coin> getCoinList(){return coinList;}
+    public static List<Coin> getCoinList() {
+        return coinList;
+    }
 
     /**
      * Sets the list of coins in the game.
+     *
      * @param list the new list of coins
      */
-    public static void setCoinList(List<Coin> list) {coinList = list;}
+    public static void setCoinList(List<Coin> list) {
+        coinList = list;
+    }
 
     /**
      * @return a list of all TicketInspector in the game
      */
-    public static List<TicketInspector> getTicketInspectorList(){return ticketInspectorList;}
+    public static List<TicketInspector> getTicketInspectorList() {
+        return ticketInspectorList;
+    }
 
-    public static void setTicketInspectorList(List<TicketInspector> list) {ticketInspectorList = list;}
+    public static void setTicketInspectorList(List<TicketInspector> list) {
+        ticketInspectorList = list;
+    }
 
 }
