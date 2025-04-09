@@ -18,7 +18,7 @@ public class CommonLogic implements ICommonLogic{
         }
         return false;
     }
-
+    @Override
     public boolean collisionWithTicketInspector(HitBox hitBox) {
         for (TicketInspector ticketInspector : GameScreen.getTicketInspectorList()){
             if (collision(ticketInspector.getHitBox(), hitBox)){

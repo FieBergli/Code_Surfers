@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import controller.ControllablePlayerModel;
+import model.powerUps.Coin;
 import view.GameScreen;
 import view.ViewablePlayerModel;
 
@@ -15,7 +16,7 @@ import java.time.LocalDateTime;
 /**
  * This class holds the players position and has the methods to move() and jump()
  */
-public class Player implements ViewablePlayerModel, ControllablePlayerModel {
+public class Player implements ViewablePlayerModel, ControllablePlayerModel, LifeHandler {
     private static final int SPEED = 7; // pixels
 
     private final Sprite playerSprite;
@@ -44,6 +45,10 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     private final float heartSize = 40f;
     private final float padding = 10f;
     private LocalDateTime invincibleUntil = LocalDateTime.now();
+    private LocalDateTime ticketCooldownUntil = LocalDateTime.now();
+    private boolean hasRecentlyPaid = false;
+
+
 
     public Player(int startX, int startY) {
         this.playerTextureLeft = new Texture("touristLeft.png");
@@ -228,23 +233,34 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     @Override
     public int getLives() {return lives;}
 
+
     public void loseLife() {
         lives --;
         System.out.println("one life lost");
         if (lives <= 0){
             isAlive = false;
-            setGameState(GameState.GAME_OVER);
         }
     }
 
     /**
-     * Checks if player collides with an Obsticle of type OldLady and/or ticket condctor.
+     * Checks if player collides with an Obsticle of type OldLady and/or ticket inspector.
      * If collision detected, one life is lost. If all three lives are lost, its GAMEOVER.
      */
     public void checkPlayerCollisionObsticles(){
-        if (commonLogic.collisionWithOldLadies(hitBox) && isInvincible() ){
+        if (commonLogic.collisionWithOldLadies(hitBox) && isInvincible()  ){
             loseLife();
             invincibleUntil = LocalDateTime.now().plusSeconds(1);
+        }
+        if (commonLogic.collisionWithTicketInspector(hitBox)) {
+            if (LocalDateTime.now().isAfter(ticketCooldownUntil)){
+                hasRecentlyPaid = false;}
+            if  (!hasRecentlyPaid){
+                    if (!Coin.payTicket())
+                        loseLife();
+                    hasRecentlyPaid = true;
+                    ticketCooldownUntil = LocalDateTime.now().plusSeconds(2);
+
+            }
         }
     }
 
