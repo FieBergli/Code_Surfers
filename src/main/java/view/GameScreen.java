@@ -97,9 +97,8 @@ public class GameScreen implements Screen {
     }
 
     private void startNewGame() {
-        this.player.dispose(); // clean up textures
+        this.player.dispose();
 
-        // Re-create game objects fresh
         this.player = new Player(1, groundHeight);
         this.controller = new GameController(player);
 
@@ -109,8 +108,6 @@ public class GameScreen implements Screen {
         oldLadyList = oldLadyFactory.generateItemsList(10);
 
         jumpingShoes = new JumpingShoes(800, player);
-
-        // Reset any static counters if needed
         Coin.resetCoinCounter();
     }
 
