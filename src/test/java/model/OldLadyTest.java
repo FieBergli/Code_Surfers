@@ -28,7 +28,7 @@ class OldLadyTest {
 
     @Test
     void getWidthTest() {
-        assertEquals(150, oldLady.getWidth());
+        assertEquals(100, oldLady.getWidth());
     }
 
     @Test
@@ -96,7 +96,7 @@ class OldLadyTest {
 
     @Test
     void testGetHitBox(){
-        HitBox hitBox = new HitBox(oldLady.getPosition(), (int) (oldLady.getWidth()*0.8), oldLady.getHeight());
+        HitBox hitBox = new HitBox(oldLady.getPosition(), oldLady.getWidth(), oldLady.getHeight());
         assertEquals(oldLady.getHitBox(), hitBox);
     }
 

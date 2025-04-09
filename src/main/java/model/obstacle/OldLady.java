@@ -11,7 +11,7 @@ public class OldLady implements Obstacle {
     private int direction = 1;
 
     private final int distance;
-    private final int width = 150;
+    private final int width = 100;
     private final int height = 150;
 
     private HitBox hitBox;
@@ -22,7 +22,7 @@ public class OldLady implements Obstacle {
         this.position = new Position(position.x(), position.y());
         this.distance = distance;
         this.speed = speed;
-        this.hitBox = new HitBox(position, (int)(width * 0.8), height);
+        this.hitBox = new HitBox(position, width, height);
     }
 
     @Override
