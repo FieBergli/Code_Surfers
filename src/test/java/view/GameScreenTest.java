@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import model.GameState;
 import view.GameScreen;
 
-public class GameScreenTest {
+class GameScreenTest {
 
     @Test
     void welcomeScreenTest() {

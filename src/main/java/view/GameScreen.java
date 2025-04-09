@@ -300,7 +300,6 @@ public class GameScreen implements Screen {
      */
     public static int resetGroundHeight() {
         GameScreen.groundHeight = (int) SCREEN_HEIGHT / 100;
-        ;
         return groundHeight;
     }
 
@@ -311,6 +310,10 @@ public class GameScreen implements Screen {
         return oldLadyList;
     }
 
+    /**
+     * Sets the list of OldLady obstacles in the game
+     * @param list the new list of OldLady objects
+     */
     public static void setOldLadyList(List<OldLady> list) {
         oldLadyList = list;
     }

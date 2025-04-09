@@ -174,4 +174,15 @@ class OldLadyTest {
     void sameOldLadyObject(){
         assertEquals(oldLady, oldLady);
     }
+
+    @Test
+    void testHashCode() {
+        OldLady oldLady  = new OldLady(startPosition, 200, 10);
+        OldLady identicOldLady = new OldLady(startPosition, 200, 10);
+        assertEquals(oldLady.hashCode(), identicOldLady.hashCode());
+
+        OldLady newOldLady = new OldLady(startPosition, 100, 5);
+        OldLady identicNewOldLady = new OldLady(startPosition, 100, 5);
+        assertEquals(newOldLady.hashCode(), identicNewOldLady.hashCode());
+    }
 }
