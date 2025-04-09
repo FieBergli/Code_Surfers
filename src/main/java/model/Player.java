@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import controller.ControllablePlayerModel;
+import model.powerUps.Coin;
 import view.GameScreen;
 import view.ViewablePlayerModel;
 
@@ -44,6 +45,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     private final float heartSize = 40f;
     private final float padding = 10f;
     private LocalDateTime invincibleUntil = LocalDateTime.now();
+
 
     public Player(int startX, int startY) {
         this.playerTextureLeft = new Texture("touristLeft.png");
@@ -238,13 +240,18 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     }
 
     /**
-     * Checks if player collides with an Obsticle of type OldLady and/or ticket condctor.
+     * Checks if player collides with an Obsticle of type OldLady and/or ticket inspector.
      * If collision detected, one life is lost. If all three lives are lost, its GAMEOVER.
      */
     public void checkPlayerCollisionObsticles(){
-        if (commonLogic.collisionWithOldLadies(hitBox) && isInvincible() ){
+        if (commonLogic.collisionWithOldLadies(hitBox) && isInvincible()  ){
             loseLife();
             invincibleUntil = LocalDateTime.now().plusSeconds(1);
+        }
+        if (commonLogic.collisionWithTicketInspector(hitBox) && !Coin.payTicket()){
+                Coin.payTicket();
+                loseLife();
+                invincibleUntil = LocalDateTime.now().plusSeconds(1);
         }
     }
 
