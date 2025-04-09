@@ -52,12 +52,6 @@ public class HitBox {
         return new HitBox(newPos, width, height);
     }
 
-
-    @Override
-    public String toString() {
-        return "HitBox [pos=" + pos + ", width=" + width + ", height=" + height + "]";
-    }
-
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
