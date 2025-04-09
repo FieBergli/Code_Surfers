@@ -11,12 +11,10 @@ import java.util.List;
 import java.util.Random;
 
 public class SuitcaseFactory implements Factory<Suitcase> {
-    private List<Suitcase> suitcaseList;
-    private final Texture suitcasePicture;
-    private final Random random = new Random();
+    private final Random random;
 
     public SuitcaseFactory() {
-        this.suitcasePicture = new Texture(Gdx.files.internal("suitcase.png"));
+        random = new Random();
     }
 
     @Override
@@ -32,15 +30,6 @@ public class SuitcaseFactory implements Factory<Suitcase> {
             lastX = x;
         }
 
-        suitcaseList = generateSuitcaseList;
-
         return generateSuitcaseList;
-    }
-
-    @Override
-    public void render(SpriteBatch batch) {
-        for (Suitcase suitcase : suitcaseList) {
-            batch.draw(suitcasePicture, suitcase.getPosition().x(), suitcase.getPosition().y(), suitcase.getWidth(), suitcase.getHeight());
-        }
     }
 }

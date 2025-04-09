@@ -31,6 +31,13 @@ public interface ICommonLogic {
      */
     boolean collisionWithOldLadies(HitBox hitBox);
 
+    /**
+     * If player player crasher into a ticket inspector
+     * @param hitBox
+     * @return true if collides, false else
+     */
+    boolean collisionWithTicketInspector(HitBox hitBox);
+
 
     /**
      * Check if object is in the screen

@@ -66,6 +66,7 @@ class PlayerTest {
         player = new Player(100, 200);
         setSuitcaseList(new ArrayList<>());
         setCoinList(new ArrayList<>());
+        setOldLadyList(new ArrayList<>());
     }
 
     @Test
@@ -185,23 +186,5 @@ class PlayerTest {
 
         assertDoesNotThrow(() -> player.renderHearts(mockBatch, mockCamera));
     }
-
-
-
-
-/**
-    @Test
-    void testSetGameState() {
-        GameState gameState = player.setGameState(null);
-        assertNull(gameState);
-        // setGameState er implementert feil, så testen nedenfor funker ikke
-//        GameState gameState = GameState.ACTIVE_GAME;
-//        player.setGameState(gameState);
-//        GameState gameState2 = player.getGameState();
-//        assertEquals(gameState, gameState2, "Game state should be the same");
-    }
-
-*/
-
 
 }
