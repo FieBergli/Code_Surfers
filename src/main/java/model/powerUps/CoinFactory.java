@@ -1,8 +1,5 @@
 package model.powerUps;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import model.Position;
 import model.obstacle.Factory;
 import model.obstacle.Suitcase;
@@ -21,9 +18,6 @@ public class CoinFactory implements Factory<Coin> {
     public CoinFactory(){
         random = new Random();
         commonLogic = new CommonLogic();
-
-//        Texture coinTexture = new Texture(Gdx.files.internal("coin.png"));
-//        Coin.setCoinTexture(coinTexture);
     }
 
     /**
