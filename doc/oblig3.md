@@ -72,13 +72,25 @@
 
 
 ## Team og prosjektmetodikk
-
+Vi har benyttet oss av prosjektmetodikkene Scrum og Kanban, og det har fungert veldig godt for vårt team. 
 
 ### Scrum
-
+Vi har tatt inspirasjon fra prosjektmetodikken Scrum ved å holde jevnlige møter 
+gjennom prosjektet. Vi har hatt mellom 1-2 møter hver uke hvor vi setter et mål 
+om hva vi ønsker å få til før neste møte. Likevel så har vi ikke hatt det så strengt 
+at alle må vært ferdig med oppgaven sin før neste måte, det fører oss over til den 
+andre prosjektmetodikken Kanban. 
 
 ### Kanban
+Ettersom at Kanman er litt mer flytende fremdrift, så har vi benyttet oss litt av denne 
+metodikken også. Selv om vi i utgangspunktet har en målsetning om hva som skal være klart 
+før hvert møte, så er det ikke alltid det lar seg gjøre. Derfor har vi en Trello tavle hvor
+vi hele tiden kan si om noe er "in-progress" eller om det er ferdig. Så fort man er ferdig 
+med sin oppgave så har vi vist det i det neste møte.
 
+Vi synes kombinasjonen av Scrum og Kanban har fungert godt for oss, det sikrer at alle har arbeidsoppgaver
+de jobber med hver uke, men dersom man finner ut at noe tar lengre tid eller er vanskligere enn antatt så 
+har de ikke en fast "deadline". I stedet kan man jobbe videre med samme arbeidsoppgave til neste møte.
 
 ## Gruppedynamikk og kommunikasjon
 
@@ -89,7 +101,7 @@
 ### Committer
 
 
-### 3 forbredringsprunkter
+### 3 forbredringspunkter
 
 
 ## Krav og spesifikasjon
