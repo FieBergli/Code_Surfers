@@ -13,11 +13,17 @@ import java.util.List;
 import java.util.Random;
 
 public class TicketInspectorFactory implements Factory<TicketInspector> {
+    private final CommonLogic commonLogic;
+    private final Texture ticketInspectorPicture;
+
+    public TicketInspectorFactory() {
+        commonLogic = new CommonLogic();
+        ticketInspectorPicture = new Texture(Gdx.files.internal("ticket_inspector.png"));
+    }
 
     @Override
     public List<TicketInspector> generateItemsList(int count) {
         List<TicketInspector> generateTicketInspector = new ArrayList<>();
-        CommonLogic commonLogic = new CommonLogic();
 
         int lastX = 300;
         int minDistance = 700;
@@ -57,13 +63,5 @@ public class TicketInspectorFactory implements Factory<TicketInspector> {
         }
         return generateTicketInspector;
 
-    }
-
-    @Override
-    public void render(SpriteBatch batch) {
-        Texture ticketInspectorPicture = new Texture(Gdx.files.internal("ticket_inspector.png"));
-        for (TicketInspector ticketInspector : GameScreen.getTicketInspectorList()) {
-            batch.draw(ticketInspectorPicture, ticketInspector.getPosition().x(), ticketInspector.getPosition().y(), ticketInspector.getWidth(), ticketInspector.getHeight());
-        }
     }
 }

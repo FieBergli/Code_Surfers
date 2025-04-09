@@ -43,6 +43,8 @@ public class GameScreen implements Screen {
 
     private static JumpingShoes jumpingShoes;
 
+    private final Render render = new Render();
+
 
     private static List<TicketInspector> ticketInspectorList;
     private TicketInspectorFactory ticketInspectorFactory = new TicketInspectorFactory();
@@ -184,10 +186,10 @@ public class GameScreen implements Screen {
         drawRollingBackground();
         player.render(MyGame.batch);
         player.renderHearts(MyGame.batch, CAMERA);
-        oldLadyFactory.render(MyGame.batch);
-        suitcaseFactory.render(MyGame.batch);
-        coinFactory.render(MyGame.batch);
-        ticketInspectorFactory.render(MyGame.batch);
+        render.renderOldLady(MyGame.batch);
+        render.renderSuitcase(MyGame.batch);
+        render.renderCoin(MyGame.batch);
+        render.renderTicketInspector(MyGame.batch);
         jumpingShoes.render(MyGame.batch);
 
         float textX = CAMERA.position.x - CAMERA.viewportWidth / 2 + 20;

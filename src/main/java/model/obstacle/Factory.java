@@ -17,11 +17,11 @@ public interface Factory<T> {
      */
     List<T> generateItemsList(int count);
 
-    /**
-     * Renders the items on the screen
-     * Used in the GameScreen class
-     * @param batch the spritebatch to render the items on
-     */
-    void render(SpriteBatch batch);
+//    /**
+//     * Renders the items on the screen
+//     * Used in the GameScreen class
+//     * @param batch the spritebatch to render the items on
+//     */
+//    void render(SpriteBatch batch);
 
 }
