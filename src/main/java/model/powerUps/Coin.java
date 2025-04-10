@@ -2,8 +2,6 @@ package model.powerUps;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.audio.Sound;
-import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.Sprite;
 import model.HitBox;
 import model.Position;
 import view.GameScreen;
