@@ -68,6 +68,7 @@ class PlayerTest {
         setCoinList(new ArrayList<>());
         setOldLadyList(new ArrayList<>());
         setTicketInspectorList(new ArrayList<>());
+        setJumpingShoesList(new ArrayList<>());
     }
 
     @Test

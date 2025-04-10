@@ -370,6 +370,14 @@ public class GameScreen implements Screen {
     }
 
     /**
+     * Sets the list of jumping shoes in the game.
+     * @param list the new list of jumping shoes
+     */
+    public static void setJumpingShoesList(List<JumpingShoes> list) {
+        jumpingShoesList = list;
+    }
+
+    /**
      * @return a list of all TicketInspector in the game
      */
     public static List<TicketInspector> getTicketInspectorList() {
