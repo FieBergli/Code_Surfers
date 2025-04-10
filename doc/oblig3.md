@@ -43,6 +43,7 @@
 * Som spiller ønsker jeg å kunne bruke myntene jeg samler opp på veien. 
 * Som spiller ønsker jeg at vanskelighetsgraden øker etter hvert som jeg kommer videre i spillet, slik at det forblir utfordrende.
 * Som spiller ønsker jeg at lydeffekter og musikk skal endres dynamisk basert på hva som skjer i spillet, slik at atmosfæren blir mer engasjerende.
+* Som spiller ønsker jeg å bruke en powerup som lar meg hoppe høyere og nå nye områder, slik at jeg får flere muligheter i spillet.
 * Som utvikler ønsker jeg å lage en klasse for plattformer og hindringer, slik at jeg enkelt kan legge til forskjellige typer terreng i spillet.
 * Som utvikler ønsker jeg å implementere en robust kollisjonsdeteksjon for bakken og vegger, slik at spilleren ikke kan falle gjennom plattformer eller gå gjennom objekter.
 * Som utvikler ønsker jeg å lage en fysikkmotor for hopp og kollisjonsdeteksjon, slik at spilleren kan bevege seg realistisk over plattformer.
@@ -105,7 +106,13 @@ har de ikke en fast "deadline". I stedet kan man jobbe videre med samme arbeidso
 
 
 ## Krav og spesifikasjon
-Siden forrige oblig har vi prioritert tester, hindere/coin collector, liv og javadoc. På de fleste MVP punktene har vi kommet forbi.
+* Siden forrige oblig har vi prioritert testing, hindere/coin collection, liv-system og JavaDoc. Vi har nå kommet et godt stykke forbi alle punktene i MVP. Vi har valgt å prioritere funksjonalitet som gjør det mulig å spille spillet fra start til slutt, som kollisjoner, liv, hinder, powerups og myntsamling, slik at spillet får en tydelig mening og progresjon.
+* Fremover vil vi fokusere på å:
+  - Legge til en hjelpeskjerm fra startskjermen som forklarer hvordan spillet fungerer
+  - Fullføre lydeffektene for å gjøre spillet mer engasjerende
+  - Skrive flere tester
+  - Forbedre UX-design og brukeropplevelse
+* Når vi oppdager bugs (for eksempel feil i kollisjonsdeteksjon), prioriterer vi å fikse dem raskt for å opprettholde en stabil spillopplevelse.
 
 
 ## Kode
