@@ -19,7 +19,7 @@ public class OldLady implements Obstacle {
 
     public OldLady(Position position, int distance, int speed) {
         this.startPosition = position;
-        this.position = new Position(position.x(), position.y());
+        this.position = position != null ? new Position(position.x(), position.y()) : null;
         this.distance = distance;
         this.speed = speed;
         this.hitBox = new HitBox(position, width, height);
