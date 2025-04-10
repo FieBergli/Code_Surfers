@@ -178,6 +178,12 @@
 						<goals>
 							<goal>report</goal>
 						</goals>
+						<configuration>
+							<!-- klasser som ikke skal være med i coverage rapport listes her! -->
+
+							<excludes>**/view/*</excludes> <!-- alle klasser i pakker som heter view -->
+							<excludes>**/view/**</excludes> <!-- alle klasser i pakker som heter view, inkl underpakker -->
+						</configuration>
 					</execution>
 				</executions>
 			</plugin>
