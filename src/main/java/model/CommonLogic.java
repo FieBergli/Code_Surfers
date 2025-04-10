@@ -54,7 +54,7 @@ public class CommonLogic implements ICommonLogic{
     public boolean collisionWithJumpingShoes(Player player) {
         HitBox hitBox = player.getHitBox();
         for (JumpingShoes shoes : GameScreen.getJumpingShoesList()) {
-            if(shoes.getHitBox() != null && collision(hitBox, shoes.getHitBox())) {
+            if(collision(hitBox, shoes.getHitBox())) {
                 shoes.activatePowerUps(player);
                 return true;
             }
