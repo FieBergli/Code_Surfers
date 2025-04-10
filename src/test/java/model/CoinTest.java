@@ -93,7 +93,7 @@ class CoinTest {
         Coin newCoin = new Coin(pos);
 
         assertEquals(150, newCoin.getPosition().x(), "Coin's X position should match the given position.");
-        assertEquals(GameScreen.getGroundHeight(), newCoin.getPosition().y(), "Coin's Y position should be adjusted to ground height + offset.");
+        assertEquals((int) GameScreen.getGroundHeight(), newCoin.getPosition().y(), "Coin's Y position should be adjusted to ground height + offset.");
     }
 
     @Test
