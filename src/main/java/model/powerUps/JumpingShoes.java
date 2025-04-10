@@ -84,11 +84,6 @@ public class JumpingShoes implements PowerUpsModel {
     }
 
     @Override
-    public boolean move() {
-        return false;
-    }
-
-    @Override
     public HitBox getHitBox() {
         return hitBox;
     }
