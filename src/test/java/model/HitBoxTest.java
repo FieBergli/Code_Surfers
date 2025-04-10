@@ -68,11 +68,6 @@ class HitBoxTest {
     }
 
     @Test
-    void testNullObject(){
-        assertNotEquals(null, hitBox);
-    }
-
-    @Test
     void differentClass(){
         String differentClass = "String";
         assertNotEquals(differentClass, hitBox);
@@ -106,4 +101,8 @@ class HitBoxTest {
         assertNotEquals(hitBox3.hashCode(), hitBox4.hashCode());
     }
 
+    @Test
+    void testNullObject(){
+        assertNotEquals(hitBox, null);
+    }
 }
