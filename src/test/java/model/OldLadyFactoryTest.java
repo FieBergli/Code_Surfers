@@ -15,9 +15,11 @@ import static org.junit.jupiter.api.Assertions.*;
 class OldLadyFactoryTest {
 
     OldLadyFactory factory;
+    CommonLogic commonLogic;
 
     @BeforeEach
     void setUp() {
+        commonLogic = new CommonLogic();
         factory = new OldLadyFactory();
         GameScreen.setSuitcaseList(new ArrayList<>());
         GameScreen.setTicketInspectorList(new ArrayList<>());
@@ -41,10 +43,11 @@ class OldLadyFactoryTest {
             for (Suitcase suitcase : suitcases) {
                 int distance = Math.abs(oldLady.getPosition().x() - suitcase.getPosition().x());
                 assertTrue(distance >= 300);
-                assertTrue(oldLady.getPosition().x() != suitcase.getPosition().x());
+                assertFalse(commonLogic.collision(oldLady.getHitBox(), suitcase.getHitBox()));
             }
         }
     }
+
 
     @Test
     void oldLadyNotPlacedNearTicketInstructor() {
@@ -57,7 +60,7 @@ class OldLadyFactoryTest {
             for (TicketInspector ticketInspector : inspectors) {
                 int distance = Math.abs(oldLady.getPosition().x() - ticketInspector.getPosition().x());
                 assertTrue(distance >= 300);
-                assertTrue(oldLady.getPosition().x() != ticketInspector.getPosition().x());
+                assertFalse(commonLogic.collision(oldLady.getHitBox(), ticketInspector.getHitBox()));
             }
         }
     }

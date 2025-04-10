@@ -13,8 +13,7 @@ import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
@@ -40,6 +39,7 @@ public class TicketInspectorFactoryTest {
         mockedGameScreen.when(GameScreen::getScreenWidth).thenReturn(800.0f);
         mockedGameScreen.when(GameScreen::getSuitcaseList).thenReturn(new ArrayList<>());
         mockedGameScreen.when(GameScreen::getCoinList).thenReturn(new ArrayList<>());
+
     }
 
     @AfterEach
@@ -73,7 +73,7 @@ public class TicketInspectorFactoryTest {
 
         for (TicketInspector ticketInspector : ticketInspectorList) {
             for (Suitcase suitcase : GameScreen.getSuitcaseList()) {
-                assertTrue(suitcase.getPosition().x()!= ticketInspector.getPosition().x());
+                assertFalse(mockCommonLogic.collision(ticketInspector.getHitBox(), suitcase.getHitBox()));
             }
         }
     }
