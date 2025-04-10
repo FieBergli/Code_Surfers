@@ -110,9 +110,18 @@ Siden forrige oblig har vi prioritert tester, hindere/coin collector, liv og jav
 
 ## Kode
 ### Dette har vi fikset siden sist
+* Vi har lagt inn hinder av typen koffert
+* Man kan nå miste liv
+* Man kan også restarte spillet.
+* Vi har lagt til mynter, både på bakken og taket av "bybanen"
+* Vi har fått en en kontrollør man må betale for å komme forbi (hvis ikke mister man liv)
+* Jumping shoes er en powerup som er lagt til, der man kommer seg opp til taket og den har en timer, når den er over går man tilbake til bakken.
+* Vi er i prosessen å legge til lyder, noen er lagt til
+* Vi har lagt til en del tester
+* Render metoder er flyttet til view for å følge MVC
 
+* Klassediagram: ![Image](projectDiagram.png)
 
-* Klassediagram:
 
 
 
