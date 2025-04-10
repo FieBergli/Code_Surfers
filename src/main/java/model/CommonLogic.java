@@ -4,6 +4,7 @@ import model.obstacle.OldLady;
 import model.obstacle.Suitcase;
 import model.obstacle.TicketInspector;
 import model.powerUps.Coin;
+import model.powerUps.JumpingShoes;
 import view.GameScreen;
 
 public class CommonLogic implements ICommonLogic{
@@ -18,7 +19,7 @@ public class CommonLogic implements ICommonLogic{
         }
         return false;
     }
-
+    @Override
     public boolean collisionWithTicketInspector(HitBox hitBox) {
         for (TicketInspector ticketInspector : GameScreen.getTicketInspectorList()){
             if (collision(ticketInspector.getHitBox(), hitBox)){
@@ -35,7 +36,7 @@ public class CommonLogic implements ICommonLogic{
      */
     public boolean collisionWithCoin(HitBox hitBox) {
         for (Coin coin : GameScreen.getCoinList()) {
-            if(coin.getHitBox() != null && collision(hitBox, coin.getHitBox())) {
+            if(collision(hitBox, coin.getHitBox())) {
                 coin.collectCoin();
                 GameScreen.getCoinList().remove(coin);
                 return true;
@@ -43,6 +44,24 @@ public class CommonLogic implements ICommonLogic{
         }
         return false;
     }
+
+
+    /**
+     * Checks if a hitBox collides with the coins
+     * Coin gets removed when hit
+     * @return true if hitBox collides with coin
+     */
+    public boolean collisionWithJumpingShoes(Player player) {
+        HitBox hitBox = player.getHitBox();
+        for (JumpingShoes shoes : GameScreen.getJumpingShoesList()) {
+            if(collision(hitBox, shoes.getHitBox())) {
+                shoes.activatePowerUps(player);
+                return true;
+            }
+        }
+        return false;
+    }
+
 
     @Override
     public boolean collision(HitBox hitBox1, HitBox hitBox2) {

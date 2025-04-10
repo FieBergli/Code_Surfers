@@ -1,11 +1,9 @@
 package model.obstacle;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import model.CommonLogic;
 import model.HitBox;
 import model.Position;
+import model.powerUps.Coin;
 import view.GameScreen;
 
 import java.util.ArrayList;
@@ -13,57 +11,59 @@ import java.util.List;
 import java.util.Random;
 
 public class TicketInspectorFactory implements Factory<TicketInspector> {
+    private final CommonLogic commonLogic;
+
+    public TicketInspectorFactory() {
+        this.commonLogic = new CommonLogic();
+    }
 
     @Override
     public List<TicketInspector> generateItemsList(int count) {
         List<TicketInspector> generateTicketInspector = new ArrayList<>();
-        CommonLogic commonLogic = new CommonLogic();
-
-        int lastX = 300;
-        int minDistance = 700;
+        int lastX = 1000;
+        int minDistance = 1000;
         Random random = new Random();
+        int attempts = 0;
 
         for (int i = 0; i < count; i++) {
-            int x = lastX + minDistance + random.nextInt(1000);
-            int y = (int) GameScreen.getGroundHeight();
-            Position position = new Position(x, y);
-            TicketInspector ticketInspector = new TicketInspector(position);
-            HitBox ticketInspectorHitBox = new HitBox(position, ticketInspector.getWidth(), ticketInspector.getHeight());
+            boolean addedTicketInspector = false;
+            while (attempts < 100 && !addedTicketInspector) {
+                attempts++;
+                int x = lastX + minDistance + random.nextInt(1000);
+                int y = (int) GameScreen.getGroundHeight();
+                Position position = new Position(x, y);
+                TicketInspector ticketInspector = new TicketInspector(position);
+                HitBox ticketInspectorHitBox = new HitBox(position, ticketInspector.getWidth(), ticketInspector.getHeight());
 
-            boolean validPosition = true;
+                boolean validPosition = commonLogic.isInScreen(ticketInspectorHitBox);
 
-            for (Suitcase suitcase : GameScreen.getSuitcaseList()) {
-                if (commonLogic.collision(ticketInspectorHitBox, suitcase.getHitBox())) {
-                    validPosition = false;
-                    break;
+                if (validPosition) {
+                    for (Suitcase suitcase : GameScreen.getSuitcaseList()) {
+                        if (commonLogic.collision(ticketInspectorHitBox, suitcase.getHitBox())) {
+                            validPosition = false;
+                            break;
+                        }
+                    }
+                }
+                if (validPosition) {
+                    for (Coin coin : GameScreen.getCoinList()) {
+                        if (commonLogic.collision(ticketInspectorHitBox, coin.getHitBox())) {
+                            validPosition = false;
+                            break;
+                        }
+                    }
+                }
+
+                if (validPosition) {
+                    generateTicketInspector.add(ticketInspector);
+                    lastX = x;
+                    addedTicketInspector = true;
                 }
             }
 
-            if (commonLogic.collisionWithCoin(ticketInspectorHitBox)){
-                validPosition = false;
-            }
-
-            if (!commonLogic.isInScreen(ticketInspectorHitBox)) {
-                validPosition = false;
-            }
-
-            if (validPosition) {
-                generateTicketInspector.add(ticketInspector);
-                lastX = x;
-            }
-            else {
-                i--;
-            }
+            lastX = lastX + minDistance;
+            attempts = 0;
         }
         return generateTicketInspector;
-
-    }
-
-    @Override
-    public void render(SpriteBatch batch) {
-        Texture ticketInspectorPicture = new Texture(Gdx.files.internal("ticket_inspector.png"));
-        for (TicketInspector ticketInspector : GameScreen.getTicketInspectorList()) {
-            batch.draw(ticketInspectorPicture, ticketInspector.getPosition().x(), ticketInspector.getPosition().y(), ticketInspector.getWidth(), ticketInspector.getHeight());
-        }
     }
 }

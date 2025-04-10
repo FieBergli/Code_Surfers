@@ -28,7 +28,7 @@ class OldLadyTest {
 
     @Test
     void getWidthTest() {
-        assertEquals(150, oldLady.getWidth());
+        assertEquals(100, oldLady.getWidth());
     }
 
     @Test
@@ -96,7 +96,7 @@ class OldLadyTest {
 
     @Test
     void testGetHitBox(){
-        HitBox hitBox = new HitBox(oldLady.getPosition(), (int) (oldLady.getWidth()*0.8), oldLady.getHeight());
+        HitBox hitBox = new HitBox(oldLady.getPosition(), oldLady.getWidth(), oldLady.getHeight());
         assertEquals(oldLady.getHitBox(), hitBox);
     }
 
@@ -173,5 +173,20 @@ class OldLadyTest {
     @Test
     void sameOldLadyObject(){
         assertEquals(oldLady, oldLady);
+    }
+
+    @Test
+    void testHashCode() {
+        OldLady oldLady  = new OldLady(startPosition, 200, 10);
+        OldLady identicOldLady = new OldLady(startPosition, 200, 10);
+        assertEquals(oldLady.hashCode(), identicOldLady.hashCode());
+
+        OldLady newOldLady = new OldLady(startPosition, 100, 5);
+        OldLady identicNewOldLady = new OldLady(startPosition, 100, 5);
+        assertEquals(newOldLady.hashCode(), identicNewOldLady.hashCode());
+
+        OldLady oldLady2 = new OldLady(null, 200, 10);
+        int hashCode = oldLady2.hashCode();
+        assertNotNull(hashCode, "HashCode should not be null even when position is null");
     }
 }

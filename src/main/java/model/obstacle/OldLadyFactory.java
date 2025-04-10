@@ -1,8 +1,4 @@
 package model.obstacle;
-
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import model.CommonLogic;
 import model.HitBox;
 import model.Position;
@@ -13,11 +9,10 @@ import java.util.List;
 import java.util.Random;
 
 public class OldLadyFactory implements Factory<OldLady> {
-    private CommonLogic commonLogic = new CommonLogic();
-    private final Random random = new Random();
+    private final CommonLogic commonLogic;
 
     public OldLadyFactory() {
-
+        commonLogic = new CommonLogic();
     }
 
     @Override
@@ -74,23 +69,12 @@ public class OldLadyFactory implements Factory<OldLady> {
                 }
             }
 
-            if (attempts == 100){
-                lastX = lastX + minDistance;
-            }
+            lastX = lastX + minDistance;
             attempts = 0;
         }
 
         return generateOldLadyList;
     }
 
-    @Override
-    public void render(SpriteBatch batch) {
-        Texture oldLadyPicture = new Texture(Gdx.files.internal("oldlady.png"));
-        List<OldLady> oldLadyList = GameScreen.getOldLadyList();
-        for (OldLady oldLady : oldLadyList) {
-            batch.draw(oldLadyPicture, oldLady.getPosition().x(), oldLady.getPosition().y(), oldLady.getWidth(), oldLady.getHeight());
-            oldLady.move();
-        }
-    }
 
 }

@@ -29,13 +29,6 @@ public interface PowerUpsModel {
     float getHeight();
 
     /**
-     * If the element has movement
-     *
-     * @return is the element is moving
-     */
-    boolean move();
-
-    /**
      * Gets the HitBox of the coin
      * @return the HitBox of the coin
      */

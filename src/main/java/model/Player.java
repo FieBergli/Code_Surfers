@@ -1,5 +1,8 @@
 package model;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.audio.Sound;
+import com.badlogic.gdx.backends.lwjgl3.audio.Mp3;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
@@ -7,6 +10,7 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import controller.ControllablePlayerModel;
+import model.powerUps.Coin;
 import view.GameScreen;
 import view.ViewablePlayerModel;
 
@@ -15,7 +19,7 @@ import java.time.LocalDateTime;
 /**
  * This class holds the players position and has the methods to move() and jump()
  */
-public class Player implements ViewablePlayerModel, ControllablePlayerModel {
+public class Player implements ViewablePlayerModel, ControllablePlayerModel, LifeHandler {
     private static final int SPEED = 7; // pixels
 
     private final Sprite playerSprite;
@@ -44,6 +48,12 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     private final float heartSize = 40f;
     private final float padding = 10f;
     private LocalDateTime invincibleUntil = LocalDateTime.now();
+    private LocalDateTime ticketCooldownUntil = LocalDateTime.now();
+    private boolean hasRecentlyPaid = false;
+
+    private final Sound looseLifeSound = Gdx.audio.newSound(Gdx.files.internal("falled-sound-effect-278635.mp3"));
+
+    private final Sound gameOverSound = Gdx.audio.newSound(Gdx.files.internal("violin-lose-5-185126.mp3"));
 
     public Player(int startX, int startY) {
         this.playerTextureLeft = new Texture("touristLeft.png");
@@ -61,7 +71,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
 
         position = new Position(startX, startY);
 
-        this.hitBox = new HitBox(position, (int)(playerWidth * 0.8), playerHeight);
+        this.hitBox = new HitBox(position, (int) (playerWidth * 0.9) , playerHeight);
 
         this.lives = 3;
         this.isAlive = true;
@@ -203,6 +213,9 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
             if(commonLogic.collisionWithCoin(newHitBox)) {
                 GameScreen.getCoinList().removeIf(coin -> commonLogic.collision(coin.getHitBox(), newHitBox));
             }
+            if(commonLogic.collisionWithJumpingShoes(this)) {
+                GameScreen.getCoinList().removeIf(coin -> commonLogic.collision(coin.getHitBox(), newHitBox));
+            }
         }
     }
 
@@ -228,23 +241,36 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     @Override
     public int getLives() {return lives;}
 
+
     public void loseLife() {
         lives --;
+        looseLifeSound.play();
         System.out.println("one life lost");
         if (lives <= 0){
             isAlive = false;
-            setGameState(GameState.GAME_OVER);
+            gameOverSound.play();
         }
     }
 
     /**
-     * Checks if player collides with an Obsticle of type OldLady and/or ticket condctor.
+     * Checks if player collides with an Obsticle of type OldLady and/or ticket inspector.
      * If collision detected, one life is lost. If all three lives are lost, its GAMEOVER.
      */
     public void checkPlayerCollisionObsticles(){
-        if (commonLogic.collisionWithOldLadies(hitBox) && isInvincible() ){
+        if (commonLogic.collisionWithOldLadies(hitBox) && isInvincible()  ){
             loseLife();
             invincibleUntil = LocalDateTime.now().plusSeconds(1);
+        }
+        if (commonLogic.collisionWithTicketInspector(hitBox)) {
+            if (LocalDateTime.now().isAfter(ticketCooldownUntil)){
+                hasRecentlyPaid = false;}
+            if  (!hasRecentlyPaid){
+                    if (!Coin.payTicket())
+                        loseLife();
+                    hasRecentlyPaid = true;
+                    ticketCooldownUntil = LocalDateTime.now().plusSeconds(2);
+
+            }
         }
     }
 
@@ -281,5 +307,13 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel {
     public int resetJumpStrength(){
         jumpStrength = (int) GameScreen.getScreenHeight()/40;
         return jumpStrength;
+    }
+
+    /**
+     * A method to now if the player is currently in the air
+     * @return true if player is jumping
+     */
+    public boolean isJumping(){
+        return isJumping;
     }
 }

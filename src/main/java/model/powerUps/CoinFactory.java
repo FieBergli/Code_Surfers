@@ -1,8 +1,5 @@
 package model.powerUps;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import model.Position;
 import model.obstacle.Factory;
 import model.obstacle.Suitcase;
@@ -15,11 +12,12 @@ import java.util.List;
 import java.util.Random;
 
 public class CoinFactory implements Factory<Coin> {
-    private final Random random = new Random();
+    private final Random random;
+    private final CommonLogic commonLogic;
 
     public CoinFactory(){
-        Texture coinTexture = new Texture(Gdx.files.internal("coin.png"));
-        Coin.setCoinTexture(coinTexture);
+        random = new Random();
+        commonLogic = new CommonLogic();
     }
 
     /**
@@ -30,7 +28,6 @@ public class CoinFactory implements Factory<Coin> {
     @Override
     public List<Coin> generateItemsList(int count) {
         List<Coin> generateCoinList = new ArrayList<>();
-        CommonLogic commonLogic = new CommonLogic();
 
         int lastX = 300;
         int minDistance = 200;
@@ -59,13 +56,5 @@ public class CoinFactory implements Factory<Coin> {
                 }
         }
         return generateCoinList;
-    }
-
-    @Override
-    public void render(SpriteBatch batch) {
-        List<Coin> coinList = GameScreen.getCoinList();
-        for (Coin coin : coinList) {
-            batch.draw(coin.getTexture(), coin.getPosition().x(), coin.getPosition().y(), coin.getWidth(), coin.getHeight());
-        }
     }
 }
