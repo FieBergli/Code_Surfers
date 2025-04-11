@@ -2,6 +2,7 @@ package model;
 import model.obstacle.Suitcase;
 import model.obstacle.TicketInspector;
 import model.obstacle.TicketInspectorFactory;
+import model.power_ups.Coin;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -16,10 +17,10 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
-public class TicketInspectorFactoryTest {
+class TicketInspectorFactoryTest {
     private TicketInspectorFactory ticketInspectorFactory;
     private MockedStatic<GameScreen> mockedGameScreen;
-    private final float GROUND_HEIGHT = 6.0f;
+    private static final float GROUND_HEIGHT = 6.0f;
     private CommonLogic mockCommonLogic;
 
     @BeforeEach
@@ -77,18 +78,18 @@ public class TicketInspectorFactoryTest {
         }
     }
 
-//    @Test
-//    void ticketInspectorNotPlacedOnCoin(){
-//        List<Coin> coins = new ArrayList<>();
-//        coins.add(new Coin(new Position(100, (int)GROUND_HEIGHT)));
-//        GameScreen.setCoinList(coins);
-//        List<TicketInspector> ticketInspectorList = ticketInspectorFactory.generateItemsList(10);
-//        for (TicketInspector ticketInspector : ticketInspectorList) {
-//            for (Coin coin : GameScreen.getCoinList()) {
-//                assertTrue(coin.getPosition().x()!= ticketInspector.getPosition().x());
-//            }
-//        }
-//    }
+    @Test
+    void ticketInspectorNotPlacedOnCoin(){
+        List<Coin> coins = new ArrayList<>();
+        coins.add(new Coin(new Position(100, (int)GROUND_HEIGHT)));
+        GameScreen.setCoinList(coins);
+        List<TicketInspector> ticketInspectorList = ticketInspectorFactory.generateItemsList(10);
+        for (TicketInspector ticketInspector : ticketInspectorList) {
+            for (Coin coin : GameScreen.getCoinList()) {
+                assertTrue(coin.getPosition().x()!= ticketInspector.getPosition().x());
+            }
+        }
+    }
 
 
 }

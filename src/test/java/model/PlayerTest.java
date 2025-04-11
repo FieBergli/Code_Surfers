@@ -32,22 +32,27 @@ class PlayerTest {
 
             @Override
             public void resize(int width, int height) {
+                // Auto-generated method stub
             }
 
             @Override
             public void render() {
+                // Auto-generated method stub
             }
 
             @Override
             public void pause() {
+                // Auto-generated method stub
             }
 
             @Override
             public void resume() {
+                // Auto-generated method stub
             }
 
             @Override
             public void dispose() {
+                // Auto-generated method stub
             }};
 
         new HeadlessApplication(listener, config);

@@ -7,12 +7,12 @@ public class Suitcase implements Obstacle {
     private final Position position;
     private final HitBox hitBox;
 
-    private final int width = 80;
-    private final int height = 130;
+    private static final int WIDTH = 80;
+    private static final int HEIGHT = 130;
 
     public Suitcase(Position position) {
         this.position = position;
-        this.hitBox = new HitBox(position, width, (int)(height * 0.7));
+        this.hitBox = new HitBox(position, WIDTH, (int)(HEIGHT * 0.7));
     }
 
     @Override
@@ -22,12 +22,12 @@ public class Suitcase implements Obstacle {
 
     @Override
     public int getWidth() {
-        return width;
+        return WIDTH;
     }
 
     @Override
     public int getHeight() {
-        return height;
+        return HEIGHT;
     }
 
     @Override

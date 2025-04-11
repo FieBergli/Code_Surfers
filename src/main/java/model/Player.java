@@ -6,7 +6,7 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import controller.ControllablePlayerModel;
-import model.powerUps.Coin;
+import model.power_ups.Coin;
 import view.GameScreen;
 import controller.GenerateSounds;
 import view.ViewablePlayerModel;
@@ -31,7 +31,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
     private int lastDirection = 1;// 1 for right, -1 for left
 
     private float velocityY = 0;
-    public static boolean isJumping = false;
+    static boolean isJumping = false;
     private int jumpStrength = resetJumpStrength();
     private static final float GRAVITY_FORCE = 0.5f;
 

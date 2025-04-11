@@ -15,7 +15,7 @@ import model.Player;
 import model.obstacle.*;
 import org.lwjgl.opengl.GL20;
 import app.MyGame;
-import model.powerUps.*;
+import model.power_ups.*;
 import model.GameState;
 import java.util.List;
 
@@ -46,7 +46,7 @@ public class GameScreen implements Screen {
     private static final float SCREEN_WIDTH = 800;
     private static final float SCREEN_HEIGHT = 600;
     public static final int WORLD_WIDTH = 16000;
-    public final int WORLD_HEIGHT = 800;
+    public static final int WORLD_HEIGHT = 800;
     private static int groundHeight = resetGroundHeight();
 
     private final BitmapFont coinFont;
@@ -54,8 +54,8 @@ public class GameScreen implements Screen {
 
     private final int buttonX;
     private final int buttonY;
-    private static final int buttonWidth = 250;
-    private static final int buttonHeight = 120;
+    private static final int BUTTON_WIDTH = 250;
+    private static final int BUTTON_HEIGHT = 120;
 
     /**
      * GameScreen constructor that initiates a game
@@ -67,7 +67,7 @@ public class GameScreen implements Screen {
         CAMERA.position.set(400, (float) WORLD_HEIGHT / 2, 0); // start cam on left side
         gamePort = new FitViewport(1000, WORLD_HEIGHT, CAMERA);
 
-        this.player = new Player(1, groundHeight);
+        player = new Player(1, groundHeight);
         this.controller = new GameController(player);
 
         generateGameObjects.initiateGameObjects();
@@ -76,14 +76,14 @@ public class GameScreen implements Screen {
         coinFont.getData().setScale(2);
         coinLayout = new GlyphLayout();
 
-        buttonX = (Gdx.graphics.getWidth() - buttonWidth) / 2;
-        buttonY = (Gdx.graphics.getHeight() - buttonHeight) / 3;
+        buttonX = (Gdx.graphics.getWidth() - BUTTON_WIDTH) / 2;
+        buttonY = (Gdx.graphics.getHeight() - BUTTON_HEIGHT) / 3;
     }
 
 
     private void startNewGame() {
-        this.player.dispose();
-        this.player = new Player(1, groundHeight);
+        player.dispose();
+        player = new Player(1, groundHeight);
         this.controller = new GameController(player);
         generateGameObjects.initiateGameObjects();
         Coin.resetCoinCounter();
@@ -112,7 +112,7 @@ public class GameScreen implements Screen {
     private void renderWelcomeScreen() {
         MyGame.batch.begin();
         MyGame.batch.draw(sky, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        MyGame.batch.draw(startButton, buttonX, buttonY, buttonWidth, buttonHeight);
+        MyGame.batch.draw(startButton, buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT);
         MyGame.batch.end();
 
         checkButtonClicked(() -> { Coin.resetCoinCounter(); currentGameState = GameState.ACTIVE_GAME; });
@@ -128,7 +128,7 @@ public class GameScreen implements Screen {
 
         MyGame.batch.begin();
         MyGame.batch.draw(sky, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        MyGame.batch.draw(playAgainButton, buttonX, buttonY, buttonWidth, buttonHeight);
+        MyGame.batch.draw(playAgainButton, buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT);
         MyGame.batch.end();
 
         checkButtonClicked(() -> { startNewGame(); currentGameState = GameState.ACTIVE_GAME; });
@@ -206,8 +206,8 @@ public class GameScreen implements Screen {
             int touchX = Gdx.input.getX();
             int touchY = Gdx.graphics.getHeight() - Gdx.input.getY();
 
-            if (touchX >= buttonX && touchX <= buttonX + buttonWidth &&
-                    touchY >= buttonY && touchY <= buttonY + buttonHeight) {
+            if (touchX >= buttonX && touchX <= buttonX + BUTTON_WIDTH &&
+                    touchY >= buttonY && touchY <= buttonY + BUTTON_HEIGHT) {
                 action.run();
             }
         }
@@ -226,10 +226,18 @@ public class GameScreen implements Screen {
         CAMERA.position.set(CAMERA.viewportWidth / 2, CAMERA.viewportHeight / 2, 0);
     }
 
-    @Override public void show() {}
-    @Override public void pause() {}
-    @Override public void resume() {}
-    @Override public void hide() {}
+    @Override public void show() {
+        // does nothing
+    }
+    @Override public void pause() {
+        // does nothing
+    }
+    @Override public void resume() {
+        // does nothing
+    }
+    @Override public void hide() {
+        // does nothing
+    }
 
     @Override
     public void dispose() {

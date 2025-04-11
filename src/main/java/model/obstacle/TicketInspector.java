@@ -4,13 +4,13 @@ import model.Position;
 
 public class TicketInspector implements Obstacle{
     private final Position position;
-    private final int width = 150;
-    private final int height = 250;
+    private static final int WIDTH = 150;
+    private static final int HEIGHT = 250;
     private final HitBox hitBox;
 
     public TicketInspector(Position position) {
         this.position = position;
-        this.hitBox = new HitBox(position, width, height);
+        this.hitBox = new HitBox(position, WIDTH, HEIGHT);
     }
 
     @Override
@@ -20,12 +20,12 @@ public class TicketInspector implements Obstacle{
 
     @Override
     public int getWidth() {
-        return width;
+        return WIDTH;
     }
 
     @Override
     public int getHeight() {
-        return height;
+        return HEIGHT;
     }
 
     @Override

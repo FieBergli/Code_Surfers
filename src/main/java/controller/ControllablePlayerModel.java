@@ -1,5 +1,4 @@
 package controller;
-import model.GameState;
 import model.Position;
 
 public interface ControllablePlayerModel {

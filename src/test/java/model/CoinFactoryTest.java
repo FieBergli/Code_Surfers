@@ -2,8 +2,8 @@ package model;
 
 
 import model.obstacle.Suitcase;
-import model.powerUps.Coin;
-import model.powerUps.CoinFactory;
+import model.power_ups.Coin;
+import model.power_ups.CoinFactory;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -14,15 +14,14 @@ import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 class CoinFactoryTest {
     private CoinFactory coinFactory;
     private MockedStatic<GameScreen> mockedGameScreen;
-    private final float GROUND_HEIGHT = 6.0f;
+    private static final float GROUND_HEIGHT = 6.0f;
     private CommonLogic mockCommonLogic;
 
     @BeforeEach
@@ -71,7 +70,7 @@ class CoinFactoryTest {
             for (Suitcase suitcase : suitcases) {
                 int distance = Math.abs(suitcase.getPosition().x() - coin.getPosition().x());
                 assertTrue(distance > 300);
-                assertTrue(suitcase.getPosition().x()!= coin.getPosition().x());
+                assertNotEquals(suitcase.getPosition().x(), coin.getPosition().x());
             }
         }
     }

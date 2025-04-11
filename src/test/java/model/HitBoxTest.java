@@ -91,9 +91,9 @@ class HitBoxTest {
 
     @Test
     void hashCodeTest() {
-        HitBox hitBox = new HitBox(new Position(10, 10), 100, 5);
+        HitBox hitBox1 = new HitBox(new Position(10, 10), 100, 5);
         HitBox hitBox2 = new HitBox(new Position(10, 10), 100, 5);
-        assertEquals(hitBox.hashCode(), hitBox2.hashCode());
+        assertEquals(hitBox1.hashCode(), hitBox2.hashCode());
 
         HitBox hitBox3 = new HitBox(new Position(5, 5), 200, 10);
         HitBox hitBox4 = new HitBox(new Position(5, 5), 100, 5);
@@ -106,6 +106,6 @@ class HitBoxTest {
 
     @Test
     void testNullObject(){
-        assertNotEquals(hitBox, null);
+        assertNotEquals(null, hitBox);
     }
 }

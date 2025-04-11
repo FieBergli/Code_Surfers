@@ -3,7 +3,7 @@ package model;
 import model.obstacle.OldLady;
 import model.obstacle.Suitcase;
 import model.obstacle.TicketInspector;
-import model.powerUps.Coin;
+import model.power_ups.Coin;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import view.GameScreen;
