@@ -13,9 +13,16 @@ public interface LifeHandler {
     void loseLife();
 
     /**
-    checks if player has more lives, returns a booelan
+     * Checks if the player is alive
+     *
+     * @return True if player is alive
      */
     boolean isAlive();
 
+    /**
+     * Checks if the player is invincible
+     *
+     * @return true if player is invincible
+     */
     boolean isInvincible();
 }
