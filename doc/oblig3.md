@@ -113,15 +113,15 @@ klart å løse opp i det, og kommunisert godt med hverandre for å eventuelt fik
 
 
 ## Hva har vi klart og hva kan forbedres
-* Vi har klart å lage et fungerende spill hvor spilleren kan miste liv og død
-* Vi har klart å implementere hindere og powerUps på banen
+* Vi har klart å lage et fungerende spill hvor spilleren kan miste liv og dø
+* Vi har klart å implementere hinder og powerUps på banen
 * Vi har klart å lage hitbox og en logikk som sjekker om ulike objekter treffer hverandre
 * Vi har klart å legge inn lyd
-* Vi har klart å lage en startskjerm, aktiv skjerm og prøv igjen skjerm
+* Vi har klart å lage en startskjerm, "active-game" skjerm og "play-again"-skjerm
 
 * Vi kan forbedre det visuelle (Legge inn et annet bilde for Old Lady)
-* Vi kan forbedre bakgrunnen så det ikke blir en halv sky innimellom
-* Vi skal få lagt inn en "How to play" i start skjermen 
+* Vi kan forbedre bakgrunnen, slik at det skyene ikke blir kuttet 
+* Vi skal få lagt inn en "How to play" på start skjermen 
 * Vi kan forbedre testene, slik at den tester enda større del av koden
 * Vi kan bli bedre på å merge i git og ikke direkte i IntelliJ:
 * Vi har akukrat funnet funskjonen i git hvor man sender en merge request.
