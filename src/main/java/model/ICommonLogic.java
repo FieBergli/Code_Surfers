@@ -55,8 +55,4 @@ public interface ICommonLogic {
     boolean isOnGround(HitBox hitBox);
 
 
-    // is legal move
-
-
-
 }

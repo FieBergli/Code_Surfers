@@ -17,9 +17,7 @@ import org.lwjgl.opengl.GL20;
 import app.MyGame;
 import model.powerUps.*;
 import model.GameState;
-
 import java.util.List;
-
 
 public class GameScreen implements Screen {
     public static final OrthographicCamera CAMERA = new OrthographicCamera();
@@ -298,6 +296,7 @@ public class GameScreen implements Screen {
     }
 
     /**
+     * A method to get the list of Old Lady objects placed in the game
      * @return a list of all OldLady obstacles currently in the game.
      */
     public static List<OldLady> getOldLadyList() {
@@ -313,6 +312,7 @@ public class GameScreen implements Screen {
     }
 
     /**
+     * A method to get the list of suitcase objects placed in the game
      * @return a list of all Suitcase obstacles currently in the game.
      */
     public static List<Suitcase> getSuitcaseList() {
@@ -329,6 +329,7 @@ public class GameScreen implements Screen {
     }
 
     /**
+     * A method to get the list of coin objects placed in the game
      * @return a list of all Coins currently in the game.
      */
     public static List<Coin> getCoinList() {
@@ -346,6 +347,7 @@ public class GameScreen implements Screen {
     }
 
     /**
+     * A method to get the list of jumpingShoes objects placed in the game
      * @return a list of all jumpingShoes currently in the game.
      */
     public static List<JumpingShoes> getJumpingShoesList() {
@@ -361,12 +363,17 @@ public class GameScreen implements Screen {
     }
 
     /**
+     * A method to get the list of TicketInspector objects placed in the game
      * @return a list of all TicketInspector in the game
      */
     public static List<TicketInspector> getTicketInspectorList() {
         return ticketInspectorList;
     }
 
+    /**
+     * Sets the list of ticket inspectors in the game
+     * @param list the new list of ticket inspectors
+     */
     public static void setTicketInspectorList(List<TicketInspector> list) {
         ticketInspectorList = list;
     }
