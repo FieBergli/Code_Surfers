@@ -105,6 +105,12 @@ klart å løse opp i det, og kommunisert godt med hverandre for å eventuelt fik
 ## Hva har vi klart og hva kan forbedres
 
 
+* Vi har akukrat funnet funskjonen i git hvor man sender en merge request.
+Dette er noe vi desverre ikke har gjort foreløpig, ettersom vi ikke var klar over denne funskjonen.
+Dette lar oss kjøre endringene vi prøver å merge gjennom git pipelines, la en annen gjøre codereview og godkjenne endringer 
+før vi gjennomfører en merge. Dette ser vi veldig verdien av, og skal fortsette med dette heretter. 
+
+
 ### Committer
 * Comittene er noe skjevt fordelt, men det kommer av at medlemmene på gruppen committer på ulike tidspunkt. 
 Noen committer ofte og etter små endringer, mens noen venter med å committe til de er ferdige med det man holder på med. 
