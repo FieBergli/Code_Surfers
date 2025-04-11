@@ -1,7 +1,5 @@
 package model.obstacle;
 
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-
 import java.util.List;
 
 /**
@@ -16,12 +14,5 @@ public interface Factory<T> {
      * @param count is the number of items added in the list
      */
     List<T> generateItemsList(int count);
-
-//    /**
-//     * Renders the items on the screen
-//     * Used in the GameScreen class
-//     * @param batch the spritebatch to render the items on
-//     */
-//    void render(SpriteBatch batch);
 
 }

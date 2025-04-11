@@ -3,8 +3,8 @@ package model;
 import model.obstacle.OldLadyFactory;
 import model.obstacle.SuitcaseFactory;
 import model.obstacle.TicketInspectorFactory;
-import model.powerUps.CoinFactory;
-import model.powerUps.JumpingShoesFactory;
+import model.power_ups.CoinFactory;
+import model.power_ups.JumpingShoesFactory;
 import view.GameScreen;
 
 public class GenerateGameObjects {

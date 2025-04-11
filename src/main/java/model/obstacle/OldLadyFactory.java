@@ -10,8 +10,9 @@ import java.util.Random;
 
 public class OldLadyFactory implements Factory<OldLady> {
     private final CommonLogic commonLogic;
-
+    private final Random random;
     public OldLadyFactory() {
+        random = new Random();
         commonLogic = new CommonLogic();
     }
 
@@ -22,7 +23,6 @@ public class OldLadyFactory implements Factory<OldLady> {
         int lastX = (int) GameScreen.getScreenWidth();
         int minDistance = 700;
         int minDistanceToSuitCase = 300;
-        Random random = new Random();
 
         int attempts = 0;
 

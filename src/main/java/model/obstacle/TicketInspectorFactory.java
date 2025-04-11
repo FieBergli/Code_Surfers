@@ -3,7 +3,7 @@ package model.obstacle;
 import model.CommonLogic;
 import model.HitBox;
 import model.Position;
-import model.powerUps.Coin;
+import model.power_ups.Coin;
 import view.GameScreen;
 
 import java.util.ArrayList;
@@ -12,8 +12,10 @@ import java.util.Random;
 
 public class TicketInspectorFactory implements Factory<TicketInspector> {
     private final CommonLogic commonLogic;
+    private final Random random;
 
     public TicketInspectorFactory() {
+        this.random = new Random();
         this.commonLogic = new CommonLogic();
     }
 
@@ -22,7 +24,6 @@ public class TicketInspectorFactory implements Factory<TicketInspector> {
         List<TicketInspector> generateTicketInspector = new ArrayList<>();
         int lastX = 1000;
         int minDistance = 1000;
-        Random random = new Random();
         int attempts = 0;
 
         for (int i = 0; i < count; i++) {
