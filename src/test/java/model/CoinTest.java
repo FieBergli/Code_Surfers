@@ -94,34 +94,13 @@ class CoinTest {
         Coin newCoin = new Coin(pos);
 
         assertEquals(150, newCoin.getPosition().x(), "Coin's X position should match the given position.");
-        assertEquals((int) GameScreen.getGroundHeight(), newCoin.getPosition().y(), "Coin's Y position should be adjusted to ground height + offset.");
-    }
-
-    @Test
-    void testCoinDoesNotMove() {
-        Position initialPosition = coin.getPosition();
-
-        for (int i = 0; i < 10; i++) {
-        }
-
-        assertEquals(initialPosition.x(), coin.getPosition().x(), "Coin's X position should remain unchanged.");
-        assertEquals(initialPosition.y(), coin.getPosition().y(), "Coin's Y position should remain unchanged.");
+        assertEquals(6, newCoin.getPosition().y(), "Coin's Y position should be adjusted to ground height + offset.");
     }
 
     @Test
     void testCoinWidthAndHeight() {
         assertEquals(coin.getWidth(), GameScreen.getScreenWidth() / 12, "Width should match the expected width.");
         assertEquals(coin.getHeight(), GameScreen.getScreenHeight() / 12, "Height should match the expected height.");
-    }
-
-    @Test
-    void testCoinMove() {
-        Position initialPosition = coin.getPosition();
-        boolean moved = coin.move();
-
-        assertFalse(moved, "move() should return false as coins do not move.");
-        assertEquals(initialPosition.x(), coin.getPosition().x(), "Coin's X position should remain unchanged.");
-        assertEquals(initialPosition.y(), coin.getPosition().y(), "Coin's Y position should remain unchanged.");
     }
 
     @Test

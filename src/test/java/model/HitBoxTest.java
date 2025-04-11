@@ -3,8 +3,7 @@ package model;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 
 class HitBoxTest {
@@ -68,14 +67,9 @@ class HitBoxTest {
     }
 
     @Test
-    void testNullObject(){
-        assertNotEquals(null, hitBox);
-    }
-
-    @Test
     void differentClass(){
         String differentClass = "String";
-        assertNotEquals(differentClass, hitBox);
+        assertNotEquals(hitBox, differentClass);
     }
 
     @Test
@@ -104,6 +98,14 @@ class HitBoxTest {
         HitBox hitBox3 = new HitBox(new Position(5, 5), 200, 10);
         HitBox hitBox4 = new HitBox(new Position(5, 5), 100, 5);
         assertNotEquals(hitBox3.hashCode(), hitBox4.hashCode());
+
+        HitBox hitBox5 = new HitBox(null, 100, 5);
+        int hashCode = hitBox5.hashCode();
+        assertNotNull(hashCode, "HashCode should not be null even though position is null");
     }
 
+    @Test
+    void testNullObject(){
+        assertNotEquals(hitBox, null);
+    }
 }

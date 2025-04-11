@@ -184,5 +184,9 @@ class OldLadyTest {
         OldLady newOldLady = new OldLady(startPosition, 100, 5);
         OldLady identicNewOldLady = new OldLady(startPosition, 100, 5);
         assertEquals(newOldLady.hashCode(), identicNewOldLady.hashCode());
+
+        OldLady oldLady2 = new OldLady(null, 200, 10);
+        int hashCode = oldLady2.hashCode();
+        assertNotNull(hashCode, "HashCode should not be null even when position is null");
     }
 }

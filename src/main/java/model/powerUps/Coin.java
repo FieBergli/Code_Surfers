@@ -43,12 +43,6 @@ public class Coin implements PowerUpsModel {
     }
 
     @Override
-    public boolean move() {
-        return false;
-    }
-
-
-    @Override
     public HitBox getHitBox() {
         return hitBox;
     }
