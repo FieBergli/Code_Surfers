@@ -1,8 +1,4 @@
 package model;
-
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.audio.Sound;
-import com.badlogic.gdx.backends.lwjgl3.audio.Mp3;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
@@ -12,6 +8,7 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import controller.ControllablePlayerModel;
 import model.powerUps.Coin;
 import view.GameScreen;
+import controller.GenerateSounds;
 import view.ViewablePlayerModel;
 
 import java.time.LocalDateTime;
@@ -40,6 +37,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
     private static final float GRAVITY_FORCE = 0.5f;
 
     private final CommonLogic commonLogic = new CommonLogic();
+    private final GenerateSounds generateSounds = new GenerateSounds();
     private HitBox hitBox;
     private Position position;
 
@@ -50,10 +48,6 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
     private LocalDateTime invincibleUntil = LocalDateTime.now();
     private LocalDateTime ticketCooldownUntil = LocalDateTime.now();
     private boolean hasRecentlyPaid = false;
-
-    private final Sound looseLifeSound = Gdx.audio.newSound(Gdx.files.internal("falled-sound-effect-278635.mp3"));
-
-    private final Sound gameOverSound = Gdx.audio.newSound(Gdx.files.internal("violin-lose-5-185126.mp3"));
 
     public Player(int startX, int startY) {
         this.playerTextureLeft = new Texture("touristLeft.png");
@@ -211,6 +205,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
                 hitBox = newHitBox;
             }
             if(commonLogic.collisionWithCoin(newHitBox)) {
+                generateSounds.collectCoinSound();
                 GameScreen.getCoinList().removeIf(coin -> commonLogic.collision(coin.getHitBox(), newHitBox));
             }
             if(commonLogic.collisionWithJumpingShoes(this)) {
@@ -244,11 +239,10 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
 
     public void loseLife() {
         lives --;
-        looseLifeSound.play();
-        System.out.println("one life lost");
+        generateSounds.looseLifeSound();
         if (lives <= 0){
             isAlive = false;
-            gameOverSound.play();
+            generateSounds.gameOverSound();
         }
     }
 
