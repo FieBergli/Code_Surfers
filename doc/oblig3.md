@@ -99,6 +99,12 @@ har de ikke en fast "deadline". I stedet kan man jobbe videre med samme arbeidso
 ## Hva har vi klart og hva kan forbedres
 
 
+* Vi har akukrat funnet funskjonen i git hvor man sender en merge request.
+Dette er noe vi desverre ikke har gjort foreløpig, ettersom vi ikke var klar over denne funskjonen.
+Dette lar oss kjøre endringene vi prøver å merge gjennom git pipelines, la en annen gjøre codereview og godkjenne endringer 
+før vi gjennomfører en merge. Dette ser vi veldig verdien av, og skal fortsette med dette heretter. 
+
+
 ### Committer
 
 
