@@ -13,24 +13,24 @@
 ### MVP
 1. Vise et bilde av en bybane, 2D verden
 2. Vise frem figur
-3. Bevege spillerern frem og tilbake på brettet ved bruk av piltaster og space
+3. Bevege spilleren frem og tilbake på brettet ved bruk av piltaster og space
 4. Spilleren beveger seg på en bakke/ground
 5. Hinder plassert i banen (gammel dame og billettkontrollør (hinder som beveger seg) og koffert (statisk hinder))
 6. Registrere antall liv, spilleren skal starte med tre liv, og skal kunne miste liv dersom spilleren kolliderer med et hinder
 7. Start- og sluttskjerm. Start skjerm har en knapp som sender bruker til starten av spillet. Slutt skjerm viser statistikk over brukerens runde, om det er game over eller fullført spill.
 
 ### Forventet slutt produkt 
-* En spiller kan bevege seg med piltastene og bruker museklikk på hjem og avslutt skjerm.
+* En spiller kan bevege seg med piltastene, og bruker museklikk på hjem- og sluttskjerm.
 * Spillet skal bestå en en figur og en bakgrunn hvor vi ser både himmelen og bybanen.
-* Spilleren har tre liv som det er mulig å miste, men ikke mulig å få flere liv underveis.
-* Hinderne i spillet skal gjøre det vanskeligere for spilleren å komme seg til mål (Flesland)
-* Hindere består av koffert, gammel dame og billettekontrollør
+* Spilleren har tre liv som det er mulig å miste, og det er ikke mulig å få flere liv underveis.
+* Hinder i spillet skal gjøre det vanskeligere for spilleren å komme seg til mål (Flesland)
+* Hinderne består av koffert, gammel dame og billettkontrollør
   * Koffert står i veien, ikke skadelig men må hoppe over.
-  * Gammel dame går frem og tilbake, spiller mister et liv dersom du treffer henne, men det er mulig å hoppe over henne.
-  * Billettekontrollør står i ro og det er ikke mulig å hoppe over. Du må kjøpe en billette når du møter han, det koster 30 kr. Har du ikke nok penger mister du et liv for å komme forbi han.
+  * Gammel dame går frem og tilbake. Spilleren mister et liv dersom man treffer henne, men det er mulig å hoppe over henne.
+  * Billettekontrollør står i ro og det er ikke mulig å hoppe over. Man må kjøpe en billett når man møter han, det koster 30 kr. Har man ikke nok penger mister man et liv for å passere han.
 * Spilleren kan også plukke opp mynter og jumping shoes på veien
-  * myntene brukes for å kjøpe billette
-  * jumping shoes er en powerup som gjør at spilleren kan gå på taket av bybanen, når tiden går ut vil spiller falle inn i bybanen.
+  * Myntene brukes for å kjøpe billett
+  * Jumping shoes er en powerup som gjør at spilleren kan gå på taket og unngår hinderne på bybanen. Når tiden går ut vil spilleren falle ned igjen i bybanen.
 * Spilleren kommer seg i mål når den når Flesland på enden av bybanen.
 
 ### Brukerhistorier
@@ -48,7 +48,6 @@
 * Som utvikler ønsker jeg å implementere en robust kollisjonsdeteksjon for bakken og vegger, slik at spilleren ikke kan falle gjennom plattformer eller gå gjennom objekter.
 * Som utvikler ønsker jeg å lage en fysikkmotor for hopp og kollisjonsdeteksjon, slik at spilleren kan bevege seg realistisk over plattformer.
 * Som utvikler ønsker jeg et klart filsystem hvor det er klart adskilte klassen som følger MVC prinsippet.
-
 
 
 ## Hvordan fungerte rollene?
@@ -71,42 +70,54 @@
 * Vi prøver på nytt med de rollene vi satte i del A, men vi er fleksible og kan bytte for at gruppen beholder best arbeidsflyt.
 
 
-
 ## Team og prosjektmetodikk
 Vi har benyttet oss av prosjektmetodikkene Scrum og Kanban, og det har fungert veldig godt for vårt team. 
 
 ### Scrum
 Vi har tatt inspirasjon fra prosjektmetodikken Scrum ved å holde jevnlige møter 
 gjennom prosjektet. Vi har hatt mellom 1-2 møter hver uke hvor vi setter et mål 
-om hva vi ønsker å få til før neste møte. Likevel så har vi ikke hatt det så strengt 
-at alle må vært ferdig med oppgaven sin før neste måte, det fører oss over til den 
+om hva vi ønsker å få til før neste møte. Likevel har vi ikke hatt det så strengt 
+at alle må være ferdig med oppgaven sin før neste møte, som fører oss over til den 
 andre prosjektmetodikken Kanban. 
 
 ### Kanban
-Ettersom at Kanman er litt mer flytende fremdrift, så har vi benyttet oss litt av denne 
+Ettersom at Kanban har litt mer flytende fremdrift, så har vi benyttet oss litt av denne 
 metodikken også. Selv om vi i utgangspunktet har en målsetning om hva som skal være klart 
 før hvert møte, så er det ikke alltid det lar seg gjøre. Derfor har vi en Trello tavle hvor
 vi hele tiden kan si om noe er "in-progress" eller om det er ferdig. Så fort man er ferdig 
-med sin oppgave så har vi vist det i det neste møte.
+med sin oppgave, så har vi vist det til hverandre i det neste møte.
 
-Vi synes kombinasjonen av Scrum og Kanban har fungert godt for oss, det sikrer at alle har arbeidsoppgaver
-de jobber med hver uke, men dersom man finner ut at noe tar lengre tid eller er vanskligere enn antatt så 
-har de ikke en fast "deadline". I stedet kan man jobbe videre med samme arbeidsoppgave til neste møte.
+Vi synes kombinasjonen av Scrum og Kanban har fungert godt for oss. Det sikrer at alle har arbeidsoppgaver
+man jobber med hver uke, men dersom man finner ut at noe tar lengre tid eller er vanskeligere enn antatt så 
+har vi ikke en fast "deadline". I stedet kan man jobbe videre med samme arbeidsoppgave til neste møte.
 
 ## Gruppedynamikk og kommunikasjon
+* Samarbeidet i gruppen går veldig bra. Vi har jevnlige møter og kommuniserer godt oss i mellom. Alle er flinke til å spørre om ting, og gi beskjed dersom man ikke kan komme på møte. Vi opplever det som en stor fordel at alle sitter på samme lesesal. 
+* Siden sist har vi fordelt oppgaver litt etter hvert møte, slik at alle har noe å gjøre. Selv om vi ikke jobber like mye sammen 2 og 2, så diskuterer vi fortsatt med hverandre og hjelper til ved behov.
+* På møtene har vi gått gjennom ny kode, slik at hver og en kan forklare hva man har gjort og at de andre får bedre forståelse for koden og kan komme med eventuelle nye ideer.
+* Et problem vi har møtt på er at kommunikasjonen må gå bedre når flere jobber i samme klasse og legger til nye elementer. Vi fikk et problem der flere jobbet i player-klassen
+samtidig, hvor den ene parten brukte et nytt sprite objekt, men ikke den andre. På møtet i etterkant brukte vi derfor lang tid på å ordne opp i noe som kunne gått lettere for seg om kommunikasjonen var bedre. 
+* Vi har også opplevd at det blir litt vanskelig når to med samme oppgave ikke jobber sammen om det, og når to ubevisst jobber i samme branch. Likevel har vi for hvert problem
+klart å løse opp i det, og kommunisert godt med hverandre for å eventuelt fikse opp i problemene. 
+* Vi kommer til å fortsette med gruppemøter for å planlegge hva som skal gjøres fremover, da vi opplever at det fungerer bra for oss.
 
 
 ## Hva har vi klart og hva kan forbedres
 
 
 ### Committer
-
+* Comittene er noe skjevt fordelt, men det kommer av at medlemmene på gruppen committer på ulike tidspunkt. 
+Noen committer ofte og etter små endringer, mens noen venter med å committe til de er ferdige med det man holder på med. 
 
 ### 3 forbredringspunkter
+* Fortsette å lage tester
+* Visuell grafikk, få inn nye bilder og diverse
+* Lage hjelpeskjerm med spill instrukser
 
 
 ## Krav og spesifikasjon
-* Siden forrige oblig har vi prioritert testing, hindere/coin collection, liv-system og JavaDoc. Vi har nå kommet et godt stykke forbi alle punktene i MVP. Vi har valgt å prioritere funksjonalitet som gjør det mulig å spille spillet fra start til slutt, som kollisjoner, liv, hinder, powerups og myntsamling, slik at spillet får en tydelig mening og progresjon.
+* Siden forrige oblig har vi prioritert testing, hindere/coin collection, liv-system og JavaDoc. Vi har nå kommet et godt stykke forbi alle punktene i MVP. 
+Vi har valgt å prioritere funksjonalitet som gjør det mulig å spille spillet fra start til slutt, som kollisjoner, liv, hinder, powerups og myntsamling, slik at spillet får en tydelig mening og progresjon.
 * Fremover vil vi fokusere på å:
   - Legge til en hjelpeskjerm fra startskjermen som forklarer hvordan spillet fungerer
   - Fullføre lydeffektene for å gjøre spillet mer engasjerende
@@ -119,11 +130,11 @@ har de ikke en fast "deadline". I stedet kan man jobbe videre med samme arbeidso
 ### Dette har vi fikset siden sist
 * Vi har lagt inn hinder av typen koffert
 * Man kan nå miste liv
-* Man kan også restarte spillet.
-* Vi har lagt til mynter, både på bakken og taket av "bybanen"
+* Man kan restarte spillet.
+* Vi har lagt til mynter, både på bakken og taket av bybanen
 * Vi har fått en en kontrollør man må betale for å komme forbi (hvis ikke mister man liv)
-* Jumping shoes er en powerup som er lagt til, der man kommer seg opp til taket og den har en timer, når den er over går man tilbake til bakken.
-* Vi er i prosessen å legge til lyder, noen er lagt til
+* Jumping shoes er en powerup som er lagt til: man kommer seg opp til taket, den har en timer som teller ned, og når den er over går man tilbake til bakken
+* Vi er i prosessen med å legge til lyder, noen er lagt til allerede
 * Vi har lagt til en del tester
 * Render metoder er flyttet til view for å følge MVC
 
