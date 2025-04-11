@@ -108,7 +108,7 @@ klart å løse opp i det, og kommunisert godt med hverandre for å eventuelt fik
 * Vi har akukrat funnet funskjonen i git hvor man sender en merge request.
 Dette er noe vi desverre ikke har gjort foreløpig, ettersom vi ikke var klar over denne funskjonen.
 Dette lar oss kjøre endringene vi prøver å merge gjennom git pipelines, la en annen gjøre codereview og godkjenne endringer 
-før vi gjennomfører en merge. Dette ser vi veldig verdien av, og skal fortsette med dette heretter. 
+før vi gjennomfører en merge. Dette ser vi veldig verdien av, og skal fortsette med dette heretter.
 
 
 ### Committer
@@ -145,6 +145,13 @@ Vi har valgt å prioritere funksjonalitet som gjør det mulig å spille spillet 
 * Render metoder er flyttet til view for å følge MVC
 
 * Klassediagram: ![Image](projectDiagram.png)
+
+
+## Testing
+* Vi har lagt inn configuration under jacoco i pom-filen for å unngå å teste filene i view.
+* Vi har testet alle obstacles og powerups, med unntak av jumpingShoesFactory
+* Vi har laget en del tester til player, men hele klassen blir ikke testet enda
+* Vi har flyttet render-metodene til en egen render-klasse i view, ettersom de er vanskelige å teste
 
 
 
