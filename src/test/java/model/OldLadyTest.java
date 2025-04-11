@@ -142,7 +142,7 @@ class OldLadyTest {
 
     @Test
     void testNullObjectOldLady(){
-        assertNotEquals(null, oldLady);
+        assertNotEquals( oldLady, null);
     }
 
     @Test

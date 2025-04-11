@@ -1,20 +1,10 @@
 package view;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class GameScreenTest {
 
-    @BeforeEach
-    void setUp() {
-        // not implemented yet
-    }
-
-    @Test
-    void welcomeScreenTest() {
-        // not implemented yet
-    }
 
     @Test
     void testSetGroundHeight() {
