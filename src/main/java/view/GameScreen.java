@@ -10,16 +10,14 @@ import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import controller.GameController;
+import model.GenerateGameObjects;
 import model.Player;
 import model.obstacle.*;
 import org.lwjgl.opengl.GL20;
 import app.MyGame;
 import model.powerUps.*;
 import model.GameState;
-
-import java.util.ArrayList;
 import java.util.List;
-
 
 public class GameScreen implements Screen {
     public static final OrthographicCamera CAMERA = new OrthographicCamera();
@@ -32,20 +30,15 @@ public class GameScreen implements Screen {
     private final Texture playAgainButton = new Texture("play-again.png");
     private final Texture startButton = new Texture("start.png");
 
-    private final OldLadyFactory oldLadyFactory = new OldLadyFactory();
-    private final SuitcaseFactory suitcaseFactory = new SuitcaseFactory();
-    private final CoinFactory coinFactory = new CoinFactory();
-    private final TicketInspectorFactory ticketInspectorFactory = new TicketInspectorFactory();
-    private final JumpingShoesFactory jumpingShoesFactory = new JumpingShoesFactory();
+    private final GenerateGameObjects generateGameObjects = new GenerateGameObjects();
 
     private static List<OldLady> oldLadyList;
     private static List<Suitcase> suitcaseList;
     private static List<Coin> coinList;
     private static List<JumpingShoes> jumpingShoesList;
+    private static List<TicketInspector> ticketInspectorList;
 
     private final Render render = new Render();
-
-    private static List<TicketInspector> ticketInspectorList;
 
     private final Viewport gamePort;
     private GameState currentGameState = GameState.WELCOME_SCREEN;
@@ -77,7 +70,7 @@ public class GameScreen implements Screen {
         this.player = new Player(1, groundHeight);
         this.controller = new GameController(player);
 
-        initiateGameObjects();
+        generateGameObjects.initiateGameObjects();
 
         coinFont = new BitmapFont();
         coinFont.getData().setScale(2);
@@ -92,7 +85,7 @@ public class GameScreen implements Screen {
         this.player.dispose();
         this.player = new Player(1, groundHeight);
         this.controller = new GameController(player);
-        initiateGameObjects();
+        generateGameObjects.initiateGameObjects();
         Coin.resetCoinCounter();
     }
 
@@ -220,21 +213,6 @@ public class GameScreen implements Screen {
         }
     }
 
-    private void initiateGameObjects() {
-        suitcaseList = suitcaseFactory.generateItemsList(20);
-        coinList = coinFactory.generateItemsList(20);
-
-        groundHeight = getRoofHeight();
-        coinList.addAll(coinFactory.generateItemsList(20));
-        groundHeight = resetGroundHeight();
-
-
-        jumpingShoesList = jumpingShoesFactory.generateItemsList(2);
-
-        ticketInspectorList = ticketInspectorFactory.generateItemsList(10);
-        oldLadyList = oldLadyFactory.generateItemsList(10);
-    }
-
     /**
      * @return the cameras position
      */
@@ -318,6 +296,7 @@ public class GameScreen implements Screen {
     }
 
     /**
+     * A method to get the list of Old Lady objects placed in the game
      * @return a list of all OldLady obstacles currently in the game.
      */
     public static List<OldLady> getOldLadyList() {
@@ -333,6 +312,7 @@ public class GameScreen implements Screen {
     }
 
     /**
+     * A method to get the list of suitcase objects placed in the game
      * @return a list of all Suitcase obstacles currently in the game.
      */
     public static List<Suitcase> getSuitcaseList() {
@@ -349,6 +329,7 @@ public class GameScreen implements Screen {
     }
 
     /**
+     * A method to get the list of coin objects placed in the game
      * @return a list of all Coins currently in the game.
      */
     public static List<Coin> getCoinList() {
@@ -366,6 +347,7 @@ public class GameScreen implements Screen {
     }
 
     /**
+     * A method to get the list of jumpingShoes objects placed in the game
      * @return a list of all jumpingShoes currently in the game.
      */
     public static List<JumpingShoes> getJumpingShoesList() {
@@ -381,12 +363,17 @@ public class GameScreen implements Screen {
     }
 
     /**
+     * A method to get the list of TicketInspector objects placed in the game
      * @return a list of all TicketInspector in the game
      */
     public static List<TicketInspector> getTicketInspectorList() {
         return ticketInspectorList;
     }
 
+    /**
+     * Sets the list of ticket inspectors in the game
+     * @param list the new list of ticket inspectors
+     */
     public static void setTicketInspectorList(List<TicketInspector> list) {
         ticketInspectorList = list;
     }
