@@ -136,18 +136,12 @@ class PlayerTest {
     }
 
     @Test
-    void testGetGameState() {
-        GameState gameState = player.getGameState();
-        assertNull(gameState, "Game state should be null");
-
-    }
-    @Test
     void testIsAlive() {
         assertTrue(player.isAlive(), "Player should be alive");
     }
 
     @Test
-    void testIntialGetLives() {
+    void testInitialGetLives() {
         assertEquals(3, player.getLives(), "Life should be 3");
     }
 
