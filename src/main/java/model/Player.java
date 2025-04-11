@@ -30,7 +30,6 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
 
     private int lastDirection = 1;// 1 for right, -1 for left
 
-    // variables for jumping:
     private float velocityY = 0;
     public static boolean isJumping = false;
     private int jumpStrength = resetJumpStrength();
@@ -43,8 +42,6 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
 
     private int lives;
     private boolean isAlive;
-    private final float heartSize = 40f;
-    private final float padding = 10f;
     private LocalDateTime invincibleUntil = LocalDateTime.now();
     private LocalDateTime ticketCooldownUntil = LocalDateTime.now();
     private boolean hasRecentlyPaid = false;
@@ -59,7 +56,6 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
         int playerWidth = (int) playerSprite.getWidth();
         int playerHeight = (int) playerSprite.getHeight();
 
-        // Load walking animations
         walkAnimationLeft = createAnimation("playerWalk");
         walkAnimationRight = createAnimation("playerWalkR");
 
@@ -77,7 +73,6 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
         for (int i = 0; i < 4; i++) {
             frames[i] = new TextureRegion(new Texture(baseFileName + (i + 1) + ".png"));
         }
-        // Adjust for desired speed
         float walkAnimationSpeed = 0.25f;
         return new Animation<>(walkAnimationSpeed, frames);
     }
@@ -94,13 +89,15 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
     public void update(float delta) {
         elapsedTime += delta;
         gravity();
-        checkPlayerCollisionObsticles();
+        checkPlayerCollisionObstacles();
     }
 
     public void renderHearts(SpriteBatch batch, OrthographicCamera camera){
         int playerLives = getLives();
 
         for (int i = 0; i<playerLives; i++){
+            float heartSize = 40f;
+            float padding = 10f;
             float x = camera.position.x + camera.viewportWidth / 2 - (heartSize + padding) * (i + 1);
             float y = camera.position.y + camera.viewportHeight / 2 - heartSize - padding;
             batch.draw(heart, x, y, heartSize, heartSize);
@@ -125,8 +122,8 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
     @Override
     public boolean jump() {
         if (!isJumping) {
-            velocityY = jumpStrength;  // Gives the player the starting velocity of the jump
-            isJumping = true;  // Prevents jumping again until landing
+            velocityY = jumpStrength;
+            isJumping = true;
             return true;
         }
         return false;
@@ -215,12 +212,6 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
     }
 
     @Override
-    public GameState getGameState() {return null;}
-
-    @Override
-    public GameState setGameState(GameState newState) {return null;}
-
-    @Override
     public Position getPosition() {
         return position;
     }
@@ -228,7 +219,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
     @Override
     public boolean isAlive() {return isAlive;}
 
-
+    @Override
     public boolean isInvincible() {
         return invincibleUntil.compareTo(LocalDateTime.now()) == -1;
     }
@@ -236,7 +227,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
     @Override
     public int getLives() {return lives;}
 
-
+    @Override
     public void loseLife() {
         lives --;
         generateSounds.looseLifeSound();
@@ -246,11 +237,17 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
         }
     }
 
+    @Override
+    public boolean isLegalMove(Position pos) {
+        HitBox movedHitBox = hitBox.moveHitBox(pos);
+        return commonLogic.isInScreen(movedHitBox);
+    }
+
     /**
-     * Checks if player collides with an Obsticle of type OldLady and/or ticket inspector.
-     * If collision detected, one life is lost. If all three lives are lost, its GAMEOVER.
+     * Checks if player collides with an Obstacle of type OldLady and/or ticket inspector.
+     * If collision detected, one life is lost. If all three lives are lost, its GAME_OVER.
      */
-    public void checkPlayerCollisionObsticles(){
+    public void checkPlayerCollisionObstacles(){
         if (commonLogic.collisionWithOldLadies(hitBox) && isInvincible()  ){
             loseLife();
             invincibleUntil = LocalDateTime.now().plusSeconds(1);
@@ -269,28 +266,15 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
     }
 
     /**
-     * gets the hitbox of the player
+     * Gets the HitBox of the player
      * @return HitBox of the player
      */
     public HitBox getHitBox() {return hitBox;}
 
-
-    @Override
-    public boolean isLegalMove(Position pos) {
-        HitBox movedHitBox = hitBox.moveHitBox(pos);
-        return commonLogic.isInScreen(movedHitBox);
-    }
-
-    private boolean checkIfInScreen(Position pos) { return pos.x() >= 0 && pos.x() + playerSprite.getWidth() <= GameScreen.WORLD_WIDTH; }
-
-    @Override
-    public String toString() {
-        return "HitBox [pos=" + getPosition() + ", hitBox=" + hitBox + " leftBoundary=" + hitBox.leftBoundary() + " rightBoundary=" + hitBox.rightBoundary() + " TopBoundary=" + hitBox.topBoundary() + " BottomBoundary=" + hitBox.bottomBoundary() + "]";
-    }
-
     /**
-     * A method to set the jumpstrength used with the jumping-shoes powerup
-     * @param jumpStrength
+     * A method to set the jumpStrength used with the jumping-shoes powerUp
+     *
+     * @param jumpStrength the strength of the jump
      */
     public void setJumpStrength(int jumpStrength) {this.jumpStrength = jumpStrength;}
 
@@ -303,11 +287,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
         return jumpStrength;
     }
 
-    /**
-     * A method to now if the player is currently in the air
-     * @return true if player is jumping
-     */
-    public boolean isJumping(){
-        return isJumping;
+    private boolean checkIfInScreen(Position pos) {
+        return pos.x() >= 0 && pos.x() + playerSprite.getWidth() <= GameScreen.WORLD_WIDTH;
     }
 }
