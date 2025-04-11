@@ -86,7 +86,7 @@ class TicketInspectorFactoryTest {
         List<TicketInspector> ticketInspectorList = ticketInspectorFactory.generateItemsList(10);
         for (TicketInspector ticketInspector : ticketInspectorList) {
             for (Coin coin : GameScreen.getCoinList()) {
-                assertTrue(coin.getPosition().x()!= ticketInspector.getPosition().x());
+                assertNotEquals(coin.getPosition().x(), ticketInspector.getPosition().x());
             }
         }
     }

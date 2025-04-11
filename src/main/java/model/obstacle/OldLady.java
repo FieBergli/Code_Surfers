@@ -22,7 +22,7 @@ public class OldLady implements Obstacle {
         this.position = position != null ? new Position(position.x(), position.y()) : null;
         this.distance = distance;
         this.speed = speed;
-        this.hitBox = new HitBox(position, WIDTH, HEIGHT);
+        this.hitBox = new HitBox(position, WIDTH, (int) (HEIGHT * 0.6));
     }
 
     @Override

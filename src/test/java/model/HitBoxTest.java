@@ -106,6 +106,6 @@ class HitBoxTest {
 
     @Test
     void testNullObject(){
-        assertNotEquals(null, hitBox);
+        assertNotEquals(hitBox, null);
     }
 }
