@@ -69,6 +69,7 @@ class CoinTest {
     void setUp() {
         coin = new Coin(new Position(100, 200));
         GameScreen.setCoinList(new ArrayList<>());
+        Coin.resetCoinCounter();
     }
 
     @Test
@@ -147,4 +148,41 @@ class CoinTest {
     }
 
 
+    @Test
+    void testResetCoinCounter() {
+        Coin.resetCoinCounter();
+        Coin testCoin = new Coin(new Position(0, 0));
+        testCoin.collectCoin();
+        testCoin.collectCoin();
+
+        assertEquals(20, Coin.getCoinCounter());
+
+        Coin.resetCoinCounter();
+
+        assertEquals(0, Coin.getCoinCounter());
+    }
+
+    @Test
+    void testPayTicketWithCoin() {
+        Coin testCoin = new Coin(new Position(0, 0));
+        testCoin.collectCoin();
+        testCoin.collectCoin();
+
+        boolean result = testCoin.payTicket();
+
+        assertTrue(result, "Pay Ticket should be detected.");
+
+        assertEquals(10, Coin.getCoinCounter());
+    }
+
+    @Test
+    void testPayTicketWithoutCoin() {
+        Coin testCoin = new Coin(new Position(0, 0));
+
+        boolean result = testCoin.payTicket();
+
+        assertFalse(result, "Pay Ticket should be detected.");
+
+        assertEquals(0, Coin.getCoinCounter());
+    }
 }
