@@ -51,13 +51,23 @@
 
 
 ## Hvordan fungerte rollene?
-* Vi har gått vekk fra de originale rollene, og fordeler heller oppgaver på hvert møte.
+* Vi har etter litt refleksjon funnet ut at for rigide roller ikke fungerer for oss som et team. Vi har heller 
+behov for å fordele arbeidsoppgaver etter kompetanse og interresse, da dette gir mer motivasjon og frihet i jobbingen. 
+I praksis vil dette si at vi tar fordeler oppgaver på hvert møte, og diksturer hva denne oppgaven innebærer,
+blandt annet at man skriver tester for egen kode. Dette fungerer veldig fint for oss, ettersom alle er motiverte og tar initiativ til
+neste oppgave når den forrige er implementert. Noe som har fungert med faste roller er å ha én som er ansvarlig for å booke møterom og 
+ta referat. 
+
 
 ## Hvordan vi tenker å gjøre det videre.
-- Nå som vi har en god base til spillet blir det lettere å prøve oppsettet med faste roller, hvor vi har ulike hoved ansvarsområder.
+- Videre skal vi fortsette med hyggige møter, god kommunikasjon og jobbe med prosjektet slik det er beskrevet over. 
+  Vi holder fortsatt på rolle-titlene våre, men tenker mer på de som et ekstra ansvar for
+  å følge med på disse områdene, og minne andre teammedlemmer på riktig protokoll.
+- Vi holder fortsatt på rolle-titlene våre, men tenker mer på de som et ekstra ansvar for
+  å følge med på disse områdene, og minne andre teammedlemmer på riktig protokoll.
+
+
 - Alle skal fortsatt være developers og drive med kode.
-
-
 - Team lead: holder styr på fremdrift og organisering av oppgaver - Fie
 - Test ansvarlig : ansvar for tester - Aimee
 - Grafisk design : Visuelle elementer - Jenny
@@ -67,8 +77,8 @@
 - Backend utvikler : Overordnet ansvar for struktur og logikk i kode - Maya
 - Lydeffekter og musikk ansvarlig: Ansvar for bruk av musikk og lyd, skal man opprette egne lydeffekter? - Fie
 - Git ansvarlig - Maya og Fie
-* Vi prøver på nytt med de rollene vi satte i del A, men vi er fleksible og kan bytte for at gruppen beholder best arbeidsflyt.
 
+Vi har nå oppnådd MVP, og kan begynne å finpusse, skrive nok tester og diskutere hvordan sluttproduktet skal se ut. 
 
 ## Team og prosjektmetodikk
 Vi har benyttet oss av prosjektmetodikkene Scrum og Kanban, og det har fungert veldig godt for vårt team. 

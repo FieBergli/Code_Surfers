@@ -69,7 +69,7 @@ class HitBoxTest {
     @Test
     void differentClass(){
         String differentClass = "String";
-        assertNotEquals(differentClass, hitBox);
+        assertNotEquals(hitBox, differentClass);
     }
 
     @Test

@@ -37,8 +37,8 @@ public class OldLadyFactory implements Factory<OldLady> {
                 Position position = new Position(newX, y);
                 OldLady oldLady = new OldLady(position, distance, random.nextInt(1, 3));
 
-                boolean validPosition = true;
                 HitBox oldLadyHitBox = oldLady.getHitBox();
+                boolean validPosition = commonLogic.isInScreen(oldLadyHitBox);
 
                 for (Suitcase suitcase : GameScreen.getSuitcaseList()) {
                     int distanceToSuitcase = Math.abs(newX - suitcase.getPosition().x());

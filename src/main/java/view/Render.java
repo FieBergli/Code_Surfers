@@ -5,7 +5,6 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import model.CommonLogic;
 import model.obstacle.OldLady;
 import model.obstacle.Suitcase;
 import model.obstacle.TicketInspector;
@@ -22,8 +21,6 @@ public class Render {
     private final Texture jumpingShoesPicture;
 
     private final ShapeRenderer shapeRenderer = new ShapeRenderer();
-
-    private CommonLogic logic = new CommonLogic();
 
     public Render() {
         oldLadyPicture = new Texture(Gdx.files.internal("oldlady.png"));

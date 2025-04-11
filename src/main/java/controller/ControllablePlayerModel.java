@@ -16,21 +16,6 @@ public interface ControllablePlayerModel {
     void move(int deltaX);
 
     /**
-     * Get the gameState of the game
-     * 
-     * @return the gameState
-     */
-
-    GameState getGameState();
-
-    /**
-     * Sets the gameState
-     *
-     * @return the new gameState
-     */
-    GameState setGameState(GameState newState);
-
-    /**
      * Checks if the move is legal
      * in other words the player can move to the position if 
      * there is no obstacle in the way or the position is not out of bounds
@@ -39,7 +24,5 @@ public interface ControllablePlayerModel {
      * @return true if the move is legal
      */
     boolean isLegalMove(Position position);
-
-
 
 }
