@@ -8,7 +8,7 @@ import com.badlogic.gdx.backends.headless.HeadlessApplication;
 import com.badlogic.gdx.backends.headless.HeadlessApplicationConfiguration;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import model.powerUps.Coin;
+import model.power_ups.Coin;
 import org.junit.jupiter.api.*;
 import org.mockito.Mockito;
 import view.GameScreen;
@@ -28,32 +28,32 @@ class CoinTest {
         ApplicationListener listener = new ApplicationListener() {
             @Override
             public void create() {
-                // TODO Auto-generated method stub
+                // Auto-generated method stub
             }
 
             @Override
             public void resize(int width, int height) {
-                // TODO Auto-generated method stub
+                // Auto-generated method stub
             }
 
             @Override
             public void render() {
-                // TODO Auto-generated method stub
+                // Auto-generated method stub
             }
 
             @Override
             public void pause() {
-                // TODO Auto-generated method stub
+                // Auto-generated method stub
             }
 
             @Override
             public void resume() {
-                // TODO Auto-generated method stub
+                // Auto-generated method stub
             }
 
             @Override
             public void dispose() {
-                // TODO Auto-generated method stub
+                // Auto-generated method stub
             }};
         new HeadlessApplication(listener, config);
 
@@ -105,10 +105,10 @@ class CoinTest {
 
     @Test
     void testCollisionWithCoin() {
-        Coin coin = new Coin(new Position(100, (int) GameScreen.getGroundHeight() + 50));
-        GameScreen.getCoinList().add(coin);
+        Coin newCoin = new Coin(new Position(100, (int) GameScreen.getGroundHeight() + 50));
+        GameScreen.getCoinList().add(newCoin);
 
-        HitBox hitBox = new HitBox(new Position(100, (int) GameScreen.getGroundHeight() + 50), (int) coin.getWidth(), (int) coin.getHeight());
+        HitBox hitBox = new HitBox(new Position(100, (int) GameScreen.getGroundHeight() + 50), (int) newCoin.getWidth(), (int) newCoin.getHeight());
 
         int initialCoinCounter = Coin.getCoinCounter();
 
@@ -116,7 +116,7 @@ class CoinTest {
         boolean collided = commonLogic.collisionWithCoin(hitBox);
 
         assertTrue(collided, "Collision should be detected.");
-        assertFalse(GameScreen.getCoinList().contains(coin), "Coin should be removed from the game.");
+        assertFalse(GameScreen.getCoinList().contains(newCoin), "Coin should be removed from the game.");
         assertEquals(initialCoinCounter + 10, Coin.getCoinCounter(), "Coin counter should increase after collecting a coin.");
     }
 

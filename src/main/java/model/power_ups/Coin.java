@@ -1,4 +1,4 @@
-package model.powerUps;
+package model.power_ups;
 
 import model.HitBox;
 import model.Position;
@@ -6,7 +6,7 @@ import view.GameScreen;
 
 public class Coin implements PowerUpsModel {
     private final Position position;
-    public static int coinCounter = 0;
+    public static int coinCounter;
     private final HitBox hitBox;
     private final float coinWidth = GameScreen.getScreenWidth() / 12;
     private final float coinHeight = GameScreen.getScreenHeight() / 12;
@@ -14,6 +14,7 @@ public class Coin implements PowerUpsModel {
     public Coin(Position position) {
         this.position = position;
         this.hitBox = new HitBox(getPosition(), (int) coinWidth, (int) coinHeight);
+        coinCounter = 0;
     }
 
     /**

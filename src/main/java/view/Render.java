@@ -8,8 +8,8 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import model.obstacle.OldLady;
 import model.obstacle.Suitcase;
 import model.obstacle.TicketInspector;
-import model.powerUps.Coin;
-import model.powerUps.JumpingShoes;
+import model.power_ups.Coin;
+import model.power_ups.JumpingShoes;
 
 import java.util.List;
 
@@ -79,9 +79,8 @@ public class Render {
         float totalWidth = 200;
         float barHeight = 20;
         float x = 20;
-        float y = Gdx.graphics.getHeight() - 80;
+        float y = Gdx.graphics.getHeight() - (float) 80;
 
-        // Choose a color based on the remaining time
         Color color;
         if (progress > 0.7f) {
             color = Color.GREEN;

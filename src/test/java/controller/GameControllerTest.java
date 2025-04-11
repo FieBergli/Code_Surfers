@@ -1,16 +1,14 @@
 package controller;
 
 import com.badlogic.gdx.Input;
-import com.badlogic.gdx.InputProcessor;
 import com.badlogic.gdx.Gdx;
 import model.Player;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
 
 import static org.mockito.Mockito.*;
 
-public class GameControllerTest {
+class GameControllerTest {
 
     private Player player;
     private GameController controller;
@@ -37,7 +35,7 @@ public class GameControllerTest {
     }
 
     @Test
-    public void testHandleInput_MoveLeft() {
+    void testHandleInput_MoveLeft() {
         when(inputMock.isKeyPressed(Input.Keys.LEFT)).thenReturn(true);
         when(inputMock.isKeyPressed(Input.Keys.RIGHT)).thenReturn(false);
         when(inputMock.isKeyPressed(Input.Keys.UP)).thenReturn(false);
@@ -50,7 +48,7 @@ public class GameControllerTest {
     }
 
     @Test
-    public void testHandleInput_MoveRightAndJump() {
+    void testHandleInput_MoveRightAndJump() {
         when(inputMock.isKeyPressed(Input.Keys.LEFT)).thenReturn(false);
         when(inputMock.isKeyPressed(Input.Keys.RIGHT)).thenReturn(true);
         when(inputMock.isKeyPressed(Input.Keys.UP)).thenReturn(true); // Jump
@@ -63,7 +61,7 @@ public class GameControllerTest {
     }
 
     @Test
-    public void testUpdate() {
+    void testUpdate() {
         float deltaTime = 0.1f;
 
         controller.update(deltaTime);

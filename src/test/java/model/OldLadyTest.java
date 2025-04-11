@@ -39,17 +39,17 @@ class OldLadyTest {
     @Test
     void getXPositionTest(){
         int xPosition = 50;
-        OldLady oldLady = new OldLady(new Position(xPosition, 100), 100, 1);
+        OldLady oldLady1 = new OldLady(new Position(xPosition, 100), 100, 1);
 
-        assertEquals(xPosition, oldLady.getPosition().x());
+        assertEquals(xPosition, oldLady1.getPosition().x());
     }
 
     @Test
     void getYPositionTest(){
         int yPosition = 50;
-        OldLady oldLady = new OldLady(new Position(100, yPosition), 100, 1);
+        OldLady oldLady2 = new OldLady(new Position(100, yPosition), 100, 1);
 
-        assertEquals(yPosition, oldLady.getPosition().y());
+        assertEquals(yPosition, oldLady2.getPosition().y());
     }
 
     @Test
@@ -142,7 +142,7 @@ class OldLadyTest {
 
     @Test
     void testNullObjectOldLady(){
-        assertNotEquals(oldLady, null);
+        assertNotEquals(null, oldLady);
     }
 
     @Test
@@ -177,9 +177,9 @@ class OldLadyTest {
 
     @Test
     void testHashCode() {
-        OldLady oldLady  = new OldLady(startPosition, 200, 10);
+        OldLady oldLady3 = new OldLady(startPosition, 200, 10);
         OldLady identicOldLady = new OldLady(startPosition, 200, 10);
-        assertEquals(oldLady.hashCode(), identicOldLady.hashCode());
+        assertEquals(oldLady3.hashCode(), identicOldLady.hashCode());
 
         OldLady newOldLady = new OldLady(startPosition, 100, 5);
         OldLady identicNewOldLady = new OldLady(startPosition, 100, 5);

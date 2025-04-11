@@ -1,4 +1,4 @@
-package model.powerUps;
+package model.power_ups;
 
 import model.CommonLogic;
 import model.HitBox;

@@ -1,4 +1,4 @@
-package model.powerUps;
+package model.power_ups;
 
 import model.Player;
 import model.Position;
@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 import static org.mockito.Mockito.*;
 import static org.junit.jupiter.api.Assertions.*;
 
-public class JumpingShoesTest {
+class JumpingShoesTest {
 
     private JumpingShoes shoes;
     private Player mockPlayer;
@@ -31,13 +31,12 @@ public class JumpingShoesTest {
 
     @Test
     void testActivatePowerUpWhenTimerExpires() throws InterruptedException {
-        // Simulate that time has passed
         Thread.sleep(7000);
 
         boolean active = shoes.activatePowerUps(mockPlayer);
 
-        assertTrue(shoes.areShoesUsed()); // Shoes are still used after timer is done
-        assertFalse(active); // activatePowerUps should return false if the timer is done
+        assertTrue(shoes.areShoesUsed());
+        assertFalse(active);
     }
 
     @Test
@@ -45,7 +44,6 @@ public class JumpingShoesTest {
         shoes.activatePowerUps(mockPlayer);
         boolean active = shoes.activatePowerUps(mockPlayer);
 
-        // Assert: Not activate if already activated
         assertTrue(shoes.areShoesUsed());
         assertTrue(active);
     }
@@ -58,7 +56,6 @@ public class JumpingShoesTest {
 
         float progress = shoes.getProgressForTimer();
 
-        // Assert: Progress should be between 0 og 1
         assertTrue(progress < 1.0 && progress > 0.0);
     }
 

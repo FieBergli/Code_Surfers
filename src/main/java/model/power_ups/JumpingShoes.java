@@ -1,4 +1,4 @@
-package model.powerUps;
+package model.power_ups;
 
 import model.HitBox;
 import model.Player;
@@ -10,16 +10,16 @@ public class JumpingShoes implements PowerUpsModel {
     private final HitBox hitBox;
     private final Position pos;
     private long startTime;
-    private final long duration = 6000; // 6 seconds
-    private final int width = 50;
-    private final int height = 50;
+    private static final long DURATION = 6000; // 6 seconds
+    private static final int WIDTH = 50;
+    private static final int HEIGHT = 50;
 
     private boolean shoesUsed = false;
 
 
     public JumpingShoes(int x) {
         this.pos = new Position(x, (int) GameScreen.getGroundHeight());
-        this.hitBox = new HitBox(pos, width, height);
+        this.hitBox = new HitBox(pos, WIDTH, HEIGHT);
     }
 
     private void startTime() {
@@ -36,7 +36,7 @@ public class JumpingShoes implements PowerUpsModel {
      * @return true if there is time left on the timer
      */
     public boolean activatePowerUps(Player player) {
-        if (!(System.currentTimeMillis() - startTime >= duration)) {
+        if (!(System.currentTimeMillis() - startTime >= DURATION)) {
             activatePowerUp(player);
             return true;
         }
@@ -75,12 +75,12 @@ public class JumpingShoes implements PowerUpsModel {
 
     @Override
     public float getWidth() {
-        return width;
+        return WIDTH;
     }
 
     @Override
     public float getHeight() {
-        return height;
+        return HEIGHT;
     }
 
     @Override
@@ -90,11 +90,11 @@ public class JumpingShoes implements PowerUpsModel {
 
     /**
      * to be able to draw the timer for the shoes
-     * @return progrss of the timer
+     * @return progress of the timer
      */
     public float getProgressForTimer(){
         float elapsed = System.currentTimeMillis() - startTime;
-        float progress = Math.max(0, 1f - (elapsed / (float) duration)); // from 1.0 -> 0.0
+        float progress = Math.max(0, 1f - (elapsed / DURATION));
         return progress;
     }
 }
