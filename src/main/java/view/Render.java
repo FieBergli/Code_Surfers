@@ -23,8 +23,6 @@ public class Render {
 
     private final ShapeRenderer shapeRenderer = new ShapeRenderer();
 
-    private CommonLogic logic = new CommonLogic();
-
     public Render() {
         oldLadyPicture = new Texture(Gdx.files.internal("oldlady.png"));
         coinPicture = new Texture(Gdx.files.internal("coin.png"));

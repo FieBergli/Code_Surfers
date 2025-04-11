@@ -64,4 +64,15 @@ class OldLadyFactoryTest {
             }
         }
     }
+
+    @Test
+    void oldLadyPlacedInScreen(){
+        List<OldLady> oldLadies = factory.generateItemsList(3);
+        for (OldLady oldLady : oldLadies) {
+            assertTrue(commonLogic.isInScreen(oldLady.getHitBox()));
+        }
+
+        OldLady oldLadyNotInScreen = new OldLady((new Position((int) (GameScreen.getWorldWidth() + 200),(int) GameScreen.getGroundHeight())), 100, 1);
+        assertFalse(commonLogic.isInScreen(oldLadyNotInScreen.getHitBox()));
+    }
 }
