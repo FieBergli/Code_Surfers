@@ -165,6 +165,9 @@ public class GameScreen implements Screen {
         if (!player.isAlive()) {
             currentGameState = GameState.GAME_OVER;
         }
+        if (player.getPosition().x() > WORLD_WIDTH) {
+            currentGameState = GameState.YOU_WIN;
+        }
     }
 
     private void drawRollingBackground() {
