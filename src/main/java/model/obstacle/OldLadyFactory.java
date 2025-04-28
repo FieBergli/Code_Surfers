@@ -40,6 +40,10 @@ public class OldLadyFactory implements Factory<OldLady> {
                 HitBox oldLadyHitBox = oldLady.getHitBox();
                 boolean validPosition = commonLogic.isInScreen(oldLadyHitBox);
 
+                if (GameScreen.getWorldWidth() < newX + 500) {
+                    validPosition = false;
+                }
+
                 for (Suitcase suitcase : GameScreen.getSuitcaseList()) {
                     int distanceToSuitcase = Math.abs(newX - suitcase.getPosition().x());
 
@@ -75,6 +79,4 @@ public class OldLadyFactory implements Factory<OldLady> {
 
         return generateOldLadyList;
     }
-
-
 }
