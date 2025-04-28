@@ -29,6 +29,7 @@ public class GameScreen implements Screen {
     private final Texture sky = new Texture(Gdx.files.internal("sky.png"));
     private final Texture playAgainButton = new Texture("play-again.png");
     private final Texture startButton = new Texture("start.png");
+    private final Texture welcomeScreen = new Texture("WelcomeScreen.png");
 
     private final GenerateGameObjects generateGameObjects = new GenerateGameObjects();
 
@@ -56,6 +57,10 @@ public class GameScreen implements Screen {
     private final int buttonY;
     private static final int BUTTON_WIDTH = 250;
     private static final int BUTTON_HEIGHT = 120;
+    private final BitmapFont InstructionFont = new BitmapFont();
+    private final BitmapFont WelcomeFont = new BitmapFont();
+    private GlyphLayout layout = new GlyphLayout();
+
 
     /**
      * GameScreen constructor that initiates a game
@@ -78,6 +83,8 @@ public class GameScreen implements Screen {
 
         buttonX = (Gdx.graphics.getWidth() - BUTTON_WIDTH) / 2;
         buttonY = (Gdx.graphics.getHeight() - BUTTON_HEIGHT) / 3;
+
+
     }
 
 
@@ -111,8 +118,31 @@ public class GameScreen implements Screen {
 
     private void renderWelcomeScreen() {
         MyGame.batch.begin();
-        MyGame.batch.draw(sky, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        MyGame.batch.draw(welcomeScreen, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         MyGame.batch.draw(startButton, buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT);
+
+        WelcomeFont.getData().setScale(5f);
+        WelcomeFont.setColor(Color.GOLD);
+        WelcomeFont.draw(MyGame.batch, "Bybane Surfers", buttonX - 100, buttonY + 400);
+
+        InstructionFont.getData().setScale(1.5f);
+        InstructionFont.setColor(Color.WHITE);
+        float startY = buttonY - 50; // Start a bit under the button
+        float lineSpacing = 30;      // Distance between lines
+
+        String[] instructions = {
+                "Use arrow keys to move, upwards to jump",
+                "Avoid obstacles and collect coins, get to the end of the Bybane",
+                "Make sure to have enough coins to pass the Ticket Inspector"
+        };
+
+        for (int i = 0; i < instructions.length; i++) {
+            String text = instructions[i];
+            layout.setText(InstructionFont, text);
+            float textX = (CAMERA.viewportWidth - layout.width) / 2;
+            float textY = startY - i * lineSpacing;
+            InstructionFont.draw(MyGame.batch, layout, textX, textY);
+        }
         MyGame.batch.end();
 
         checkButtonClicked(() -> { Coin.resetCoinCounter(); currentGameState = GameState.ACTIVE_GAME; });
