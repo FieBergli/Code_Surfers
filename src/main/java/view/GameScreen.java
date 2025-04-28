@@ -106,6 +106,10 @@ public class GameScreen implements Screen {
             case GAME_OVER:
                 renderGameOverScreen();
                 break;
+
+            case YOU_WIN:
+                renderYouWinScreen();
+                break;
         }
     }
 
@@ -135,27 +139,7 @@ public class GameScreen implements Screen {
     }
 
     private void renderYouWinScreen() {
-        CAMERA.setToOrtho(false, SCREEN_WIDTH, SCREEN_HEIGHT);
-        CAMERA.position.set(SCREEN_WIDTH / 2f, SCREEN_HEIGHT / 2f, 0);
-        CAMERA.update();
-        gamePort.update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
-        gamePort.apply();
-        MyGame.batch.setProjectionMatrix(CAMERA.combined);
-
-        MyGame.batch.begin();
-        MyGame.batch.draw(sky, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-
-        coinFont.getData().setScale(3);
-        coinLayout.setText(coinFont, "You Win!");
-        float textX = (Gdx.graphics.getWidth() - coinLayout.width) / 2;
-        float textY = (Gdx.graphics.getHeight() + coinLayout.height) / 2;
-        coinFont.setColor(Color.GOLD);
-        coinFont.draw(MyGame.batch, coinLayout, textX, textY);
-
-        MyGame.batch.draw(playAgainButton, buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT);
-        MyGame.batch.end();
-
-        checkButtonClicked(() -> { startNewGame(); currentGameState = GameState.ACTIVE_GAME; });
+        // lag vinnerside
     }
 
 
@@ -190,7 +174,7 @@ public class GameScreen implements Screen {
         if (!player.isAlive()) {
             currentGameState = GameState.GAME_OVER;
         }
-        if (player.getPosition().x() > WORLD_WIDTH) {
+        if (player.getPosition().x() > WORLD_WIDTH + player.getWidth()) {
             currentGameState = GameState.YOU_WIN;
         }
     }
