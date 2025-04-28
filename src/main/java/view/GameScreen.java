@@ -56,6 +56,7 @@ public class GameScreen implements Screen {
     private final int buttonY;
     private static final int BUTTON_WIDTH = 250;
     private static final int BUTTON_HEIGHT = 120;
+    private final BitmapFont InstructionFont = new BitmapFont();
 
     /**
      * GameScreen constructor that initiates a game
@@ -78,6 +79,8 @@ public class GameScreen implements Screen {
 
         buttonX = (Gdx.graphics.getWidth() - BUTTON_WIDTH) / 2;
         buttonY = (Gdx.graphics.getHeight() - BUTTON_HEIGHT) / 3;
+
+
     }
 
 
@@ -113,6 +116,16 @@ public class GameScreen implements Screen {
         MyGame.batch.begin();
         MyGame.batch.draw(sky, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         MyGame.batch.draw(startButton, buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT);
+
+        InstructionFont.getData().setScale(2f);
+        InstructionFont.setColor(Color.WHITE);
+        float instructionX = CAMERA.position.x - CAMERA.viewportWidth / 2 + 50;
+        float instructionY = CAMERA.position.y + CAMERA.viewportHeight / 4;
+
+        InstructionFont.draw(MyGame.batch, "Use arrow keys to move", instructionX, instructionY);
+        InstructionFont.draw(MyGame.batch, "Press SPACE to jump", instructionX, instructionY - 40);
+        InstructionFont.draw(MyGame.batch, "Avoid obstacles and collect coins!", instructionX, instructionY - 80);
+
         MyGame.batch.end();
 
         checkButtonClicked(() -> { Coin.resetCoinCounter(); currentGameState = GameState.ACTIVE_GAME; });
