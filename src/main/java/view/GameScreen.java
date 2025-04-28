@@ -59,6 +59,8 @@ public class GameScreen implements Screen {
     private static final int BUTTON_HEIGHT = 120;
     private final BitmapFont InstructionFont = new BitmapFont();
     private final BitmapFont WelcomeFont = new BitmapFont();
+    private GlyphLayout layout = new GlyphLayout();
+
 
     /**
      * GameScreen constructor that initiates a game
@@ -123,14 +125,24 @@ public class GameScreen implements Screen {
         WelcomeFont.setColor(Color.GOLD);
         WelcomeFont.draw(MyGame.batch, "Bybane Surfers", buttonX - 100, buttonY + 400);
 
-        InstructionFont.getData().setScale(2f);
+        InstructionFont.getData().setScale(1.5f);
         InstructionFont.setColor(Color.WHITE);
-        float instructionX = buttonX - 200 ;
-        float instructionY = buttonY - 40;
-        InstructionFont.draw(MyGame.batch, "Use arrow keys to move, upwards to jump", instructionX, instructionY);
-        InstructionFont.draw(MyGame.batch, "Avoid obstacles and collect coins, get to the end of the Bybane", instructionX, instructionY - 30);
-        InstructionFont.draw(MyGame.batch,"Make sure to have enough coins to pass the Tickect Inspector" , instructionX, instructionY - 60);
+        float startY = buttonY - 50; // Start a bit under the button
+        float lineSpacing = 30;      // Distance between lines
 
+        String[] instructions = {
+                "Use arrow keys to move, upwards to jump",
+                "Avoid obstacles and collect coins, get to the end of the Bybane",
+                "Make sure to have enough coins to pass the Ticket Inspector"
+        };
+
+        for (int i = 0; i < instructions.length; i++) {
+            String text = instructions[i];
+            layout.setText(InstructionFont, text);
+            float textX = (CAMERA.viewportWidth - layout.width) / 2;
+            float textY = startY - i * lineSpacing;
+            InstructionFont.draw(MyGame.batch, layout, textX, textY);
+        }
         MyGame.batch.end();
 
         checkButtonClicked(() -> { Coin.resetCoinCounter(); currentGameState = GameState.ACTIVE_GAME; });
