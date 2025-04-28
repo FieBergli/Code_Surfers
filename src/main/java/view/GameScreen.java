@@ -119,12 +119,12 @@ public class GameScreen implements Screen {
 
         InstructionFont.getData().setScale(2f);
         InstructionFont.setColor(Color.WHITE);
-        float instructionX = CAMERA.position.x - CAMERA.viewportWidth / 2 + 50;
-        float instructionY = CAMERA.position.y + CAMERA.viewportHeight / 4;
+        float instructionX = buttonX - 200 ;
+        float instructionY = buttonY - 40;
 
-        InstructionFont.draw(MyGame.batch, "Use arrow keys to move", instructionX, instructionY);
-        InstructionFont.draw(MyGame.batch, "Press SPACE to jump", instructionX, instructionY - 40);
-        InstructionFont.draw(MyGame.batch, "Avoid obstacles and collect coins!", instructionX, instructionY - 80);
+        InstructionFont.draw(MyGame.batch, "Use arrow keys to move, upwards to jump", instructionX, instructionY);
+        InstructionFont.draw(MyGame.batch, "Avoid obstacles and collect coins!", instructionX, instructionY - 30);
+        InstructionFont.draw(MyGame.batch,"Make sure to have enough coins to pass the Tickect Inspector" , instructionX, instructionY - 60);
 
         MyGame.batch.end();
 
