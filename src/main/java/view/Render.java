@@ -71,7 +71,6 @@ public class Render {
                 }
             }
         }
-
     }
 
     private void drawTimerBar(SpriteBatch batch, float progress) {
