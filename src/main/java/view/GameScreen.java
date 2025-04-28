@@ -57,6 +57,7 @@ public class GameScreen implements Screen {
     private static final int BUTTON_WIDTH = 250;
     private static final int BUTTON_HEIGHT = 120;
     private final BitmapFont InstructionFont = new BitmapFont();
+    private final BitmapFont WelcomeFont = new BitmapFont();
 
     /**
      * GameScreen constructor that initiates a game
@@ -116,6 +117,10 @@ public class GameScreen implements Screen {
         MyGame.batch.begin();
         MyGame.batch.draw(sky, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         MyGame.batch.draw(startButton, buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT);
+
+        WelcomeFont.getData().setScale(5f);
+        WelcomeFont.setColor(Color.GOLD);
+        WelcomeFont.draw(MyGame.batch, "Code Surfers", buttonX - 100, buttonY + 400);
 
         InstructionFont.getData().setScale(2f);
         InstructionFont.setColor(Color.WHITE);
