@@ -31,7 +31,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
     private int lastDirection = 1;// 1 for right, -1 for left
 
     private float velocityY = 0;
-    static boolean isJumping = false;
+    boolean isJumping = false;
     private int jumpStrength = resetJumpStrength();
     private static final float GRAVITY_FORCE = 0.5f;
 

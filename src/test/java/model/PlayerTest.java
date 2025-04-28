@@ -96,21 +96,21 @@ class PlayerTest {
 
     @Test
     void testJump() {
-        Player.isJumping = false;
+        player.isJumping = false;
         assertTrue(player.jump(), "Player should jump after calling jump");
         assertFalse(player.jump(), "Player should not jump when already jumping");
     }
 
     @Test
     void testIsJumping() {
-        assertFalse(Player.isJumping, "Player should not jump initially");
+        assertFalse(player.isJumping, "Player should not jump initially");
         player.jump();
-        assertTrue(Player.isJumping, "Player should jump after calling jump()");
+        assertTrue(player.isJumping, "Player should jump after calling jump()");
     }
 
     @Test
     void testIsNotJumping() {
-        Player.isJumping = true;
+        player.isJumping = true;
         boolean playerJumped = player.jump();
         assertFalse(playerJumped, "Player should not jump after calling jump()");
     }

@@ -11,8 +11,8 @@ public class OldLady implements Obstacle {
     private int direction = 1;
 
     private final int distance;
-    private static final int WIDTH = 100;
-    private static final int HEIGHT = 150;
+    private static final int WIDTH = 170;
+    private static final int HEIGHT = 160;
 
     private HitBox hitBox;
     public static CommonLogic commonLogic = new CommonLogic();
@@ -22,7 +22,7 @@ public class OldLady implements Obstacle {
         this.position = position != null ? new Position(position.x(), position.y()) : null;
         this.distance = distance;
         this.speed = speed;
-        this.hitBox = new HitBox(position, WIDTH, (int) (HEIGHT * 0.6));
+        this.hitBox = new HitBox(position, (int) (WIDTH * 0.65), (int) (HEIGHT * 0.6));
     }
 
     @Override

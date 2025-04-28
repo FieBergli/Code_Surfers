@@ -32,13 +32,17 @@ public class OldLadyFactory implements Factory<OldLady> {
             while (!addedOldLady && attempts < 100) {
                 attempts++;
                 int newX = lastX + minDistance + random.nextInt(1500);
-                int y = (int) GameScreen.getGroundHeight();
+                int y = (int) GameScreen.getGroundHeight() * 3;
                 int distance = random.nextInt(300, 1000);
                 Position position = new Position(newX, y);
                 OldLady oldLady = new OldLady(position, distance, random.nextInt(1, 3));
 
                 HitBox oldLadyHitBox = oldLady.getHitBox();
                 boolean validPosition = commonLogic.isInScreen(oldLadyHitBox);
+
+                if (GameScreen.getWorldWidth() < newX + 500) {
+                    validPosition = false;
+                }
 
                 for (Suitcase suitcase : GameScreen.getSuitcaseList()) {
                     int distanceToSuitcase = Math.abs(newX - suitcase.getPosition().x());
@@ -75,6 +79,4 @@ public class OldLadyFactory implements Factory<OldLady> {
 
         return generateOldLadyList;
     }
-
-
 }
