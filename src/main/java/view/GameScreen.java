@@ -46,7 +46,7 @@ public class GameScreen implements Screen {
 
     private static final float SCREEN_WIDTH = 800;
     private static final float SCREEN_HEIGHT = 600;
-    public static final int WORLD_WIDTH = 16000;
+    public static final int WORLD_WIDTH = 2000;
     public static final int WORLD_HEIGHT = 800;
     private static int groundHeight = resetGroundHeight();
 
@@ -169,7 +169,28 @@ public class GameScreen implements Screen {
     }
 
     private void renderYouWinScreen() {
-        // lag vinnerside
+        CAMERA.setToOrtho(false, SCREEN_WIDTH, SCREEN_HEIGHT);
+        CAMERA.position.set(SCREEN_WIDTH / 2f, SCREEN_HEIGHT / 2f, 0);
+        CAMERA.update();
+        gamePort.update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
+        gamePort.apply();
+        MyGame.batch.setProjectionMatrix(CAMERA.combined);
+
+        MyGame.batch.begin();
+        MyGame.batch.draw(welcomeScreen, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+
+        WelcomeFont.getData().setScale(4f);
+        String winText = "YOU WIN!";
+        float textX = (Gdx.graphics.getWidth() - layout.width) - 50;
+        float textY = buttonY + BUTTON_HEIGHT + 100;
+
+        WelcomeFont.setColor(1f, 0.84f, 0f, 0.5f + 0.5f);
+        WelcomeFont.draw(MyGame.batch, winText, textX, textY);
+
+        MyGame.batch.draw(playAgainButton, buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT);
+        MyGame.batch.end();
+        checkButtonClicked(() -> { startNewGame(); currentGameState = GameState.ACTIVE_GAME; });
+
     }
 
 
