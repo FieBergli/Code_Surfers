@@ -29,6 +29,7 @@ public class GameScreen implements Screen {
     private final Texture sky = new Texture(Gdx.files.internal("sky.png"));
     private final Texture playAgainButton = new Texture("play-again.png");
     private final Texture startButton = new Texture("start.png");
+    private final Texture welcomeScreen = new Texture("WelcomeScreen.png");
 
     private final GenerateGameObjects generateGameObjects = new GenerateGameObjects();
 
@@ -115,7 +116,7 @@ public class GameScreen implements Screen {
 
     private void renderWelcomeScreen() {
         MyGame.batch.begin();
-        MyGame.batch.draw(sky, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        MyGame.batch.draw(welcomeScreen, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         MyGame.batch.draw(startButton, buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT);
 
         WelcomeFont.getData().setScale(5f);
