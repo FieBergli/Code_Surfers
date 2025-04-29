@@ -277,6 +277,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
     }
 
     private boolean checkIfInScreen(Position pos) {
-        return pos.x() >= 0 && pos.x() + playerSprite.getWidth() <= GameScreen.WORLD_WIDTH;
+        return pos.x() >= 0;
     }
+    public float getWidth() {return playerSprite.getWidth();}
 }

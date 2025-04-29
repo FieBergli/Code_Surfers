@@ -113,6 +113,10 @@ public class GameScreen implements Screen {
             case GAME_OVER:
                 renderGameOverScreen();
                 break;
+
+            case YOU_WIN:
+                renderYouWinScreen();
+                break;
         }
     }
 
@@ -148,7 +152,7 @@ public class GameScreen implements Screen {
         checkButtonClicked(() -> { Coin.resetCoinCounter(); currentGameState = GameState.ACTIVE_GAME; });
     }
 
-    private void renderGameOverScreen() {
+    private void setupGameEndScreen(Texture background) {
         CAMERA.setToOrtho(false, SCREEN_WIDTH, SCREEN_HEIGHT);
         CAMERA.position.set(SCREEN_WIDTH / 2f, SCREEN_HEIGHT / 2f, 0);
         CAMERA.update();
@@ -157,12 +161,36 @@ public class GameScreen implements Screen {
         MyGame.batch.setProjectionMatrix(CAMERA.combined);
 
         MyGame.batch.begin();
-        MyGame.batch.draw(sky, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        MyGame.batch.draw(background, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+    }
+
+    private void renderGameOverScreen() {
+        setupGameEndScreen(sky);
+
         MyGame.batch.draw(playAgainButton, buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT);
         MyGame.batch.end();
 
         checkButtonClicked(() -> { startNewGame(); currentGameState = GameState.ACTIVE_GAME; });
     }
+
+    private void renderYouWinScreen() {
+        setupGameEndScreen(welcomeScreen);
+
+        float blinkTime = (float) Math.sin(System.currentTimeMillis() / 200.0);
+        WelcomeFont.getData().setScale(5);
+        String winText = "YOU WON!";
+        float textX = (Gdx.graphics.getWidth() - layout.width) - 100;
+        float textY = buttonY + BUTTON_HEIGHT + 100;
+
+        WelcomeFont.setColor(1f, 0.84f, 0f, 0.5f + 0.5f * blinkTime);
+        WelcomeFont.draw(MyGame.batch, winText, textX, textY);
+
+        MyGame.batch.draw(playAgainButton, buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT);
+        MyGame.batch.end();
+        checkButtonClicked(() -> { startNewGame(); currentGameState = GameState.ACTIVE_GAME; });
+
+    }
+
 
     private void renderGameScreen(float deltaTime) {
         controller.update(deltaTime);
@@ -192,6 +220,9 @@ public class GameScreen implements Screen {
 
         if (!player.isAlive()) {
             currentGameState = GameState.GAME_OVER;
+        }
+        if (player.getPosition().x() > WORLD_WIDTH + player.getWidth()) {
+            currentGameState = GameState.YOU_WIN;
         }
     }
 
