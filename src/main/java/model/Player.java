@@ -198,16 +198,6 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
     @Override
     public void move(int deltaX) {
 
-//        if (deltaX != 0 && !isJumping) {
-//            lastDirection = deltaX > 0 ? 1 : -1;
-//            TextureRegion currentFrame = (lastDirection == 1)
-//                    ? walkAnimationRight.getKeyFrame(elapsedTime, true)
-//                    : walkAnimationLeft.getKeyFrame(elapsedTime, true);
-//            playerSprite.setRegion(currentFrame);
-//        } else {
-//            playerSprite.setRegion(lastDirection > 0 ? playerTextureRight : playerTextureLeft);
-//        }
-
         if (deltaX != 0 && !isJumping) {
             lastDirection = deltaX > 0 ? 1 : -1;
             TextureRegion currentFrame;
@@ -332,7 +322,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
     }
 
     private boolean checkIfInScreen(Position pos) {
-        return pos.x() >= 0 && pos.x() + playerSprite.getWidth() <= GameScreen.WORLD_WIDTH;
+        return pos.x() >= 0;
     }
 
     /**
@@ -343,4 +333,5 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
         this.jumpShoesActive = active;
     }
 
+    public float getWidth() {return playerSprite.getWidth();}
 }
