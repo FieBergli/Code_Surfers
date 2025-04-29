@@ -28,7 +28,7 @@ class GenerateGameObjectsTest {
         generator.initiateGameObjects();
 
         assertEquals(20, GameScreen.getSuitcaseList().size(), "Suitcase count should be 20");
-        assertEquals(20, GameScreen.getCoinList().size(), "Coin count should be 20");
+        assertEquals(40, GameScreen.getCoinList().size(), "Coin count should be 40");
         assertEquals(2, GameScreen.getJumpingShoesList().size(), "JumpingShoes count should be 2");
         assertTrue(GameScreen.getTicketInspectorList().size() <= 10);
         assertTrue(GameScreen.getOldLadyList().size() <= 10);
