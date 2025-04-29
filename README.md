@@ -29,32 +29,9 @@ Pay attention to these folders:
 * `src/main/resources` – data files go here, for example in an `assets` sub-folder – **IMPORTANT!** put data files here, or they won't get included in the jar file
 * `src/test/java` – JUnit tests
 * `target/classes` – compiled Java class files
-
-**TODO:** You should probably edit the `pom.xml` and fill in details such as the project `name` and `artifactId`:
-
-
-```xml
-
-	< !-- FIXME - set group id -->
-	<groupId>inf112.skeleton.app</groupId>
-	< !-- FIXME - set artifact name -->
-	<artifactId>gdx-app</artifactId>
-	<version>1.0-SNAPSHOT</version>
-	<packaging>jar</packaging>
-
-	< !-- FIXME - set app name -->
-	<name>mvn-app</name>
-	< !-- FIXME change it to the project's website -->
-	<url>http://www.example.com</url>
-```
-
 	
 ## Running
-You can run the project with Maven using `mvn exec:java`. Change the main class by modifying the `main.class` setting in `pom.xml`:
-
-```
-		<main.class>inf112.skeleton.app.Main</main.class>
-```
+You can run the project with Maven using `mvn exec:java`. 
 
 Running the program should open a window with the text "Bybane Surfers", a play button and instruction text in the bottom of the window. Clicking the play button should start the Bybane Surfers game, where you control the player with arrow clicks. Exit by closing the window.
 
