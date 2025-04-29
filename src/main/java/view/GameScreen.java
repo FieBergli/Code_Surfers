@@ -179,12 +179,13 @@ public class GameScreen implements Screen {
         MyGame.batch.begin();
         MyGame.batch.draw(welcomeScreen, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
 
-        WelcomeFont.getData().setScale(4f);
-        String winText = "YOU WIN!";
-        float textX = (Gdx.graphics.getWidth() - layout.width) - 50;
+        float blinkTime = (float) Math.sin(System.currentTimeMillis() / 200.0);
+        WelcomeFont.getData().setScale(5);
+        String winText = "YOU WON!";
+        float textX = (Gdx.graphics.getWidth() - layout.width) - 100;
         float textY = buttonY + BUTTON_HEIGHT + 100;
 
-        WelcomeFont.setColor(1f, 0.84f, 0f, 0.5f + 0.5f);
+        WelcomeFont.setColor(1f, 0.84f, 0f, 0.5f + 0.5f * blinkTime);
         WelcomeFont.draw(MyGame.batch, winText, textX, textY);
 
         MyGame.batch.draw(playAgainButton, buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT);
