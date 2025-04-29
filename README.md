@@ -88,4 +88,6 @@ If you look at *Settings → Repository* in GitLab, you can protect branches –
 - src/main/resources/coin.png - greeshma (Pinterest)
 - src/main/resources/play-again.png - ultimateslp.com 
 - src/main/resources/start.png - pngtree (Pinterest)
-
+- src/main/resources/coin-257878.mp3 - freesound.org  
+- src/main/resources/falled-sound-effect-278635.mp3 - freesound.org 
+- src/main/resources/violin-lose-5-185126.mp3 - freesound.org 
