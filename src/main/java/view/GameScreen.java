@@ -191,21 +191,21 @@ public class GameScreen implements Screen {
         textFont.getData().setScale(5);
 
         String winText = "YOU WON!";
-        float textX = (Gdx.graphics.getWidth() - layout.width) - 100;
+        layout.setText(textFont, winText);
+        float textX = (Gdx.graphics.getWidth() - layout.width) /2f;
         float textY = buttonY + BUTTON_HEIGHT + 100;
 
         textFont.setColor(1f, 0.84f, 0f, 0.5f + 0.5f * blinkTime);
-        textFont.draw(MyGame.batch, winText, textX, textY);
+        textFont.draw(MyGame.batch, layout, textX, textY);
 
         int coinsEarned = Coin.getCoinCounter();
         String coinText = "Coins collected: " + coinsEarned;
 
         coinFont.setColor(Color.GOLD);
         coinLayout.setText(coinFont, coinText);
-
-        float coinTextX = (Gdx.graphics.getWidth() - coinLayout.width) / 2;
+        float coinTextX = (Gdx.graphics.getWidth() - coinLayout.width) / 2f;
         float coinTextY = buttonY + BUTTON_HEIGHT + 300;
-        coinFont.draw(MyGame.batch, coinText, coinTextX, coinTextY);
+        coinFont.draw(MyGame.batch, coinLayout, coinTextX, coinTextY);
 
         MyGame.batch.draw(playAgainButton, buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT);
         MyGame.batch.end();
