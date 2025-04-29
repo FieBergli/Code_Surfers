@@ -52,8 +52,9 @@ class CoinFactoryTest {
     void coinPlacedOnGroundHeight() {
         List<Coin> coinList = coinFactory.generateItemsList(10);
         int coinY = (int) GROUND_HEIGHT + 50;
+        int coinYRoof = GameScreen.getRoofHeight() + 60;
         for (Coin coin : coinList) {
-            assertEquals(coinY, coin.getPosition().y());
+            assertTrue(coin.getPosition().y() == coinY || coin.getPosition().y() == coinYRoof);
         }
     }
 
