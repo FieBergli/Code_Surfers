@@ -241,7 +241,7 @@ public class GameScreen implements Screen {
         if (!player.isAlive()) {
             currentGameState = GameState.GAME_OVER;
         }
-        if (player.getPosition().x() > WORLD_WIDTH + player.getWidth()) {
+        if (player.getPosition().x() + player.getWidth() / 2 > WORLD_WIDTH) {
             currentGameState = GameState.YOU_WIN;
         }
     }
