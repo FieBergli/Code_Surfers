@@ -178,6 +178,10 @@ public class GameScreen implements Screen {
 
         float blinkTime = (float) Math.sin(System.currentTimeMillis() / 200.0);
         WelcomeFont.getData().setScale(5);
+
+        int coinsEarned = Coin.getCoinCounter();
+        String coinText = "Coins collected: " + coinsEarned;
+
         String winText = "YOU WON!";
         float textX = (Gdx.graphics.getWidth() - layout.width) - 100;
         float textY = buttonY + BUTTON_HEIGHT + 100;
