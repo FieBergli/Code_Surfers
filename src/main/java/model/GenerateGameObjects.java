@@ -25,12 +25,8 @@ public class GenerateGameObjects {
 
     public void initiateGameObjects() {
         GameScreen.setSuitcaseList(suitcaseFactory.generateItemsList(20));
-        GameScreen.setCoinList(coinFactory.generateItemsList(20));
+        GameScreen.setCoinList(coinFactory.generateItemsList(40));
 
-        GameScreen.setGroundHeight(GameScreen.getRoofHeight());
-
-        GameScreen.setCoinList(coinFactory.generateItemsList(20));
-        GameScreen.setGroundHeight(GameScreen.resetGroundHeight());
 
         GameScreen.setJumpingShoesList(jumpingShoesFactory.generateItemsList(2));
 
