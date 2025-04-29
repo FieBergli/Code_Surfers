@@ -6,13 +6,11 @@ import com.badlogic.gdx.backends.headless.HeadlessApplication;
 import com.badlogic.gdx.backends.headless.HeadlessApplicationConfiguration;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
-import view.GameScreen;
-import view.Render;
+
 
 import java.util.ArrayList;
 
@@ -181,5 +179,10 @@ class PlayerTest {
         assertTrue(newPlayer.isAlive(), "New player should be alive");
     }
 
+    @Test
+    void testGetWidth() {
+        float width = player.getWidth();
+        assertTrue(width > 0, "Width should be greater than 0");
+    }
 
 }
