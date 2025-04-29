@@ -206,7 +206,7 @@ public class GameScreen implements Screen {
 
         for (int i = 0; i < numBackgrounds; i ++) {
             float currentWidth = i * backgroundWidth;
-            MyGame.batch.draw(sky, currentWidth, WORLD_HEIGHT - (float) sky.getHeight(), sky.getWidth(), sky.getHeight());
+            MyGame.batch.draw(sky, currentWidth, WORLD_HEIGHT - backgroundHeight, backgroundWidth, backgroundHeight);
 
             if ((currentWidth + backgroundWidth) > WORLD_WIDTH){
                 float remainingWidth = WORLD_WIDTH - currentWidth;
