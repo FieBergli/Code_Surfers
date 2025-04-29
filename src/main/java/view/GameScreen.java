@@ -174,9 +174,7 @@ public class GameScreen implements Screen {
         MyGame.batch.begin();
         drawRollingBackground();
 
-
-        player.renderHearts(MyGame.batch, CAMERA);
-
+        render.renderHearts(MyGame.batch, CAMERA, player);
         render.renderOldLady(MyGame.batch);
         render.renderSuitcase(MyGame.batch);
         render.renderCoin(MyGame.batch);
