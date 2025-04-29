@@ -92,17 +92,6 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
         checkPlayerCollisionObstacles();
     }
 
-    public void renderHearts(SpriteBatch batch, OrthographicCamera camera){
-        int playerLives = getLives();
-
-        for (int i = 0; i<playerLives; i++){
-            float heartSize = 40f;
-            float padding = 10f;
-            float x = camera.position.x + camera.viewportWidth / 2 - (heartSize + padding) * (i + 1);
-            float y = camera.position.y + camera.viewportHeight / 2 - heartSize - padding;
-            batch.draw(heart, x, y, heartSize, heartSize);
-        }
-    }
 
     /**
      * Disposes the player textures to free up memory

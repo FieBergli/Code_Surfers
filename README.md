@@ -29,34 +29,11 @@ Pay attention to these folders:
 * `src/main/resources` – data files go here, for example in an `assets` sub-folder – **IMPORTANT!** put data files here, or they won't get included in the jar file
 * `src/test/java` – JUnit tests
 * `target/classes` – compiled Java class files
-
-**TODO:** You should probably edit the `pom.xml` and fill in details such as the project `name` and `artifactId`:
-
-
-```xml
-
-	< !-- FIXME - set group id -->
-	<groupId>inf112.skeleton.app</groupId>
-	< !-- FIXME - set artifact name -->
-	<artifactId>gdx-app</artifactId>
-	<version>1.0-SNAPSHOT</version>
-	<packaging>jar</packaging>
-
-	< !-- FIXME - set app name -->
-	<name>mvn-app</name>
-	< !-- FIXME change it to the project's website -->
-	<url>http://www.example.com</url>
-```
-
 	
 ## Running
-You can run the project with Maven using `mvn exec:java`. Change the main class by modifying the `main.class` setting in `pom.xml`:
+You can run the project with Maven using `mvn exec:java`. 
 
-```
-		<main.class>inf112.skeleton.app.Main</main.class>
-```
-
-Running the program should open a window with the text “Hello, world!” and an alligator in the lower left corner.  Clicking inside the window should play a *blip* sound. Exit by pressing *Escape* or closing the window.
+Running the program should open a window with the text "Bybane Surfers", a play button and instruction text in the bottom of the window. Clicking the play button should start the Bybane Surfers game, where you control the player with arrow clicks. Exit by closing the window.
 
 You may have to compile first, with `mvn compile` – or in a single step, `mvn compile exec:java`.
 
@@ -88,4 +65,9 @@ If you look at *Settings → Repository* in GitLab, you can protect branches –
 - src/main/resources/coin.png - greeshma (Pinterest)
 - src/main/resources/play-again.png - ultimateslp.com 
 - src/main/resources/start.png - pngtree (Pinterest)
+- src/main/resources/hjerte.png - vecteezy.com
 
+### Sound effects 
+- src/main/resources/coin-257878.mp3 - freesound.org
+- src/main/resources/falled-sound-effect-278635.mp3 - freesound.org
+- src/main/resources/violin-lose-5-185126.mp3 - freesound.org 

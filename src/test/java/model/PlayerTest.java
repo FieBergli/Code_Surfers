@@ -12,6 +12,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import view.GameScreen;
+import view.Render;
 
 import java.util.ArrayList;
 
@@ -179,13 +180,6 @@ class PlayerTest {
         assertEquals(3, newPlayer.getLives(), "New player should start with 3 lives");
         assertTrue(newPlayer.isAlive(), "New player should be alive");
     }
-    @Test
-    void testRenderHeartsDoesNotThrow() {
-        SpriteBatch mockBatch = Mockito.mock(SpriteBatch.class);
-        OrthographicCamera mockCamera = new OrthographicCamera();
-        mockCamera.setToOrtho(false, GameScreen.getScreenWidth(), GameScreen.getScreenHeight());
 
-        assertDoesNotThrow(() -> player.renderHearts(mockBatch, mockCamera));
-    }
 
 }
