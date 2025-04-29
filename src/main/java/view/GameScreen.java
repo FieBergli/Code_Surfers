@@ -168,6 +168,13 @@ public class GameScreen implements Screen {
         setupGameEndScreen(sky);
 
         String gameOverText = "GAME OVER";
+        textFont.getData().setScale(5f);
+        textFont.setColor(Color.RED);
+
+        layout.setText(textFont, gameOverText);
+        float textX = (Gdx.graphics.getWidth() - layout.width) / 2;
+        float textY = buttonY + BUTTON_HEIGHT + 100;
+        textFont.draw(MyGame.batch, layout, textX, textY);
 
         MyGame.batch.draw(playAgainButton, buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT);
         MyGame.batch.end();
