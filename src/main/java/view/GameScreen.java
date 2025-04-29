@@ -227,7 +227,7 @@ public class GameScreen implements Screen {
         render.renderSuitcase(MyGame.batch);
         render.renderCoin(MyGame.batch);
         render.renderTicketInspector(MyGame.batch);
-        render.renderJumpingShoes(MyGame.batch);
+        render.renderJumpingShoes(MyGame.batch, player);
         player.render(MyGame.batch);
 
         float textX = CAMERA.position.x - CAMERA.viewportWidth / 2 + 20;

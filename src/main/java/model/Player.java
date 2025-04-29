@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import controller.ControllablePlayerModel;
 import model.power_ups.Coin;
+import model.power_ups.JumpingShoes;
 import view.GameScreen;
 import controller.GenerateSounds;
 import view.ViewablePlayerModel;
@@ -25,7 +26,20 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
 
     private final Animation<TextureRegion> walkAnimationLeft;
     private final Animation<TextureRegion> walkAnimationRight;
+
+    private final Animation<TextureRegion> jumpShoesWalkLeft;
+    private final Animation<TextureRegion> jumpShoesWalkRight;
+    private final Texture jumpShoesTextureLeft;
+    private final Texture jumpShoesTextureRight;
+
+    private boolean jumpShoesActive = false;
+
+
+
+
     private final Texture heart;
+
+
     private float elapsedTime = 0;
 
     private int lastDirection = 1;// 1 for right, -1 for left
@@ -49,6 +63,10 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
     public Player(int startX, int startY) {
         this.playerTextureLeft = new Texture("touristLeft.png");
         this.playerTextureRight = new Texture("touristRight.png");
+        this.jumpShoesTextureLeft = new Texture("playerWalkJumpShoes/jumpShoesTouristL.png");
+        this.jumpShoesTextureRight = new Texture("playerWalkJumpShoes/jumpShoesTouristR.png");
+
+
 
         playerSprite = new Sprite(playerTextureRight);
         playerSprite.setPosition(startX, startY);
@@ -58,6 +76,9 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
 
         walkAnimationLeft = createAnimation("playerWalk");
         walkAnimationRight = createAnimation("playerWalkR");
+
+        this.jumpShoesWalkLeft = createAnimation("playerWalkJumpShoes/jumpShoesPlayerL");
+        this.jumpShoesWalkRight = createAnimation("playerWalkJumpShoes/jumpShoesPlayerR");
 
         position = new Position(startX, startY);
 
@@ -76,6 +97,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
         float walkAnimationSpeed = 0.25f;
         return new Animation<>(walkAnimationSpeed, frames);
     }
+
 
     /**
      * Renders the player on the screen
@@ -106,6 +128,16 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
         for (TextureRegion frame : walkAnimationRight.getKeyFrames()) {
             frame.getTexture().dispose();
         }
+
+        jumpShoesTextureLeft.dispose();
+        jumpShoesTextureRight.dispose();
+        for (TextureRegion frame : jumpShoesWalkLeft.getKeyFrames()) {
+            frame.getTexture().dispose();
+        }
+        for (TextureRegion frame : jumpShoesWalkRight.getKeyFrames()) {
+            frame.getTexture().dispose();
+        }
+
     }
 
     @Override
@@ -168,12 +200,25 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
 
         if (deltaX != 0 && !isJumping) {
             lastDirection = deltaX > 0 ? 1 : -1;
-            TextureRegion currentFrame = (lastDirection == 1)
-                    ? walkAnimationRight.getKeyFrame(elapsedTime, true)
-                    : walkAnimationLeft.getKeyFrame(elapsedTime, true);
+            TextureRegion currentFrame;
+
+            if (jumpShoesActive) {
+                currentFrame = (lastDirection == 1)
+                        ? jumpShoesWalkRight.getKeyFrame(elapsedTime, true)
+                        : jumpShoesWalkLeft.getKeyFrame(elapsedTime, true);
+            } else {
+                currentFrame = (lastDirection == 1)
+                        ? walkAnimationRight.getKeyFrame(elapsedTime, true)
+                        : walkAnimationLeft.getKeyFrame(elapsedTime, true);
+            }
+
             playerSprite.setRegion(currentFrame);
         } else {
-            playerSprite.setRegion(lastDirection > 0 ? playerTextureRight : playerTextureLeft);
+            if (jumpShoesActive) {
+                playerSprite.setRegion(lastDirection > 0 ? jumpShoesTextureRight : jumpShoesTextureLeft);
+            } else {
+                playerSprite.setRegion(lastDirection > 0 ? playerTextureRight : playerTextureLeft);
+            }
         }
 
         if (deltaX < 0 && position.x() <= GameScreen.getCameraX() - (GameScreen.getScreenWidth() / 2) - playerSprite.getWidth()) {
@@ -279,5 +324,14 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
     private boolean checkIfInScreen(Position pos) {
         return pos.x() >= 0;
     }
+
+    /**
+     * sets the jumpShoes to be either active or not
+     * @param active if shoes are active true else false
+     */
+    public void setJumpShoesActive(boolean active) {
+        this.jumpShoesActive = active;
+    }
+
     public float getWidth() {return playerSprite.getWidth();}
 }

@@ -66,14 +66,16 @@ public class Render {
 
     }
 
-    public void renderJumpingShoes(SpriteBatch batch) {
+    public void renderJumpingShoes(SpriteBatch batch, Player player) {
         for (JumpingShoes shoes : GameScreen.getJumpingShoesList()) {
             if (!shoes.areShoesUsed()) {
                 batch.draw(jumpingShoesPicture, shoes.getPosition().x(), shoes.getPosition().y(), shoes.getWidth(), shoes.getHeight());
             } else {
                 if (shoes.activatePowerUps(GameScreen.getPlayer())) {
                     drawTimerBar(batch, shoes.getProgressForTimer());
+                    player.setJumpShoesActive(true);
                 }
+                else{player.setJumpShoesActive(false);}
             }
         }
     }
