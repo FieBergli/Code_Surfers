@@ -58,7 +58,7 @@ public class GameScreen implements Screen {
     private static final int BUTTON_WIDTH = 250;
     private static final int BUTTON_HEIGHT = 120;
     private final BitmapFont InstructionFont = new BitmapFont();
-    private final BitmapFont WelcomeFont = new BitmapFont();
+    private final BitmapFont textFont = new BitmapFont();
     private GlyphLayout layout = new GlyphLayout();
 
 
@@ -125,9 +125,9 @@ public class GameScreen implements Screen {
         MyGame.batch.draw(welcomeScreen, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         MyGame.batch.draw(startButton, buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT);
 
-        WelcomeFont.getData().setScale(5f);
-        WelcomeFont.setColor(Color.GOLD);
-        WelcomeFont.draw(MyGame.batch, "Bybane Surfers", buttonX - 100, buttonY + 400);
+        textFont.getData().setScale(5f);
+        textFont.setColor(Color.GOLD);
+        textFont.draw(MyGame.batch, "Bybane Surfers", buttonX - 100, buttonY + 400);
 
         InstructionFont.getData().setScale(1.5f);
         InstructionFont.setColor(Color.WHITE);
@@ -167,6 +167,8 @@ public class GameScreen implements Screen {
     private void renderGameOverScreen() {
         setupGameEndScreen(sky);
 
+        String gameOverText = "GAME OVER";
+
         MyGame.batch.draw(playAgainButton, buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT);
         MyGame.batch.end();
 
@@ -177,7 +179,14 @@ public class GameScreen implements Screen {
         setupGameEndScreen(welcomeScreen);
 
         float blinkTime = (float) Math.sin(System.currentTimeMillis() / 200.0);
-        WelcomeFont.getData().setScale(5);
+        textFont.getData().setScale(5);
+
+        String winText = "YOU WON!";
+        float textX = (Gdx.graphics.getWidth() - layout.width) - 100;
+        float textY = buttonY + BUTTON_HEIGHT + 100;
+
+        textFont.setColor(1f, 0.84f, 0f, 0.5f + 0.5f * blinkTime);
+        textFont.draw(MyGame.batch, winText, textX, textY);
 
         int coinsEarned = Coin.getCoinCounter();
         String coinText = "Coins collected: " + coinsEarned;
@@ -188,13 +197,6 @@ public class GameScreen implements Screen {
         float coinTextX = (Gdx.graphics.getWidth() - coinLayout.width) / 2;
         float coinTextY = buttonY + BUTTON_HEIGHT + 300;
         coinFont.draw(MyGame.batch, coinText, coinTextX, coinTextY);
-
-        String winText = "YOU WON!";
-        float textX = (Gdx.graphics.getWidth() - layout.width) - 100;
-        float textY = buttonY + BUTTON_HEIGHT + 100;
-
-        WelcomeFont.setColor(1f, 0.84f, 0f, 0.5f + 0.5f * blinkTime);
-        WelcomeFont.draw(MyGame.batch, winText, textX, textY);
 
         MyGame.batch.draw(playAgainButton, buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT);
         MyGame.batch.end();
