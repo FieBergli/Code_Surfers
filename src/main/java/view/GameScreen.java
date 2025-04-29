@@ -152,7 +152,7 @@ public class GameScreen implements Screen {
         checkButtonClicked(() -> { Coin.resetCoinCounter(); currentGameState = GameState.ACTIVE_GAME; });
     }
 
-    private void renderGameOverScreen() {
+    private void setupGameEndScreen(Texture background) {
         CAMERA.setToOrtho(false, SCREEN_WIDTH, SCREEN_HEIGHT);
         CAMERA.position.set(SCREEN_WIDTH / 2f, SCREEN_HEIGHT / 2f, 0);
         CAMERA.update();
@@ -161,7 +161,12 @@ public class GameScreen implements Screen {
         MyGame.batch.setProjectionMatrix(CAMERA.combined);
 
         MyGame.batch.begin();
-        MyGame.batch.draw(sky, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        MyGame.batch.draw(background, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+    }
+
+    private void renderGameOverScreen() {
+        setupGameEndScreen(sky);
+
         MyGame.batch.draw(playAgainButton, buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT);
         MyGame.batch.end();
 
@@ -169,15 +174,7 @@ public class GameScreen implements Screen {
     }
 
     private void renderYouWinScreen() {
-        CAMERA.setToOrtho(false, SCREEN_WIDTH, SCREEN_HEIGHT);
-        CAMERA.position.set(SCREEN_WIDTH / 2f, SCREEN_HEIGHT / 2f, 0);
-        CAMERA.update();
-        gamePort.update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
-        gamePort.apply();
-        MyGame.batch.setProjectionMatrix(CAMERA.combined);
-
-        MyGame.batch.begin();
-        MyGame.batch.draw(welcomeScreen, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        setupGameEndScreen(welcomeScreen);
 
         float blinkTime = (float) Math.sin(System.currentTimeMillis() / 200.0);
         WelcomeFont.getData().setScale(5);
