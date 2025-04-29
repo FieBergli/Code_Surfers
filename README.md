@@ -56,7 +56,7 @@ You can run the project with Maven using `mvn exec:java`. Change the main class 
 		<main.class>inf112.skeleton.app.Main</main.class>
 ```
 
-Running the program should open a window with the text “Hello, world!” and an alligator in the lower left corner.  Clicking inside the window should play a *blip* sound. Exit by pressing *Escape* or closing the window.
+Running the program should open a window with the text "Bybane Surfers", a play button and instruction text in the bottom of the window. Clicking the play button should start the Bybane Surfers game, where you control the player with arrow clicks. Exit by closing the window.
 
 You may have to compile first, with `mvn compile` – or in a single step, `mvn compile exec:java`.
 
