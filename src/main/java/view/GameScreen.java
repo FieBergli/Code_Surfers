@@ -30,6 +30,8 @@ public class GameScreen implements Screen {
     private final Texture playAgainButton = new Texture("play-again.png");
     private final Texture startButton = new Texture("start.png");
     private final Texture welcomeScreen = new Texture("WelcomeScreen.png");
+    private final Texture fleslandSign = new Texture("fleslandSign.png");
+
 
     private final GenerateGameObjects generateGameObjects = new GenerateGameObjects();
 
@@ -230,6 +232,11 @@ public class GameScreen implements Screen {
         render.renderJumpingShoes(MyGame.batch);
         player.render(MyGame.batch);
 
+        float signX = WORLD_WIDTH - 300;
+        float signY = getRoofHeight() + 50;
+        MyGame.batch.draw(fleslandSign, signX, signY, 300, 200);
+
+
         float textX = CAMERA.position.x - CAMERA.viewportWidth / 2 + 20;
         float textY = CAMERA.position.y + CAMERA.viewportHeight / 2 - 20;
         coinLayout.setText(coinFont, "Coins: " + Coin.getCoinCounter());
@@ -326,6 +333,7 @@ public class GameScreen implements Screen {
         coinFont.dispose();
         playAgainButton.dispose();
         startButton.dispose();
+        fleslandSign.dispose();
     }
 
     /**
