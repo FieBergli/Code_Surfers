@@ -127,8 +127,8 @@ public class GameScreen implements Screen {
 
         InstructionFont.getData().setScale(1.5f);
         InstructionFont.setColor(Color.WHITE);
-        float startY = buttonY - 50; // Start a bit under the button
-        float lineSpacing = 30;      // Distance between lines
+        float startY = buttonY - 50;
+        float lineSpacing = 30;
 
         String[] instructions = {
                 "Use arrow keys to move, upwards to jump",
@@ -174,9 +174,7 @@ public class GameScreen implements Screen {
         MyGame.batch.begin();
         drawRollingBackground();
 
-
-        player.renderHearts(MyGame.batch, CAMERA);
-
+        render.renderHearts(MyGame.batch, CAMERA, player);
         render.renderOldLady(MyGame.batch);
         render.renderSuitcase(MyGame.batch);
         render.renderCoin(MyGame.batch);
@@ -206,7 +204,7 @@ public class GameScreen implements Screen {
 
         for (int i = 0; i < numBackgrounds; i ++) {
             float currentWidth = i * backgroundWidth;
-            MyGame.batch.draw(sky, currentWidth, WORLD_HEIGHT - (float) sky.getHeight(), sky.getWidth(), sky.getHeight());
+            MyGame.batch.draw(sky, currentWidth, WORLD_HEIGHT - backgroundHeight, backgroundWidth, backgroundHeight);
 
             if ((currentWidth + backgroundWidth) > WORLD_WIDTH){
                 float remainingWidth = WORLD_WIDTH - currentWidth;

@@ -2,6 +2,7 @@ package view;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -10,6 +11,7 @@ import model.obstacle.Suitcase;
 import model.obstacle.TicketInspector;
 import model.power_ups.Coin;
 import model.power_ups.JumpingShoes;
+import model.Player;
 
 import java.util.List;
 
@@ -19,6 +21,7 @@ public class Render {
     private final Texture ticketInspectorPicture;
     private final Texture suitcasePicture;
     private final Texture jumpingShoesPicture;
+    private final Texture heart;
 
     private final ShapeRenderer shapeRenderer = new ShapeRenderer();
 
@@ -28,6 +31,8 @@ public class Render {
         ticketInspectorPicture = new Texture(Gdx.files.internal("ticket_inspector.png"));
         suitcasePicture = new Texture(Gdx.files.internal("suitcase.png"));
         jumpingShoesPicture = new Texture("shoes.png");
+        heart = new Texture("hjerte.png");
+
     }
 
     public void renderOldLady(SpriteBatch batch) {
@@ -70,6 +75,17 @@ public class Render {
                     drawTimerBar(batch, shoes.getProgressForTimer());
                 }
             }
+        }
+    }
+    public void renderHearts(SpriteBatch batch, OrthographicCamera camera, Player player){
+        int playerLives = player.getLives();
+
+        for (int i = 0; i<playerLives; i++){
+            float heartSize = 40f;
+            float padding = 10f;
+            float x = camera.position.x + camera.viewportWidth / 2 - (heartSize + padding) * (i + 1);
+            float y = camera.position.y + camera.viewportHeight / 2 - heartSize - padding;
+            batch.draw(heart, x, y, heartSize, heartSize);
         }
     }
 
