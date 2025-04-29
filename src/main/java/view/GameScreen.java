@@ -127,8 +127,8 @@ public class GameScreen implements Screen {
 
         InstructionFont.getData().setScale(1.5f);
         InstructionFont.setColor(Color.WHITE);
-        float startY = buttonY - 50; // Start a bit under the button
-        float lineSpacing = 30;      // Distance between lines
+        float startY = buttonY - 50;
+        float lineSpacing = 30;
 
         String[] instructions = {
                 "Use arrow keys to move, upwards to jump",
