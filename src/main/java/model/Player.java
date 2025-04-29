@@ -128,7 +128,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
         for (TextureRegion frame : walkAnimationRight.getKeyFrames()) {
             frame.getTexture().dispose();
         }
-        
+
         jumpShoesTextureLeft.dispose();
         jumpShoesTextureRight.dispose();
         for (TextureRegion frame : jumpShoesWalkLeft.getKeyFrames()) {
@@ -335,6 +335,10 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
         return pos.x() >= 0 && pos.x() + playerSprite.getWidth() <= GameScreen.WORLD_WIDTH;
     }
 
+    /**
+     * sets the jumpShoes to be either active or not
+     * @param active if shoes are active true else false
+     */
     public void setJumpShoesActive(boolean active) {
         this.jumpShoesActive = active;
     }

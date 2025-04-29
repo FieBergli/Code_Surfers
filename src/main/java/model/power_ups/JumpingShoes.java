@@ -4,6 +4,7 @@ import model.HitBox;
 import model.Player;
 import model.Position;
 import view.GameScreen;
+import view.ViewablePlayerModel;
 
 public class JumpingShoes implements PowerUpsModel {
 
@@ -12,7 +13,7 @@ public class JumpingShoes implements PowerUpsModel {
     private long startTime;
     private static final long DURATION = 6000; // 6 seconds
     private static final int WIDTH = 50;
-    private static final int HEIGHT = 50;
+    private static final int HEIGHT = 30;
 
     private boolean shoesUsed = false;
 

@@ -18,4 +18,5 @@ public interface ViewablePlayerModel {
      */
     int getLives();
 
+
 }
