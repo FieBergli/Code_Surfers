@@ -182,6 +182,13 @@ public class GameScreen implements Screen {
         int coinsEarned = Coin.getCoinCounter();
         String coinText = "Coins collected: " + coinsEarned;
 
+        coinFont.setColor(Color.GOLD);
+        coinLayout.setText(coinFont, coinText);
+
+        float coinTextX = (Gdx.graphics.getWidth() - coinLayout.width) / 2;
+        float coinTextY = buttonY + BUTTON_HEIGHT + 300;
+        coinFont.draw(MyGame.batch, coinText, coinTextX, coinTextY);
+
         String winText = "YOU WON!";
         float textX = (Gdx.graphics.getWidth() - layout.width) - 100;
         float textY = buttonY + BUTTON_HEIGHT + 100;
