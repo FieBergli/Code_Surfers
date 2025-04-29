@@ -125,8 +125,8 @@ class PlayerTest {
     }
 
     @Test
-    void testMoveOutOfBounds() {
-        Position pos = new Position(WORLD_WIDTH + 100, 100);
+    void testMoveLeftOutOfBounds() {
+        Position pos = new Position(-10, 100);
         assertFalse(player.isLegalMove(pos));
     }
 
