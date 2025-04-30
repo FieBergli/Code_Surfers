@@ -86,6 +86,7 @@ public class Render {
      * Renders all unused JumpingShoes power-ups
      * If a pair has been picked up, a timer bar activates the power-up on the player
      * @param batch the spritebatch for drawing on the screen
+     *
      * @param player the player receiving the jumping shoes effect
      */
     public void renderJumpingShoes(SpriteBatch batch, Player player) {
@@ -101,6 +102,15 @@ public class Render {
             }
         }
     }
+
+    /**
+     * Renders heart icons representing the player's remaining lives.
+     * Hearts are aligned to the top-right corner of the screen.
+     *
+     * @param batch the spritebatch for drawing on the screen
+     * @param camera the camera used to correctly align UI elements on the screen
+     * @param player the player whose life count is displayed
+     */
     public void renderHearts(SpriteBatch batch, OrthographicCamera camera, Player player){
         int playerLives = player.getLives();
 
