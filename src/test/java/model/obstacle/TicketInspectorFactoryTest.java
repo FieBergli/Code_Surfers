@@ -1,7 +1,6 @@
-package model;
-import model.obstacle.Suitcase;
-import model.obstacle.TicketInspector;
-import model.obstacle.TicketInspectorFactory;
+package model.obstacle;
+import model.CommonLogic;
+import model.Position;
 import model.power_ups.Coin;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;

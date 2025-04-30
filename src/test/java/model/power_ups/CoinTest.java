@@ -1,4 +1,4 @@
-package model;
+package model.power_ups;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -8,7 +8,9 @@ import com.badlogic.gdx.backends.headless.HeadlessApplication;
 import com.badlogic.gdx.backends.headless.HeadlessApplicationConfiguration;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import model.power_ups.Coin;
+import model.CommonLogic;
+import model.HitBox;
+import model.Position;
 import org.junit.jupiter.api.*;
 import org.mockito.Mockito;
 import view.GameScreen;

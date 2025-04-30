@@ -33,11 +33,6 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
     private boolean jumpShoesActive = false;
 
 
-
-
-    private final Texture heart;
-
-
     private float elapsedTime = 0;
 
     private int lastDirection = 1;// 1 for right, -1 for left
@@ -84,7 +79,7 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
 
         this.lives = 3;
         this.isAlive = true;
-        this.heart = new Texture("hjerte.png");
+        Texture heart = new Texture("hjerte.png");
     }
 
     private Animation<TextureRegion> createAnimation(String baseFileName) {

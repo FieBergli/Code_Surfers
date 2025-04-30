@@ -1,9 +1,9 @@
-package model;
+package model.power_ups;
 
 
+import model.CommonLogic;
+import model.Position;
 import model.obstacle.Suitcase;
-import model.power_ups.Coin;
-import model.power_ups.CoinFactory;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

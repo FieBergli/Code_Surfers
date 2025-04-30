@@ -4,7 +4,6 @@ import model.HitBox;
 import model.Player;
 import model.Position;
 import view.GameScreen;
-import view.ViewablePlayerModel;
 
 public class JumpingShoes implements PowerUpsModel {
 
@@ -95,7 +94,6 @@ public class JumpingShoes implements PowerUpsModel {
      */
     public float getProgressForTimer(){
         float elapsed = System.currentTimeMillis() - startTime;
-        float progress = Math.max(0, 1f - (elapsed / DURATION));
-        return progress;
+        return Math.max(0, 1f - (elapsed / DURATION));
     }
 }

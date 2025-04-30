@@ -1,6 +1,7 @@
-package model;
+package model.obstacle;
 
-import model.obstacle.TicketInspector;
+import model.HitBox;
+import model.Position;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

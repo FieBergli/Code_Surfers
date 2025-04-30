@@ -1,7 +1,5 @@
-package model;
+package model.obstacle;
 
-import model.obstacle.Suitcase;
-import model.obstacle.SuitcaseFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
