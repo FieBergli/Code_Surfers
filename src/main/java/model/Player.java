@@ -338,5 +338,8 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
         this.jumpShoesActive = active;
     }
 
+    /**
+     * @return the width of the player's sprite
+     */
     public float getWidth() {return playerSprite.getWidth();}
 }
