@@ -82,6 +82,12 @@ public class Render {
 
     }
 
+    /**
+     * Renders all unused JumpingShoes power-ups
+     * If a pair has been picked up, a timer bar activates the power-up on the player
+     * @param batch the spritebatch for drawing on the screen
+     * @param player the player receiving the jumping shoes effect
+     */
     public void renderJumpingShoes(SpriteBatch batch, Player player) {
         for (JumpingShoes shoes : GameScreen.getJumpingShoesList()) {
             if (!shoes.areShoesUsed()) {
