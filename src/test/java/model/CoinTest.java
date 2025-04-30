@@ -54,7 +54,8 @@ class CoinTest {
             @Override
             public void dispose() {
                 // Auto-generated method stub
-            }};
+            }
+        };
         new HeadlessApplication(listener, config);
 
         Gdx.gl = Mockito.mock(GL20.class);
@@ -62,7 +63,7 @@ class CoinTest {
 
         OrthographicCamera camera = new OrthographicCamera();
         camera.setToOrtho(false, GameScreen.getScreenWidth(), GameScreen.getScreenHeight());
-        camera.position.set(400,GameScreen.getScreenWidth() / 2,0);
+        camera.position.set(400, GameScreen.getScreenWidth() / 2, 0);
     }
 
     @BeforeEach
@@ -85,7 +86,8 @@ class CoinTest {
         int initialCounter = Coin.getCoinCounter();
         coin.collectCoin();
 
-        assertEquals(initialCounter + 10, Coin.getCoinCounter(), "Coin counter should increase by 1 after collecting a coin.");
+        assertEquals(initialCounter + 10, Coin.getCoinCounter(),
+                "Coin counter should increase by 1 after collecting a coin.");
     }
 
     @Test
@@ -108,7 +110,8 @@ class CoinTest {
         Coin newCoin = new Coin(new Position(100, (int) GameScreen.getGroundHeight() + 50));
         GameScreen.getCoinList().add(newCoin);
 
-        HitBox hitBox = new HitBox(new Position(100, (int) GameScreen.getGroundHeight() + 50), (int) newCoin.getWidth(), (int) newCoin.getHeight());
+        HitBox hitBox = new HitBox(new Position(100, (int) GameScreen.getGroundHeight() + 50), (int) newCoin.getWidth(),
+                (int) newCoin.getHeight());
 
         int initialCoinCounter = Coin.getCoinCounter();
 
@@ -117,15 +120,14 @@ class CoinTest {
 
         assertTrue(collided, "Collision should be detected.");
         assertFalse(GameScreen.getCoinList().contains(newCoin), "Coin should be removed from the game.");
-        assertEquals(initialCoinCounter + 10, Coin.getCoinCounter(), "Coin counter should increase after collecting a coin.");
+        assertEquals(initialCoinCounter + 10, Coin.getCoinCounter(),
+                "Coin counter should increase after collecting a coin.");
     }
-
 
     @Test
     void testGetHitBoxNotNull() {
         assertNotNull(coin.getHitBox(), "HitBox should not be null.");
     }
-
 
     @Test
     void testResetCoinCounter() {
@@ -146,11 +148,11 @@ class CoinTest {
         Coin testCoin = new Coin(new Position(0, 0));
         testCoin.collectCoin();
         testCoin.collectCoin();
+        testCoin.collectCoin();
+        testCoin.collectCoin();
 
         boolean result = testCoin.payTicket();
-
         assertTrue(result, "Pay Ticket should be detected.");
-
         assertEquals(10, Coin.getCoinCounter());
     }
 
