@@ -144,7 +144,7 @@ class OldLadyTest {
 
     @Test
     void testNullObjectOldLady(){
-        assertNotEquals( oldLady, null);
+        assertNotEquals(null, oldLady);
     }
 
     @Test
@@ -169,7 +169,7 @@ class OldLadyTest {
     @Test
     void testEquals_DifferentClass() {
         String differentClassObject = "I am not an OldLady";
-        assertNotEquals(oldLady, differentClassObject);
+        assertNotEquals(differentClassObject, oldLady);
     }
 
     @Test

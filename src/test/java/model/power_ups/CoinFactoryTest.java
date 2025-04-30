@@ -22,12 +22,11 @@ class CoinFactoryTest {
     private CoinFactory coinFactory;
     private MockedStatic<GameScreen> mockedGameScreen;
     private static final float GROUND_HEIGHT = 6.0f;
-    private CommonLogic mockCommonLogic;
 
     @BeforeEach
     void setUp() throws Exception {
         coinFactory = new CoinFactory();
-        mockCommonLogic = mock(CommonLogic.class);
+        CommonLogic mockCommonLogic = mock(CommonLogic.class);
         Field commonLogicField = CoinFactory.class.getDeclaredField("commonLogic");
         commonLogicField.setAccessible(true);
         commonLogicField.set(coinFactory, mockCommonLogic);

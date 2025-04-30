@@ -32,13 +32,13 @@ public class JumpingShoesFactory implements Factory<JumpingShoes> {
             int x = lastX + minDistance + random.nextInt(1000);
             int y = (int) GameScreen.getGroundHeight() + 50;
             Position position = new Position(x, y);
-            JumpingShoes shoes = new JumpingShoes(x);
+            JumpingShoes shoes = new JumpingShoes(position);
 
-            HitBox coinHitBox = new HitBox(position, (int) shoes.getWidth(), (int) shoes.getHeight());
+            HitBox shoesHitBox = new HitBox(position, (int) shoes.getWidth(), (int) shoes.getHeight());
             boolean isOverlapping = false;
 
             for (Suitcase suitcase : GameScreen.getSuitcaseList()) {
-                if (commonLogic.collision(coinHitBox, suitcase.getHitBox())) {
+                if (commonLogic.collision(shoesHitBox, suitcase.getHitBox())) {
                     isOverlapping = true;
                     break;
                 }

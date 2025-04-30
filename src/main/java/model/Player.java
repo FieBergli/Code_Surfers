@@ -79,7 +79,6 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
 
         this.lives = 3;
         this.isAlive = true;
-        Texture heart = new Texture("hjerte.png");
     }
 
     private Animation<TextureRegion> createAnimation(String baseFileName) {

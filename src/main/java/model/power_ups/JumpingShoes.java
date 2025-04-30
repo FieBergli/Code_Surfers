@@ -17,8 +17,8 @@ public class JumpingShoes implements PowerUpsModel {
     private boolean shoesUsed = false;
 
 
-    public JumpingShoes(int x) {
-        this.pos = new Position(x, (int) GameScreen.getGroundHeight());
+    public JumpingShoes(Position pos) {
+        this.pos = new Position(pos.x(), pos.y());
         this.hitBox = new HitBox(pos, WIDTH, HEIGHT);
     }
 

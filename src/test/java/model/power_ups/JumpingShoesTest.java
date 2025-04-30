@@ -20,7 +20,7 @@ class JumpingShoesTest {
         mockPlayer = mock(Player.class);
 
         when(mockPlayer.getPosition()).thenReturn(new Position(100, 100));
-        shoes = new JumpingShoes(100);
+        shoes = new JumpingShoes(new Position(100, 100));
     }
 
     @Test
