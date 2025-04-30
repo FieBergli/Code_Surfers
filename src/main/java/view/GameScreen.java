@@ -89,7 +89,6 @@ public class GameScreen implements Screen {
 
     }
 
-
     private void startNewGame() {
         player.dispose();
         player = new Player(1, groundHeight);
@@ -473,6 +472,9 @@ public class GameScreen implements Screen {
         ticketInspectorList = list;
     }
 
+    /**
+     * @return the current player
+     */
     public static Player getPlayer() {
         return player;
     }
