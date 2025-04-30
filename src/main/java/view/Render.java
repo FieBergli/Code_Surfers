@@ -49,9 +49,8 @@ public class Render {
     }
 
     /**
-     * Renders all OldLady objects currently in the game world using SpriteBatch
-     * Moves each old lady after rendering
-     * @param batch the spritebatch to render the OldLadies on
+     * Renders all coins currently available in the game world.
+     * @param batch the spritebatch to render the coins on
      */
     public void renderCoin(SpriteBatch batch) {
         List<Coin> coinList = GameScreen.getCoinList();
