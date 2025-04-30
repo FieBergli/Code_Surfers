@@ -36,7 +36,7 @@ public class Render {
     }
 
     /**
-     * Renders all OldLady objects currently in the game world using SpriteBatch
+     * Renders all OldLady objects currently in the game world
      * Moves each old lady after rendering
      * @param batch the spritebatch to render the OldLadies on
      */
@@ -49,7 +49,7 @@ public class Render {
     }
 
     /**
-     * Renders all coins currently available in the game world.
+     * Renders all coins currently available in the game world
      * @param batch the spritebatch to render the coins on
      */
     public void renderCoin(SpriteBatch batch) {
@@ -59,7 +59,10 @@ public class Render {
         }
     }
 
-
+    /**
+     * Renders all TicketInspector objects currently in the game world
+     * @param batch the spritebatch to render the TicketInspectors to the screen
+     */
     public void renderTicketInspector(SpriteBatch batch) {
         List<TicketInspector> ticketInspectorList = GameScreen.getTicketInspectorList();
         for (TicketInspector ticketInspector : ticketInspectorList) {
