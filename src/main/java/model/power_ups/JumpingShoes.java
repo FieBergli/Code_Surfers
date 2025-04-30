@@ -12,8 +12,8 @@ public class JumpingShoes implements PowerUpsModel {
     private final Position pos;
     private long startTime;
     private static final long DURATION = 6000; // 6 seconds
-    private static final int WIDTH = 50;
-    private static final int HEIGHT = 30;
+    private static final int WIDTH = 45;
+    private static final int HEIGHT = 25;
 
     private boolean shoesUsed = false;
 
