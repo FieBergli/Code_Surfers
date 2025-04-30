@@ -25,7 +25,7 @@ class JumpingShoesTest {
 
     @Test
     void testActivatePowerUpStartsTimer() {
-        boolean active = shoes.activatePowerUps(mockPlayer);
+        shoes.activatePowerUps(mockPlayer);
         assertTrue(shoes.areShoesUsed());
     }
 

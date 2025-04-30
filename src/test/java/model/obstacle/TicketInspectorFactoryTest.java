@@ -35,9 +35,9 @@ class TicketInspectorFactoryTest {
 
         mockedGameScreen = mockStatic(GameScreen.class);
         mockedGameScreen.when(GameScreen::getGroundHeight).thenReturn(GROUND_HEIGHT);
-        mockedGameScreen.when(GameScreen::getScreenWidth).thenReturn(800.0f);
-        mockedGameScreen.when(GameScreen::getSuitcaseList).thenReturn(new ArrayList<>());
-        mockedGameScreen.when(GameScreen::getCoinList).thenReturn(new ArrayList<>());
+//        mockedGameScreen.when(GameScreen::getScreenWidth).thenReturn(800.0f);
+//        mockedGameScreen.when(GameScreen::getSuitcaseList).thenReturn(new ArrayList<>());
+//        mockedGameScreen.when(GameScreen::getCoinList).thenReturn(new ArrayList<>());
 
     }
 
