@@ -70,6 +70,10 @@ public class Render {
         }
     }
 
+    /**
+     * Renders all Suitcases currently in the game world
+     * @param batch the spritebatch for drawing on the screen
+     */
     public void renderSuitcase(SpriteBatch batch) {
         List<Suitcase> suitcaseList = GameScreen.getSuitcaseList();
         for (Suitcase suitcase : suitcaseList) {
