@@ -35,14 +35,26 @@ public class Render {
 
     }
 
+    /**
+     * Renders all OldLady objects currently in the game world
+     * Moves each old lady after rendering
+     * 
+     * @param batch the spritebatch to render the OldLadies on
+     */
     public void renderOldLady(SpriteBatch batch) {
         List<OldLady> oldLadyList = GameScreen.getOldLadyList();
         for (OldLady oldLady : oldLadyList) {
-            batch.draw(oldLadyPicture, oldLady.getPosition().x(), oldLady.getPosition().y(), oldLady.getWidth(), oldLady.getHeight());
+            batch.draw(oldLadyPicture, oldLady.getPosition().x(), oldLady.getPosition().y(), oldLady.getWidth(),
+                    oldLady.getHeight());
             oldLady.move();
         }
     }
 
+    /**
+     * Renders all coins currently available in the game world
+     * 
+     * @param batch the spritebatch to render the coins on
+     */
     public void renderCoin(SpriteBatch batch) {
         List<Coin> coinList = GameScreen.getCoinList();
         for (Coin coin : coinList) {
@@ -50,39 +62,70 @@ public class Render {
         }
     }
 
-
+    /**
+     * Renders all TicketInspector objects currently in the game world
+     * 
+     * @param batch the spritebatch to render the TicketInspectors to the screen
+     */
     public void renderTicketInspector(SpriteBatch batch) {
         List<TicketInspector> ticketInspectorList = GameScreen.getTicketInspectorList();
         for (TicketInspector ticketInspector : ticketInspectorList) {
-            batch.draw(ticketInspectorPicture, ticketInspector.getPosition().x(), ticketInspector.getPosition().y(), ticketInspector.getWidth(), ticketInspector.getHeight());
+            batch.draw(ticketInspectorPicture, ticketInspector.getPosition().x(), ticketInspector.getPosition().y(),
+                    ticketInspector.getWidth(), ticketInspector.getHeight());
         }
     }
 
+    /**
+     * Renders all Suitcases currently in the game world
+     * 
+     * @param batch the spritebatch for drawing on the screen
+     */
     public void renderSuitcase(SpriteBatch batch) {
         List<Suitcase> suitcaseList = GameScreen.getSuitcaseList();
         for (Suitcase suitcase : suitcaseList) {
-            batch.draw(suitcasePicture, suitcase.getPosition().x(), suitcase.getPosition().y(), suitcase.getWidth(), suitcase.getHeight());
+            batch.draw(suitcasePicture, suitcase.getPosition().x(), suitcase.getPosition().y(), suitcase.getWidth(),
+                    suitcase.getHeight());
         }
 
     }
 
+    /**
+     * Renders all unused JumpingShoes power-ups
+     * If a pair has been picked up, a timer bar activates the power-up on the
+     * player
+     * 
+     * @param batch  the spritebatch for drawing on the screen
+     *
+     * @param player the player receiving the jumping shoes effect
+     */
     public void renderJumpingShoes(SpriteBatch batch, Player player) {
         for (JumpingShoes shoes : GameScreen.getJumpingShoesList()) {
             if (!shoes.areShoesUsed()) {
-                batch.draw(jumpingShoesPicture, shoes.getPosition().x(), shoes.getPosition().y(), shoes.getWidth(), shoes.getHeight());
+                batch.draw(jumpingShoesPicture, shoes.getPosition().x(), shoes.getPosition().y(), shoes.getWidth(),
+                        shoes.getHeight());
             } else {
                 if (shoes.activatePowerUps(GameScreen.getPlayer())) {
                     drawTimerBar(batch, shoes.getProgressForTimer());
                     player.setJumpShoesActive(true);
+                } else {
+                    player.setJumpShoesActive(false);
                 }
-                else{player.setJumpShoesActive(false);}
             }
         }
     }
-    public void renderHearts(SpriteBatch batch, OrthographicCamera camera, Player player){
+
+    /**
+     * Renders heart icons representing the player's remaining lives.
+     * Hearts are aligned to the top-right corner of the screen.
+     *
+     * @param batch  the spritebatch for drawing on the screen
+     * @param camera the camera used to correctly align UI elements on the screen
+     * @param player the player whose life count is displayed
+     */
+    public void renderHearts(SpriteBatch batch, OrthographicCamera camera, Player player) {
         int playerLives = player.getLives();
 
-        for (int i = 0; i<playerLives; i++){
+        for (int i = 0; i < playerLives; i++) {
             float heartSize = 40f;
             float padding = 10f;
             float x = camera.position.x + camera.viewportWidth / 2 - (heartSize + padding) * (i + 1);

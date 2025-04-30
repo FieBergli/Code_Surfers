@@ -108,12 +108,17 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
         playerSprite.draw(batch);
     }
 
+    /**
+     * Updates the player's state each frame.
+     * Increments elapsed time, applies gravity to simulate vertical movement and checks for collision with
+     * game obstacles that might affect the player's status.
+     * @param delta the time in seconds since last frame
+     */
     public void update(float delta) {
         elapsedTime += delta;
         gravity();
         checkPlayerCollisionObstacles();
     }
-
 
     /**
      * Disposes the player textures to free up memory
@@ -333,5 +338,8 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
         this.jumpShoesActive = active;
     }
 
+    /**
+     * @return the width of the player's sprite
+     */
     public float getWidth() {return playerSprite.getWidth();}
 }

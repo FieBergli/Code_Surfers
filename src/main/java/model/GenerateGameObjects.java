@@ -23,6 +23,9 @@ public class GenerateGameObjects {
         oldLadyFactory = new OldLadyFactory();
     }
 
+    /**
+     * Initializes and sets all game objects for the current game session
+     */
     public void initiateGameObjects() {
         GameScreen.setSuitcaseList(suitcaseFactory.generateItemsList(20));
         GameScreen.setCoinList(coinFactory.generateItemsList(40));
