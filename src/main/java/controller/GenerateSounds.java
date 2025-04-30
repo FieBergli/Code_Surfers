@@ -20,14 +20,23 @@ public class GenerateSounds {
         this.gameOverSound = gameOverSound;
     }
 
+    /**
+     * Plays the sound effect associated with collecting a coin
+     */
     public void collectCoinSound() {
         coinSound.play();
     }
 
+    /**
+     * Playes the sound effect triggered when the player loses a life
+    */
     public void looseLifeSound() {
         looseLifeSound.play();
     }
 
+    /**
+     * Plays the sound effect for GAMEOVER
+     */
     public void gameOverSound() {
         gameOverSound.play();
     }
