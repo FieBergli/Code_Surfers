@@ -35,6 +35,11 @@ public class Render {
 
     }
 
+    /**
+     * Renders all OldLady objects currently in the game world using SpriteBatch
+     * Moves each old lady after rendering
+     * @param batch the spritebatch to render the OldLadies on
+     */
     public void renderOldLady(SpriteBatch batch) {
         List<OldLady> oldLadyList = GameScreen.getOldLadyList();
         for (OldLady oldLady : oldLadyList) {
@@ -43,6 +48,11 @@ public class Render {
         }
     }
 
+    /**
+     * Renders all OldLady objects currently in the game world using SpriteBatch
+     * Moves each old lady after rendering
+     * @param batch the spritebatch to render the OldLadies on
+     */
     public void renderCoin(SpriteBatch batch) {
         List<Coin> coinList = GameScreen.getCoinList();
         for (Coin coin : coinList) {
