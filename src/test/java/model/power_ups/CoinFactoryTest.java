@@ -1,9 +1,9 @@
-package model;
+package model.power_ups;
 
 
+import model.CommonLogic;
+import model.Position;
 import model.obstacle.Suitcase;
-import model.power_ups.Coin;
-import model.power_ups.CoinFactory;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -22,12 +22,11 @@ class CoinFactoryTest {
     private CoinFactory coinFactory;
     private MockedStatic<GameScreen> mockedGameScreen;
     private static final float GROUND_HEIGHT = 6.0f;
-    private CommonLogic mockCommonLogic;
 
     @BeforeEach
     void setUp() throws Exception {
         coinFactory = new CoinFactory();
-        mockCommonLogic = mock(CommonLogic.class);
+        CommonLogic mockCommonLogic = mock(CommonLogic.class);
         Field commonLogicField = CoinFactory.class.getDeclaredField("commonLogic");
         commonLogicField.setAccessible(true);
         commonLogicField.set(coinFactory, mockCommonLogic);
@@ -36,9 +35,6 @@ class CoinFactoryTest {
         when(mockCommonLogic.isInScreen(any())).thenReturn(true);
         mockedGameScreen = mockStatic(GameScreen.class);
         mockedGameScreen.when(GameScreen::getGroundHeight).thenReturn(GROUND_HEIGHT);
-        mockedGameScreen.when(GameScreen::getScreenWidth).thenReturn(800.0f);
-        mockedGameScreen.when(GameScreen::getCoinList).thenReturn(new ArrayList<>());
-        mockedGameScreen.when(GameScreen::getSuitcaseList).thenReturn(new ArrayList<>());
 
         coinFactory = new CoinFactory();
     }

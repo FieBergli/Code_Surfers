@@ -1,8 +1,6 @@
-package model;
-import model.obstacle.Suitcase;
-import model.obstacle.TicketInspector;
-import model.obstacle.OldLady;
-import model.obstacle.OldLadyFactory;
+package model.obstacle;
+import model.CommonLogic;
+import model.Position;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import view.GameScreen;

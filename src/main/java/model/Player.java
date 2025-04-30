@@ -1,5 +1,4 @@
 package model;
-import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.Sprite;
@@ -7,7 +6,6 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import controller.ControllablePlayerModel;
 import model.power_ups.Coin;
-import model.power_ups.JumpingShoes;
 import view.GameScreen;
 import controller.GenerateSounds;
 import view.ViewablePlayerModel;
@@ -35,11 +33,6 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
     private boolean jumpShoesActive = false;
 
 
-
-
-    private final Texture heart;
-
-
     private float elapsedTime = 0;
 
     private int lastDirection = 1;// 1 for right, -1 for left
@@ -61,10 +54,10 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
     private boolean hasRecentlyPaid = false;
 
     public Player(int startX, int startY) {
-        this.playerTextureLeft = new Texture("touristLeft.png");
-        this.playerTextureRight = new Texture("touristRight.png");
-        this.jumpShoesTextureLeft = new Texture("playerWalkJumpShoes/jumpShoesTouristL.png");
-        this.jumpShoesTextureRight = new Texture("playerWalkJumpShoes/jumpShoesTouristR.png");
+        this.playerTextureLeft = new Texture("player/touristLeft.png");
+        this.playerTextureRight = new Texture("player/touristRight.png");
+        this.jumpShoesTextureLeft = new Texture("playerJumpShoes/jumpShoesTouristL.png");
+        this.jumpShoesTextureRight = new Texture("playerJumpShoes/jumpShoesTouristR.png");
 
 
 
@@ -74,11 +67,11 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
         int playerWidth = (int) playerSprite.getWidth();
         int playerHeight = (int) playerSprite.getHeight();
 
-        walkAnimationLeft = createAnimation("playerWalk");
-        walkAnimationRight = createAnimation("playerWalkR");
+        walkAnimationLeft = createAnimation("player/playerWalk");
+        walkAnimationRight = createAnimation("player/playerWalkR");
 
-        this.jumpShoesWalkLeft = createAnimation("playerWalkJumpShoes/jumpShoesPlayerL");
-        this.jumpShoesWalkRight = createAnimation("playerWalkJumpShoes/jumpShoesPlayerR");
+        this.jumpShoesWalkLeft = createAnimation("playerJumpShoes/jumpShoesPlayerL");
+        this.jumpShoesWalkRight = createAnimation("playerJumpShoes/jumpShoesPlayerR");
 
         position = new Position(startX, startY);
 
@@ -86,7 +79,6 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
 
         this.lives = 3;
         this.isAlive = true;
-        this.heart = new Texture("hjerte.png");
     }
 
     private Animation<TextureRegion> createAnimation(String baseFileName) {

@@ -1,4 +1,4 @@
-package model;
+package model.power_ups;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -8,7 +8,9 @@ import com.badlogic.gdx.backends.headless.HeadlessApplication;
 import com.badlogic.gdx.backends.headless.HeadlessApplicationConfiguration;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import model.power_ups.Coin;
+import model.CommonLogic;
+import model.HitBox;
+import model.Position;
 import org.junit.jupiter.api.*;
 import org.mockito.Mockito;
 import view.GameScreen;
@@ -151,7 +153,7 @@ class CoinTest {
         testCoin.collectCoin();
         testCoin.collectCoin();
 
-        boolean result = testCoin.payTicket();
+        boolean result = Coin.payTicket();
         assertTrue(result, "Pay Ticket should be detected.");
         assertEquals(10, Coin.getCoinCounter());
     }
@@ -160,7 +162,7 @@ class CoinTest {
     void testPayTicketWithoutCoin() {
         Coin testCoin = new Coin(new Position(0, 0));
 
-        boolean result = testCoin.payTicket();
+        boolean result = Coin.payTicket();
 
         assertFalse(result, "Pay Ticket should be detected.");
 
