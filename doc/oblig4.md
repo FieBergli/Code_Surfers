@@ -74,7 +74,23 @@ har vi ikke en fast "deadline". I stedet kan man jobbe videre med samme arbeidso
 
 
 ## Et retrospektiv av prosjektet
-### Hva var planlagt 
+### Hva var planlagt
+#### Spillet
+* Planen var å lage et spill inspirert av Super Mario Bros. og Subway Surfers
+* Vi hadde planlagt billett for å komme seg forbi kontrollørene. 
+* Spilleren skulle kunne dukke under en hindring.
+* Vi planla å ha koffert som en hindirng.
+* Vi planla å ha en gammel dame, som man skulle miste liv av.
+* Spilleren skulle komme seg til flesland.
+* At spilleren skulle kunne samle penger.
+
+#### Gruppen
+* Vi planla å møte opp i hver gruppetime.
+* Vi skulle ha 2 møter i uka, inkludert gruppetimen.
+* Faste roller.
+* Lage referat fra hvert møte.
+* Følge git reglene.
+
 ### Hva gjorde dere faktisk og hvorfor
 ### Hva vil dere evt. gjøre annerledes
 
