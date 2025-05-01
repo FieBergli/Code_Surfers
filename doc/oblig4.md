@@ -191,7 +191,7 @@ har vi ikke hatt en fast "deadline". I stedet har man kunnet jobbe videre med sa
 
 ## Konklusjon
 Gjennom dette prosjektet har vi lært masse om samarbeid og spillutvikling. Vi har lært om git, libGDX, prosjektmetodikk og hvordan vi bruker dette i praksis.
-Dette har vært veldig lærerikt å gjennomføre et prosjekt fra start til slutt og har vært gøy med friheten rundt prosjektet.
+Det har vært veldig lærerikt å gjennomføre et prosjekt fra start til slutt og det har vært gøy med friheten rundt prosjektet. Vi har lært hvor viktig kommunikasjon er i et slikt prosjekt. Dette har gitt oss god erfaring vi vil ta med videre i utdanningen og arbeidslivet. 
 Vi er fornøyd med prosjektet ut ifra tiden vi har fått. Vi ser likevel at det har forbedringspotensiale, og vi kunne ha videreutviklet det mer om vi hadde hatt mer tid. 
 
 
