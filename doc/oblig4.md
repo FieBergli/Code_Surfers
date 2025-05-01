@@ -109,7 +109,10 @@ har vi ikke en fast "deadline". I stedet kan man jobbe videre med samme arbeidso
   før vi gjennomfører en merge inn i main. Dette så vi veldig verdien av og merga alle branches med main på denne måten resten av tiden.
 
 
-### Hva vil dere evt. gjøre annerledes
+### Hva kunne dere evt. gjøre annerledes
+* Vi kunne implementert slik at pengene du samler gir deg en destinasjon å dra til.
+* Ideelt sett kunne vi hatt en felles abstrakt klasse for fabrikkene.
+* 
 
 ## Få oversikt over forventet produkt
 ### MVP
