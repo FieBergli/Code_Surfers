@@ -112,7 +112,7 @@ har vi ikke en fast "deadline". I stedet kan man jobbe videre med samme arbeidso
 * Hinderne består av koffert, gammel dame og billettkontrollør
     * Koffert står i veien, ikke skadelig men må hoppe over.
     * Gammel dame går frem og tilbake. Spilleren mister et liv dersom man treffer henne, men det er mulig å hoppe over henne.
-    * Billettekontrollør står i ro og det er ikke mulig å hoppe over. Man må kjøpe en billett når man møter han, det koster 10 kr. Har man ikke nok penger mister man et liv for å passere han.
+    * Billettekontrollør står i ro og det er ikke mulig å hoppe over. Man må kjøpe en billett når man møter han, det koster 20 kr. Har man ikke nok penger mister man et liv for å passere han.
 * Spilleren kan også plukke opp mynter og jumping shoes på veien
     * Myntene brukes for å kjøpe billett
     * Jumping shoes er en powerup som gjør at spilleren kan gå på taket og unngår hinderne på bybanen. Når tiden går ut vil spilleren falle ned igjen i bybanen.

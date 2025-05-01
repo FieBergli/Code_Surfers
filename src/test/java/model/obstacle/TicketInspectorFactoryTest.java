@@ -1,7 +1,6 @@
-package model;
-import model.obstacle.Suitcase;
-import model.obstacle.TicketInspector;
-import model.obstacle.TicketInspectorFactory;
+package model.obstacle;
+import model.CommonLogic;
+import model.Position;
 import model.power_ups.Coin;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -36,9 +35,9 @@ class TicketInspectorFactoryTest {
 
         mockedGameScreen = mockStatic(GameScreen.class);
         mockedGameScreen.when(GameScreen::getGroundHeight).thenReturn(GROUND_HEIGHT);
-        mockedGameScreen.when(GameScreen::getScreenWidth).thenReturn(800.0f);
-        mockedGameScreen.when(GameScreen::getSuitcaseList).thenReturn(new ArrayList<>());
-        mockedGameScreen.when(GameScreen::getCoinList).thenReturn(new ArrayList<>());
+//        mockedGameScreen.when(GameScreen::getScreenWidth).thenReturn(800.0f);
+//        mockedGameScreen.when(GameScreen::getSuitcaseList).thenReturn(new ArrayList<>());
+//        mockedGameScreen.when(GameScreen::getCoinList).thenReturn(new ArrayList<>());
 
     }
 
