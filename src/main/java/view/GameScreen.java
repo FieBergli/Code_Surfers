@@ -227,7 +227,7 @@ public class GameScreen implements Screen {
         render.renderOldLady(MyGame.batch);
         render.renderSuitcase(MyGame.batch);
         render.renderCoin(MyGame.batch);
-        render.renderTicketInspector(MyGame.batch);
+        render.renderTicketInspector(MyGame.batch, player);
         render.renderJumpingShoes(MyGame.batch, player);
         player.render(MyGame.batch);
 

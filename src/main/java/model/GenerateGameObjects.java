@@ -29,11 +29,8 @@ public class GenerateGameObjects {
     public void initiateGameObjects() {
         GameScreen.setSuitcaseList(suitcaseFactory.generateItemsList(20));
         GameScreen.setCoinList(coinFactory.generateItemsList(40));
-
-
-        GameScreen.setJumpingShoesList(jumpingShoesFactory.generateItemsList(2));
-
         GameScreen.setTicketInspectorList(ticketInspectorFactory.generateItemsList(10));
         GameScreen.setOldLadyList(oldLadyFactory.generateItemsList(10));
+        GameScreen.setJumpingShoesList(jumpingShoesFactory.generateItemsList(2));
     }
 }
