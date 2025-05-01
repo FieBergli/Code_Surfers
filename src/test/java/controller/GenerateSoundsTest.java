@@ -13,14 +13,16 @@ class GenerateSoundsTest {
     private Sound mockLooseLifeSound;
     private Sound mockGameOverSound;
     private GenerateSounds generateSounds;
+    private Sound mockWinSound;
 
     @BeforeEach
     void setUp() {
         mockCoinSound = mock(Sound.class);
         mockLooseLifeSound = mock(Sound.class);
         mockGameOverSound = mock(Sound.class);
+        mockWinSound = mock(Sound.class);
 
-        generateSounds = new GenerateSounds(mockCoinSound, mockLooseLifeSound, mockGameOverSound);
+        generateSounds = new GenerateSounds(mockCoinSound, mockLooseLifeSound, mockGameOverSound, mockWinSound);
     }
 
     @Test
@@ -39,5 +41,11 @@ class GenerateSoundsTest {
     void testGameOverSoundPlaysSound() {
         generateSounds.gameOverSound();
         verify(mockGameOverSound).play();
+    }
+
+    @Test
+    void testWinSoundPlaysSound() {
+        generateSounds.winSound();
+        verify(mockWinSound).play();
     }
 }

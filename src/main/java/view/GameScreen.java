@@ -10,6 +10,7 @@ import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import controller.GameController;
+import controller.GenerateSounds;
 import model.GenerateGameObjects;
 import model.Player;
 import model.obstacle.*;
@@ -62,6 +63,7 @@ public class GameScreen implements Screen {
     private final BitmapFont InstructionFont = new BitmapFont();
     private final BitmapFont textFont = new BitmapFont();
     private GlyphLayout layout = new GlyphLayout();
+    private final GenerateSounds generateSounds = new GenerateSounds();
 
 
     /**
@@ -249,6 +251,7 @@ public class GameScreen implements Screen {
         }
         if (player.getPosition().x() + player.getWidth() / 2 > WORLD_WIDTH) {
             currentGameState = GameState.YOU_WIN;
+            generateSounds.winSound();
         }
     }
 
