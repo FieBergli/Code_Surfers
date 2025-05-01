@@ -66,9 +66,9 @@ If you look at *Settings → Repository* in GitLab, you can protect branches –
 - src/main/resources/coin.png - greeshma (Pinterest)
 - src/main/resources/play-again.png - ultimateslp.com 
 - src/main/resources/start.png - pngtree (Pinterest)
-- src/main/resources/hjerte.png - vecteezy.com
 - src/main/resources/fleslandSign.png - ai-generert
 - src/main/resources/suitcase.png - soraya hongsa (vecteezy.com)
+- src/main/resources/hjerte.png - inamiku (vecteezy.com)
 - Alle bilder i `src/main/resources/player/` og `src/main/resources/playerJumpShoes/`  er tegnet av Maya Evensen.
   `src/main/resources/oldLady.png`, `src/main/resources/shoes.png` og `src/main/resources/bybanePink.png` er tegnet av Maya Evensen
   Disse bildene er lisensiert under CC BY-NC 4.0 – © Maya Evensen. De kan fritt brukes og modifiseres til ikke-kommersielle formål, så lenge opphavsperson krediteres.
@@ -76,6 +76,7 @@ If you look at *Settings → Repository* in GitLab, you can protect branches –
 
 
 ### Sound effects 
-- src/main/resources/coin-257878.mp3 - freesound.org
+- src/main/resources/coin-257878.mp3 - chieuk (freesound.org)
 - src/main/resources/falled-sound-effect-278635.mp3 - freesound.org
-- src/main/resources/violin-lose-5-185126.mp3 - freesound.org 
+- src/main/resources/violin-lose-5-185126.mp3 - floraphonic (pixabay.com) 
+- src/main/resources/success-1-6297.mp3 - Leszek_Szary (pixabay.com) 

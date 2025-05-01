@@ -73,20 +73,4 @@ public class OldLady implements Obstacle {
     public HitBox getHitBox() {
         return hitBox;
     }
-
-    @Override
-    public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (obj == null || getClass() != obj.getClass()) return false;
-        OldLady oldLady = (OldLady) obj;
-        return position.equals(oldLady.position) && oldLady.speed == speed && oldLady.distance == distance;
-    }
-
-    @Override
-    public int hashCode() {
-        int result = position != null ? position.hashCode() : 0;
-        result = 31 * result + speed;
-        result = 31 * result + distance;
-        return result;
-    }
 }
