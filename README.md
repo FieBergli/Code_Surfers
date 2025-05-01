@@ -68,7 +68,7 @@ If you look at *Settings → Repository* in GitLab, you can protect branches –
 - src/main/resources/start.png - pngtree (Pinterest)
 - src/main/resources/hjerte.png - vecteezy.com
 - src/main/resources/fleslandSign.png - ai-generert
-- src/main/resources/suitcase.png - https://www.vecteezy.com/png/50498670-red-suitcase-cartoon-illustration
+- src/main/resources/suitcase.png - soraya hongsa (vecteezy.com)
 - Alle bilder i `src/main/resources/player/` og `src/main/resources/playerJumpShoes/`  er tegnet av Maya Evensen.
   `src/main/resources/oldLady.png`, `src/main/resources/shoes.png` og `src/main/resources/bybanePink.png` er tegnet av Maya Evensen
   Disse bildene er lisensiert under CC BY-NC 4.0 – © Maya Evensen. De kan fritt brukes og modifiseres til ikke-kommersielle formål, så lenge opphavsperson krediteres.

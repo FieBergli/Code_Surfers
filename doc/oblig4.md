@@ -179,7 +179,7 @@ har vi ikke hatt en fast "deadline". I stedet har man kunnet jobbe videre med sa
 * Vi har endret farger på elementer for å ha et bedre helhetlig inntrykk
 * Vi har endret at spilleren får på seg sko, når jumping shoes er på
 * Vi har endret bakgrunnen, så det kun er hele skyer
-* Vi har lagt til at kontrolløren holder et grønt skilt når man betaler han
+* Vi har lagt til at kontrolløren holder et grønt skilt når man betaler og et rødt skilt når man ikke har betalt
 
 * Klassediagram: ![Image](projectDiagram.png)
 
