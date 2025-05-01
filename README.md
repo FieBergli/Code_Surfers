@@ -67,6 +67,8 @@ If you look at *Settings → Repository* in GitLab, you can protect branches –
 - src/main/resources/play-again.png - ultimateslp.com 
 - src/main/resources/start.png - pngtree (Pinterest)
 - src/main/resources/hjerte.png - vecteezy.com
+- Alle bilder i `src/main/resources/player/` og `src/main/resources/playerJumpShoes/`  er tegnet av Maya Evensen.
+- `src/main/resources/oldLady.png`, `src/main/resources/shoes.png` og `src/main/resources/bybanePink.png` er tegnet av Maya Evensen
 
 ### Sound effects 
 - src/main/resources/coin-257878.mp3 - freesound.org
