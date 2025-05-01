@@ -19,6 +19,7 @@ public class Render {
     private final Texture oldLadyPicture;
     private final Texture coinPicture;
     private final Texture ticketInspectorPicture;
+    private final Texture ticketInspectorPaidPicture;
     private final Texture suitcasePicture;
     private final Texture jumpingShoesPicture;
     private final Texture heart;
@@ -28,7 +29,8 @@ public class Render {
     public Render() {
         oldLadyPicture = new Texture(Gdx.files.internal("oldlady.png"));
         coinPicture = new Texture(Gdx.files.internal("coin.png"));
-        ticketInspectorPicture = new Texture(Gdx.files.internal("ticket_inspector.png"));
+        ticketInspectorPicture = new Texture(Gdx.files.internal("ticketInspector.png"));
+        ticketInspectorPaidPicture = new Texture(Gdx.files.internal("ticketInspectorPaid.png"));
         suitcasePicture = new Texture(Gdx.files.internal("suitcase.png"));
         jumpingShoesPicture = new Texture("shoes.png");
         heart = new Texture("hjerte.png");
@@ -67,11 +69,17 @@ public class Render {
      * 
      * @param batch the spritebatch to render the TicketInspectors to the screen
      */
-    public void renderTicketInspector(SpriteBatch batch) {
+    public void renderTicketInspector(SpriteBatch batch, Player player) {
         List<TicketInspector> ticketInspectorList = GameScreen.getTicketInspectorList();
         for (TicketInspector ticketInspector : ticketInspectorList) {
-            batch.draw(ticketInspectorPicture, ticketInspector.getPosition().x(), ticketInspector.getPosition().y(),
-                    ticketInspector.getWidth(), ticketInspector.getHeight());
+            if (player.getHasRecentlyPaid()){
+                batch.draw(ticketInspectorPaidPicture, ticketInspector.getPosition().x(), ticketInspector.getPosition().y(),
+                        ticketInspector.getWidth(), ticketInspector.getHeight());
+            }
+            else {
+                batch.draw(ticketInspectorPicture, ticketInspector.getPosition().x(), ticketInspector.getPosition().y(),
+                        ticketInspector.getWidth(), ticketInspector.getHeight());
+            }
         }
     }
 
