@@ -23,7 +23,7 @@ public class JumpingShoesFactory implements Factory<JumpingShoes> {
 
     @Override
     public List<JumpingShoes> generateItemsList(int count) {
-        List<JumpingShoes> generateCoinList = new ArrayList<>();
+        List<JumpingShoes> generateShoesList = new ArrayList<>();
 
         int lastX = 300;
         int minDistance = 4000;
@@ -35,22 +35,15 @@ public class JumpingShoesFactory implements Factory<JumpingShoes> {
             JumpingShoes shoes = new JumpingShoes(position);
 
             HitBox shoesHitBox = new HitBox(position, (int) shoes.getWidth(), (int) shoes.getHeight());
-            boolean isOverlapping = false;
 
-            for (Suitcase suitcase : GameScreen.getSuitcaseList()) {
-                if (commonLogic.collision(shoesHitBox, suitcase.getHitBox())) {
-                    isOverlapping = true;
-                    break;
-                }
-            }
+            boolean isOverlapping = ((commonLogic.collisionWithTicketInspector(shoesHitBox)) || commonLogic.collisionWithSuitcases(shoesHitBox));
+
             if (!isOverlapping) {
-                generateCoinList.add(shoes);
+                generateShoesList.add(shoes);
                 lastX = x;
             }
-            else {
-                i--;
-            }
+            else {i--;}
         }
-        return generateCoinList;
+        return generateShoesList;
     }
 }

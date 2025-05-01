@@ -278,23 +278,26 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
      * Checks if player collides with an Obstacle of type OldLady and/or ticket inspector.
      * If collision detected, one life is lost. If all three lives are lost, its GAME_OVER.
      */
-    public void checkPlayerCollisionObstacles(){
-        if (commonLogic.collisionWithOldLadies(hitBox) && isInvincible()  ){
+    public void checkPlayerCollisionObstacles() {
+        if (LocalDateTime.now().isAfter(ticketCooldownUntil)) {
+            hasRecentlyPaid = false;
+        }
+
+        if (commonLogic.collisionWithOldLadies(hitBox) && isInvincible()) {
             loseLife();
             invincibleUntil = LocalDateTime.now().plusSeconds(1);
         }
-        if (commonLogic.collisionWithTicketInspector(hitBox)) {
-            if (LocalDateTime.now().isAfter(ticketCooldownUntil)){
-                hasRecentlyPaid = false;}
-            if  (!hasRecentlyPaid){
-                    if (!Coin.payTicket())
-                        loseLife();
-                    hasRecentlyPaid = true;
-                    ticketCooldownUntil = LocalDateTime.now().plusSeconds(2);
 
+        if (commonLogic.collisionWithTicketInspector(hitBox)) {
+            if (!hasRecentlyPaid) {
+                if (!Coin.payTicket())
+                    loseLife();
+                hasRecentlyPaid = true;
+                ticketCooldownUntil = LocalDateTime.now().plusSeconds(2);
             }
         }
     }
+
 
     /**
      * Gets the HitBox of the player
@@ -334,4 +337,10 @@ public class Player implements ViewablePlayerModel, ControllablePlayerModel, Lif
      * @return the width of the player's sprite
      */
     public float getWidth() {return playerSprite.getWidth();}
+
+    /**
+     * @return if the player has recently paid
+     */
+    public boolean getHasRecentlyPaid() {
+        return hasRecentlyPaid;}
 }
