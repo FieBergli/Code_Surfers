@@ -112,7 +112,9 @@ har vi ikke en fast "deadline". I stedet kan man jobbe videre med samme arbeidso
 ### Hva kunne dere evt. gjøre annerledes
 * Vi kunne implementert slik at pengene du samler gir deg en destinasjon å dra til.
 * Ideelt sett kunne vi hatt en felles abstrakt klasse for fabrikkene.
-* 
+* Gruppearbeidet har gått veldig bra, men vi har lært hvor viktig det er å kommunisere sammen når man jobber i samme branch.
+* Vi kunne samkjørt hvor ofte vi skulle commite, slik at det ikke gir feil inntrykk av arbeidsfordeling. 
+* Fra start kunne vi planlagt klassestruktur bedre, ettersom vi endte opp mye lik logikk i forskjellige klasser, som vi senere måtte ryddet opp i en felles CommonLogic/HitBox klasse.
 
 ## Få oversikt over forventet produkt
 ### MVP
@@ -180,6 +182,7 @@ har vi ikke en fast "deadline". I stedet kan man jobbe videre med samme arbeidso
 * Vi har laget en del tester til player, men hele klassen blir ikke testet grunnet en render-metode
 * Vi har flyttet render-metodene til en egen render-klasse i view, ettersom de er vanskelige å teste
 
+## Konklusjon
 
 
 
