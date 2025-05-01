@@ -105,8 +105,10 @@ har vi ikke en fast "deadline". I stedet kan man jobbe videre med samme arbeidso
 * Vi gikk bort ifra faste roller, det funket ikke for oss.
 * Vi hadde gjennomsnittlig 2 møter i uka.
 * Vi lagde referat fra hvert møtet.
-* Vi 
-* 
+* Vi oppdaget merging gjennom git i senere del av prosjektet, dette lar oss kjøre endringene vi prøver å merge gjennom git pipelines, la en annen gjøre codereview og godkjenne endringer
+  før vi gjennomfører en merge inn i main. Dette så vi veldig verdien av og merga alle branches med main på denne måten resten av tiden.
+
+
 ### Hva vil dere evt. gjøre annerledes
 
 ## Få oversikt over forventet produkt
