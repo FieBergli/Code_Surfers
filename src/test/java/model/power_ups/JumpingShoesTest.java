@@ -20,12 +20,12 @@ class JumpingShoesTest {
         mockPlayer = mock(Player.class);
 
         when(mockPlayer.getPosition()).thenReturn(new Position(100, 100));
-        shoes = new JumpingShoes(100);
+        shoes = new JumpingShoes(new Position(100, 100));
     }
 
     @Test
     void testActivatePowerUpStartsTimer() {
-        boolean active = shoes.activatePowerUps(mockPlayer);
+        shoes.activatePowerUps(mockPlayer);
         assertTrue(shoes.areShoesUsed());
     }
 

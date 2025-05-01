@@ -1,6 +1,8 @@
-package model;
+package model.obstacle;
 
-import model.obstacle.OldLady;
+import model.CommonLogic;
+import model.HitBox;
+import model.Position;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -142,7 +144,7 @@ class OldLadyTest {
 
     @Test
     void testNullObjectOldLady(){
-        assertNotEquals( oldLady, null);
+        assertNotEquals(null, oldLady);
     }
 
     @Test
@@ -167,7 +169,7 @@ class OldLadyTest {
     @Test
     void testEquals_DifferentClass() {
         String differentClassObject = "I am not an OldLady";
-        assertNotEquals(oldLady, differentClassObject);
+        assertNotEquals(differentClassObject, oldLady);
     }
 
     @Test
