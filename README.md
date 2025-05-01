@@ -8,8 +8,9 @@ Simple skeleton with [libGDX](https://libgdx.com/).
 * https://git.app.uib.no/inf112/25v/proj/code-surfers
 
 ## Om spillet
-*«Turisten er på bybanen og skal prøve å komme seg til Bergen lufthavn. På bybanen til Flesland møter turisten på ulike hindere som hun må komme seg forbi. Hjelp turisten med å finne billett når kontrollørene kommer, 
-hoppe over kofferter, og unngå gamle damer. På veien kan turisten samle opp penger, og jo mer penger, desto kulere destinasjon kan turisten reise til».*
+* "Turisten er på bybanen og skal prøve å komme seg til Bergen lufthavn. På bybanen til Flesland møter turisten på ulike hindere som hun må komme seg forbi. Hjelp turisten med å komme til flyplassen ved å betale kontrollørene, 
+hoppe over kofferter, og unngå gamle damer (Obs: De er farlige). På veien kan turisten samle opp penger, som trenges for billetter."
+* Spilleren styres horisontalt med piltastene og hopper med mellomromtasten.
 
 ## Kjøring
 * Kompileres med `mvn package`.
@@ -18,7 +19,7 @@ hoppe over kofferter, og unngå gamle damer. På veien kan turisten samle opp pe
 * Krever Java 21 eller senere
 
 ## Kjente feil
-
+* Det kan oppfattes at spilleren beveger seg raskere på mac enn microsoft, grunnet ulike refresh rates på de ulike maskinene.
 
 
 # Maven Setup
@@ -65,9 +66,14 @@ If you look at *Settings → Repository* in GitLab, you can protect branches –
 - src/main/resources/coin.png - greeshma (Pinterest)
 - src/main/resources/play-again.png - ultimateslp.com 
 - src/main/resources/start.png - pngtree (Pinterest)
+- src/main/resources/fleslandSign.png - ai-generert
+- src/main/resources/suitcase.png - soraya hongsa (vecteezy.com)
 - src/main/resources/hjerte.png - inamiku (vecteezy.com)
 - Alle bilder i `src/main/resources/player/` og `src/main/resources/playerJumpShoes/`  er tegnet av Maya Evensen.
-- `src/main/resources/oldLady.png`, `src/main/resources/shoes.png` og `src/main/resources/bybanePink.png` er tegnet av Maya Evensen
+  `src/main/resources/oldLady.png`, `src/main/resources/shoes.png` og `src/main/resources/bybanePink.png` er tegnet av Maya Evensen
+  Disse bildene er lisensiert under CC BY-NC 4.0 – © Maya Evensen. De kan fritt brukes og modifiseres til ikke-kommersielle formål, så lenge opphavsperson krediteres.
+
+
 
 ### Sound effects 
 - src/main/resources/coin-257878.mp3 - chieuk (freesound.org)

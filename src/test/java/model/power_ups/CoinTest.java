@@ -155,12 +155,11 @@ class CoinTest {
 
         boolean result = Coin.payTicket();
         assertTrue(result, "Pay Ticket should be detected.");
-        assertEquals(10, Coin.getCoinCounter());
+        assertEquals(20, Coin.getCoinCounter());
     }
 
     @Test
     void testPayTicketWithoutCoin() {
-        Coin testCoin = new Coin(new Position(0, 0));
 
         boolean result = Coin.payTicket();
 
