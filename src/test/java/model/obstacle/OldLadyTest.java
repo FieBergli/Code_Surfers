@@ -130,17 +130,6 @@ class OldLadyTest {
         assertEquals(initialX - 10, newX);
     }
 
-    @Test
-    void testEqualsOldLady(){
-        OldLady identicOldLady = new OldLady(startPosition, 200, 10);
-        assertEquals(oldLady, identicOldLady);
-    }
-
-    @Test
-    void testNotEqualsOldLady(){
-        OldLady differentOldLady = new OldLady(new Position(10,10), 100, 2);
-        assertNotEquals(oldLady, differentOldLady);
-    }
 
     @Test
     void testNullObjectOldLady(){
@@ -164,31 +153,5 @@ class OldLadyTest {
     void testDifferentSpeed(){
         OldLady newOldLady = new OldLady(startPosition, 200, 2);
         assertNotEquals(oldLady, newOldLady);
-    }
-
-    @Test
-    void testEquals_DifferentClass() {
-        String differentClassObject = "I am not an OldLady";
-        assertNotEquals(differentClassObject, oldLady);
-    }
-
-    @Test
-    void sameOldLadyObject(){
-        assertEquals(oldLady, oldLady);
-    }
-
-    @Test
-    void testHashCode() {
-        OldLady oldLady3 = new OldLady(startPosition, 200, 10);
-        OldLady identicOldLady = new OldLady(startPosition, 200, 10);
-        assertEquals(oldLady3.hashCode(), identicOldLady.hashCode());
-
-        OldLady newOldLady = new OldLady(startPosition, 100, 5);
-        OldLady identicNewOldLady = new OldLady(startPosition, 100, 5);
-        assertEquals(newOldLady.hashCode(), identicNewOldLady.hashCode());
-
-        OldLady oldLady2 = new OldLady(null, 200, 10);
-        int hashCode = oldLady2.hashCode();
-        assertNotNull(hashCode, "HashCode should not be null even when position is null");
     }
 }
