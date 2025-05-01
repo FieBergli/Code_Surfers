@@ -183,7 +183,7 @@ har vi ikke en fast "deadline". I stedet kan man jobbe videre med samme arbeidso
 * Vi har flyttet render-metodene til en egen render-klasse i view, ettersom de er vanskelige å teste
 
 ## Konklusjon
-
-
+Gjennom dette prosjektet har vi lært masse om samarbeid og spillutvikling. Vi har lært om git, libGDX, prosjektmetodikk og hvordan vi bruker dette i praksis.
+Dette har vært veldig lærerikt å gjennomføre et prosjekt fra start til slutt og har vært gøy med friheten rundt prosjektet. Vi er fornøyd med prosjektet ut ifra tiden vi har fått, vi ser at det har forbedringspotensiale, videreutvikling ville gått utover fagets krav og tidsbegrensing.
 
 
