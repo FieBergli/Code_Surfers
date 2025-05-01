@@ -83,6 +83,7 @@ har vi ikke en fast "deadline". I stedet kan man jobbe videre med samme arbeidso
 * Vi planla å ha en gammel dame, som man skulle miste liv av.
 * Spilleren skulle komme seg til flesland.
 * At spilleren skulle kunne samle penger.
+* Spilleren skulle ha 3 liv og miste et liv ved kollisjon med gammel dame eller ingen billett.
 
 #### Gruppen
 * Vi planla å møte opp i hver gruppetime.
@@ -90,8 +91,22 @@ har vi ikke en fast "deadline". I stedet kan man jobbe videre med samme arbeidso
 * Faste roller.
 * Lage referat fra hvert møte.
 * Følge git reglene.
+* Aktiv bruk av trello.
 
 ### Hva gjorde dere faktisk og hvorfor
+#### Spillet
+* Vi endte opp med koffert, gammel dame og billettkontrollør som hindringer.
+* Spilleren kan samle penger, for å betale billett hos kontrolløren.
+* Vi lagde jumping shoes som en power up, så spilleren kunne komme seg på taket for å unngå hindrene på bakken.
+* Spilleren har ingen hindringer den kan dukke under, det ble ikke prioritert.
+* Spilleren har 3 liv, den mister et liv hvis den har for lite penger hos kontrolløren og ved kollisjon med gammel dame.
+
+#### Gruppen
+* Vi gikk bort ifra faste roller, det funket ikke for oss.
+* Vi hadde gjennomsnittlig 2 møter i uka.
+* Vi lagde referat fra hvert møtet.
+* Vi 
+* 
 ### Hva vil dere evt. gjøre annerledes
 
 ## Få oversikt over forventet produkt
